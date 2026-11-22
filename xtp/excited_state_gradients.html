@@ -67,8 +67,9 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#usage">6.2. Usage</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#from-python-ase">6.2.1. From Python (ASE)</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#with-dftgwbse">6.2.2. With dftgwbse</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#relaxed-densities">6.2.1. Relaxed densities</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#from-python-ase">6.2.2. From Python (ASE)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#with-dftgwbse">6.2.3. With dftgwbse</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#recommended-settings">6.3. Recommended settings</a></li>
@@ -314,8 +315,40 @@ consecutive optimization steps.</p>
 </section>
 <section id="usage">
 <h2><span class="section-number">6.2. </span>Usage<a class="headerlink" href="#usage" title="Link to this heading">¶</a></h2>
+<section id="relaxed-densities">
+<h3><span class="section-number">6.2.1. </span>Relaxed densities<a class="headerlink" href="#relaxed-densities" title="Link to this heading">¶</a></h3>
+<p>The gradient contracts the derivatives of the one-electron Hamiltonian
+with <span class="math notranslate nohighlight">\(\tilde{P}\)</span> (the BSE difference density, the Z-vector and,
+with the QP response, the response of the QP corrections). This is the
+relaxed difference density: for any perturbation <span class="math notranslate nohighlight">\(\lambda h'\)</span> of the
+one-electron Hamiltonian at fixed basis (an electric field, point charges,
+multipoles),</p>
+<div class="math notranslate nohighlight">
+\[\frac{\mathrm{d}\Omega}{\mathrm{d}\lambda}
+= \sum_{\mu\nu} \tilde{P}_{\mu\nu} h'_{\mu\nu},\]</div>
+<p>and the same holds for single QP levels. Unlike the unrelaxed density
+<span class="math notranslate nohighlight">\(D_0 + XX^T + YY^T\)</span> it contains the orbital relaxation, so its
+dipole moment is the derivative of the state energy with respect to a
+field. Computing it needs no derivative integrals.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">dftgwbse</span></code>: <code class="docutils literal notranslate"><span class="pre">relaxed_density</span></code> (e.g. <code class="docutils literal notranslate"><span class="pre">s1</span></code>, <code class="docutils literal notranslate"><span class="pre">t1</span></code>, or a QP level such
+as <code class="docutils literal notranslate"><span class="pre">pqp5</span></code>) stores <span class="math notranslate nohighlight">\(D_0 + \tilde{P}\)</span> in the orb file (dataset
+<code class="docutils literal notranslate"><span class="pre">relaxed_density</span></code>, attribute <code class="docutils literal notranslate"><span class="pre">relaxed_density_state</span></code>; for a QP level
+the density with the electron added or removed) and prints its dipole
+change from the ground state. The response of the QP corrections
+follows <code class="docutils literal notranslate"><span class="pre">excited_state_forces_qp_response</span></code>. With <code class="docutils literal notranslate"><span class="pre">tasks</span> <span class="pre">gradients</span></code> it
+is computed from an earlier run.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">qmmm</span></code>: <code class="docutils literal notranslate"><span class="pre">qmregion.relaxed_density</span> <span class="pre">true</span></code> polarizes the polar regions
+with the relaxed density of the tracked state in the iterative scheme
+(not with <code class="docutils literal notranslate"><span class="pre">environment_screening</span></code>).</p></li>
+</ul>
+<p>For water (PBE0/def2-SVP, full BSE), the dipole change of the relaxed S1
+density agrees with finite-field derivatives of the S1 energy to
+<span class="math notranslate nohighlight">\(4\times 10^{-7}\)</span> (G0W0) and <span class="math notranslate nohighlight">\(3\times 10^{-6}\)</span> (evGW)
+<span class="math notranslate nohighlight">\(e a_0\)</span>; with the QP corrections kept fixed it differs by about 7%.</p>
+</section>
 <section id="from-python-ase">
-<h3><span class="section-number">6.2.1. </span>From Python (ASE)<a class="headerlink" href="#from-python-ase" title="Link to this heading">¶</a></h3>
+<h3><span class="section-number">6.2.2. </span>From Python (ASE)<a class="headerlink" href="#from-python-ase" title="Link to this heading">¶</a></h3>
 <p>The usual way is the ASE calculator, see <a class="reference internal" href="pyxtp.html"><span class="doc">XTP ASE Interface</span></a>:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">ase.io</span><span class="w"> </span><span class="kn">import</span> <span class="n">read</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pyxtp</span><span class="w"> </span><span class="kn">import</span> <span class="n">xtp</span>
@@ -338,7 +371,7 @@ consecutive optimization steps.</p>
 geometry.</p>
 </section>
 <section id="with-dftgwbse">
-<h3><span class="section-number">6.2.2. </span>With dftgwbse<a class="headerlink" href="#with-dftgwbse" title="Link to this heading">¶</a></h3>
+<h3><span class="section-number">6.2.3. </span>With dftgwbse<a class="headerlink" href="#with-dftgwbse" title="Link to this heading">¶</a></h3>
 <p>The forces are computed at the end of a <code class="docutils literal notranslate"><span class="pre">dftgwbse</span></code> run with</p>
 <table class="docutils align-default">
 <colgroup>

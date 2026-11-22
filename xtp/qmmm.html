@@ -1515,7 +1515,21 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-even"><td><p>regions.qmregion.environment_screening.include_kreac</p></td>
+<tr class="row-even"><td><p>regions.qmregion.relaxed_density</p></td>
+<td><p>false</p></td>
+<td><div class="line-block">
+<div class="line">polarize the polar regions with the relaxed density of</div>
+<div class="line">the tracked state (orbital relaxation and, for G0W0/evGW</div>
+<div class="line">with sigma_integrator ppm or exact, the response of the</div>
+<div class="line">QP corrections; DFTEngine::RelaxedDensityMatrix) instead</div>
+<div class="line">of the unrelaxed one; for BSE singlets/triplets and perturbative</div>
+<div class="line">QP levels, xtp DFT package with an auxiliary basis, closed</div>
+<div class="line">shell, no environment_screening or DFT-in-DFT</div>
+</div>
+</td>
+<td><p>bool</p></td>
+</tr>
+<tr class="row-odd"><td><p>regions.qmregion.environment_screening.include_kreac</p></td>
 <td><p>true</p></td>
 <td><div class="line-block">
 <div class="line">include the reaction field of the transition density in</div>
@@ -1524,7 +1538,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>bool</p></td>
 </tr>
-<tr class="row-odd"><td><p>regions.qmregion.environment_screening.shell_regions</p></td>
+<tr class="row-even"><td><p>regions.qmregion.environment_screening.shell_regions</p></td>
 <td></td>
 <td><div class="line-block">
 <div class="line">ids of polar regions that respond as an uncoupled shell</div>
@@ -1534,7 +1548,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p>regions.qmregion.environment_screening.shell_dielectric</p></td>
+<tr class="row-odd"><td><p>regions.qmregion.environment_screening.shell_dielectric</p></td>
 <td><p>4.0</p></td>
 <td><div class="line-block">
 <div class="line">dielectric constant that stands in for the mutual induction</div>
@@ -1543,7 +1557,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-odd"><td><p>regions.qmregion.environment_screening.site_width</p></td>
+<tr class="row-even"><td><p>regions.qmregion.environment_screening.site_width</p></td>
 <td><p>0.5</p></td>
 <td><div class="line-block">
 <div class="line">width of the polar sites seen by the QM density, in units</div>
@@ -1555,7 +1569,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-even"><td><p>regions.qmregion.grid_for_potential</p></td>
+<tr class="row-odd"><td><p>regions.qmregion.grid_for_potential</p></td>
 <td><p>medium</p></td>
 <td><p>Grid to integrate influence of qm density om other regions</p></td>
 <td><div class="line-block">
@@ -1567,7 +1581,7 @@ The following table contains the defaults input options for the calculator, The 
 </div>
 </td>
 </tr>
-<tr class="row-odd"><td><p>regions.qmregion.extgrid</p></td>
+<tr class="row-even"><td><p>regions.qmregion.extgrid</p></td>
 <td><p>medium</p></td>
 <td><div class="line-block">
 <div class="line">grid on which the interaction with classical regions is</div>
@@ -1583,7 +1597,7 @@ The following table contains the defaults input options for the calculator, The 
 </div>
 </td>
 </tr>
-<tr class="row-even"><td><p>regions.qmregion.tolerance_energy</p></td>
+<tr class="row-odd"><td><p>regions.qmregion.tolerance_energy</p></td>
 <td><p>5e-5</p></td>
 <td><div class="line-block">
 <div class="line">if energy difference for this region is below this value</div>
@@ -1592,7 +1606,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-odd"><td><p>regions.qmregion.tolerance_density</p></td>
+<tr class="row-even"><td><p>regions.qmregion.tolerance_density</p></td>
 <td><p>5e-5</p></td>
 <td><div class="line-block">
 <div class="line">if the RMS change of the density matrix is below this</div>
@@ -1603,7 +1617,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-even"><td><p>regions.qmregion.tolerance_density_max</p></td>
+<tr class="row-odd"><td><p>regions.qmregion.tolerance_density_max</p></td>
 <td><p>1e-3</p></td>
 <td><div class="line-block">
 <div class="line">if the largest change of a density-matrix element is below</div>
@@ -1615,7 +1629,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-odd"><td><p>regions.qmregion.id</p></td>
+<tr class="row-even"><td><p>regions.qmregion.id</p></td>
 <td><p>REQUIRED</p></td>
 <td><div class="line-block">
 <div class="line">id of the region, first region has to have id 0, ids must</div>
@@ -1624,7 +1638,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>int</p></td>
 </tr>
-<tr class="row-even"><td><p>regions.qmregion.segments</p></td>
+<tr class="row-odd"><td><p>regions.qmregion.segments</p></td>
 <td><p>OPTIONAL</p></td>
 <td><div class="line-block">
 <div class="line">List of segments to include in the region separated by</div>
@@ -1635,12 +1649,12 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p>regions.qmregion.cutoff.radius</p></td>
+<tr class="row-even"><td><p>regions.qmregion.cutoff.radius</p></td>
 <td><p>REQUIRED</p></td>
 <td><p>radius</p></td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-even"><td><p>regions.qmregion.cutoff.geometry</p></td>
+<tr class="row-odd"><td><p>regions.qmregion.cutoff.geometry</p></td>
 <td><p>n</p></td>
 <td><div class="line-block">
 <div class="line">geometry that should be used for mapping all the segments</div>
@@ -1649,7 +1663,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p>regions.qmregion.cutoff.region</p></td>
+<tr class="row-even"><td><p>regions.qmregion.cutoff.region</p></td>
 <td><p>REQUIRED</p></td>
 <td><div class="line-block">
 <div class="line">Id of the region the cutoff should refer to, can be the</div>
@@ -1658,7 +1672,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>int+</p></td>
 </tr>
-<tr class="row-even"><td><p>regions.qmregion.cutoff.explicit_segs</p></td>
+<tr class="row-odd"><td><p>regions.qmregion.cutoff.explicit_segs</p></td>
 <td><p>false</p></td>
 <td><div class="line-block">
 <div class="line">specifies if cutoff with respect to other region should</div>
@@ -1668,7 +1682,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>bool</p></td>
 </tr>
-<tr class="row-odd"><td><p>regions.polarregion.id</p></td>
+<tr class="row-even"><td><p>regions.polarregion.id</p></td>
 <td><p>REQUIRED</p></td>
 <td><div class="line-block">
 <div class="line">id of the region, first region has to have id 0, ids must</div>
@@ -1677,7 +1691,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>int</p></td>
 </tr>
-<tr class="row-even"><td><p>regions.polarregion.segments</p></td>
+<tr class="row-odd"><td><p>regions.polarregion.segments</p></td>
 <td><p>OPTIONAL</p></td>
 <td><div class="line-block">
 <div class="line">List of segments to include in the region separated by</div>
@@ -1688,12 +1702,12 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p>regions.polarregion.cutoff.radius</p></td>
+<tr class="row-even"><td><p>regions.polarregion.cutoff.radius</p></td>
 <td><p>REQUIRED</p></td>
 <td><p>radius</p></td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-even"><td><p>regions.polarregion.cutoff.geometry</p></td>
+<tr class="row-odd"><td><p>regions.polarregion.cutoff.geometry</p></td>
 <td><p>n</p></td>
 <td><div class="line-block">
 <div class="line">geometry that should be used for mapping all the segments</div>
@@ -1702,7 +1716,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p>regions.polarregion.cutoff.region</p></td>
+<tr class="row-even"><td><p>regions.polarregion.cutoff.region</p></td>
 <td><p>REQUIRED</p></td>
 <td><div class="line-block">
 <div class="line">Id of the region the cutoff should refer to, can be the</div>
@@ -1711,7 +1725,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>int+</p></td>
 </tr>
-<tr class="row-even"><td><p>regions.polarregion.cutoff.explicit_segs</p></td>
+<tr class="row-odd"><td><p>regions.polarregion.cutoff.explicit_segs</p></td>
 <td><p>false</p></td>
 <td><div class="line-block">
 <div class="line">specifies if cutoff with respect to other region should</div>
@@ -1721,7 +1735,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>bool</p></td>
 </tr>
-<tr class="row-odd"><td><p>regions.polarregion.tolerance_energy</p></td>
+<tr class="row-even"><td><p>regions.polarregion.tolerance_energy</p></td>
 <td><p>5e-5</p></td>
 <td><div class="line-block">
 <div class="line">if energy difference for this region is below this value</div>
@@ -1730,7 +1744,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-even"><td><p>regions.polarregion.tolerance_dipole</p></td>
+<tr class="row-odd"><td><p>regions.polarregion.tolerance_dipole</p></td>
 <td><p>5e-5</p></td>
 <td><div class="line-block">
 <div class="line">convergence for interior iterations to converge polarisation</div>
@@ -1739,17 +1753,17 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-odd"><td><p>regions.polarregion.max_iter</p></td>
+<tr class="row-even"><td><p>regions.polarregion.max_iter</p></td>
 <td><p>500</p></td>
 <td><p>Maximum number of iterations for interior iteration</p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p>regions.polarregion.exp_damp</p></td>
+<tr class="row-odd"><td><p>regions.polarregion.exp_damp</p></td>
 <td><p>0.39</p></td>
 <td><p>Thole sharpness parameter</p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p>regions.polarregion.cr_width</p></td>
+<tr class="row-even"><td><p>regions.polarregion.cr_width</p></td>
 <td><p>0.7</p></td>
 <td><div class="line-block">
 <div class="line">Charge-response segments (files with the prefix chargeresponse</div>
@@ -1761,7 +1775,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-even"><td><p>regions.polarregion.cr_dipole_damping</p></td>
+<tr class="row-odd"><td><p>regions.polarregion.cr_dipole_damping</p></td>
 <td><p>gaussian</p></td>
 <td><div class="line-block">
 <div class="line">Charge-response segments: dipole-dipole coupling between</div>
@@ -1776,7 +1790,7 @@ The following table contains the defaults input options for the calculator, The 
 </div>
 </td>
 </tr>
-<tr class="row-odd"><td><p>regions.staticregion.id</p></td>
+<tr class="row-even"><td><p>regions.staticregion.id</p></td>
 <td><p>REQUIRED</p></td>
 <td><div class="line-block">
 <div class="line">id of the region, first region has to have id 0, ids must</div>
@@ -1785,7 +1799,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>int</p></td>
 </tr>
-<tr class="row-even"><td><p>regions.staticregion.segments</p></td>
+<tr class="row-odd"><td><p>regions.staticregion.segments</p></td>
 <td><p>OPTIONAL</p></td>
 <td><div class="line-block">
 <div class="line">List of segments to include in the region separated by</div>
@@ -1796,12 +1810,12 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p>regions.staticregion.cutoff.radius</p></td>
+<tr class="row-even"><td><p>regions.staticregion.cutoff.radius</p></td>
 <td><p>REQUIRED</p></td>
 <td><p>radius</p></td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-even"><td><p>regions.staticregion.cutoff.geometry</p></td>
+<tr class="row-odd"><td><p>regions.staticregion.cutoff.geometry</p></td>
 <td><p>n</p></td>
 <td><div class="line-block">
 <div class="line">geometry that should be used for mapping all the segments</div>
@@ -1810,7 +1824,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p>regions.staticregion.cutoff.region</p></td>
+<tr class="row-even"><td><p>regions.staticregion.cutoff.region</p></td>
 <td><p>REQUIRED</p></td>
 <td><div class="line-block">
 <div class="line">Id of the region the cutoff should refer to, can be the</div>
@@ -1819,7 +1833,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>int+</p></td>
 </tr>
-<tr class="row-even"><td><p>regions.staticregion.cutoff.explicit_segs</p></td>
+<tr class="row-odd"><td><p>regions.staticregion.cutoff.explicit_segs</p></td>
 <td><p>false</p></td>
 <td><div class="line-block">
 <div class="line">specifies if cutoff with respect to other region should</div>
@@ -1829,7 +1843,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>bool</p></td>
 </tr>
-<tr class="row-odd"><td><p>regions.ewaldregion.id</p></td>
+<tr class="row-even"><td><p>regions.ewaldregion.id</p></td>
 <td><p>REQUIRED</p></td>
 <td><div class="line-block">
 <div class="line">id of the region, first region has to have id 0, ids must</div>
@@ -1838,7 +1852,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>int</p></td>
 </tr>
-<tr class="row-even"><td><p>regions.ewaldregion.checkpoint</p></td>
+<tr class="row-odd"><td><p>regions.ewaldregion.checkpoint</p></td>
 <td><p>ewaldbackground.hdf5</p></td>
 <td><p>checkpoint file written by the ewaldbackground calculator</p></td>
 <td></td>

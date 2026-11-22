@@ -904,6 +904,16 @@ The following table contains the defaults input options for the calculator, The 
        | state, you have to specify a minimum threshold, which
        | can be zero
      - float+
+   * - regions.qmregion.relaxed_density
+     - false
+     - | polarize the polar regions with the relaxed density of
+       | the tracked state (orbital relaxation and, for G0W0/evGW
+       | with sigma_integrator ppm or exact, the response of the
+       | QP corrections; DFTEngine::RelaxedDensityMatrix) instead
+       | of the unrelaxed one; for BSE singlets/triplets and perturbative
+       | QP levels, xtp DFT package with an auxiliary basis, closed
+       | shell, no environment_screening or DFT-in-DFT
+     - bool
    * - regions.qmregion.environment_screening.include_kreac
      - true
      - | include the reaction field of the transition density in

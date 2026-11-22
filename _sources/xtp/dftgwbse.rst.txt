@@ -358,6 +358,21 @@ The following table contains the defaults input options for the calculator, The 
        | embedding. Degenerate levels get the gradient of their
        | mean energy.
      - 
+   * - relaxed_density
+     - OPTIONAL
+     - | State (e.g. s1, t1, or a perturbative QP level such as
+       | pqp5) whose relaxed density matrix is computed after GW-BSE
+       | and stored in the orb file (relaxed_density, relaxed_density_state):
+       | ground-state density plus the relaxed difference density
+       | of the analytic gradient, i.e. with orbital relaxation
+       | (Z-vector) and, with excited_state_forces_qp_response,
+       | the response of the QP corrections (G0W0 or evGW with
+       | sigma_integrator ppm or exact). For a QP level the density
+       | of the system with the electron added or removed. Closed
+       | shell, xtp DFT package with an auxiliary basis, no ECPs,
+       | no truncation or environment screening; external multipoles
+       | (mpsfile) are kept fixed. Needs no derivative integrals.
+     - 
    * - excited_state_forces_follow
      - OPTIONAL
      - | excited_state_forces: orb file of an earlier geometry
