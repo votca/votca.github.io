@@ -338,10 +338,12 @@ The following table contains the defaults input options for the calculator, The 
      - int+
    * - excited_state_forces
      - OPTIONAL
-     - | BSE state (e.g. s1, t1) whose analytic nuclear forces
-       | are computed after the BSE and stored in the orb file
-       | (closed shell, fixed QP corrections; needs dftpackage.xtpdft.compute_forces
-       | true)
+     - | BSE state (e.g. s1, t1, or xu1 for an open-shell UKS reference)
+       | whose analytic nuclear forces are computed after the BSE
+       | and stored in the orb file (with the response of the QP
+       | corrections, see excited_state_forces_qp_response; needs
+       | dftpackage.xtpdft.compute_forces true and libint2 with
+       | derivative integrals)
      - 
    * - qp_gradients
      - OPTIONAL
@@ -351,8 +353,12 @@ The following table contains the defaults input options for the calculator, The 
        | line shapes of photoemission spectra: a comma-separated
        | list of levels or ranges relative to homo or lumo, or
        | absolute MO indices (0-based), e.g. homo-3:lumo+3 or homo,lumo
-       | or 30:40. The levels must lie in the QP window. Closed
-       | shell, perturbative QP energies, G0W0 or evGW with sigma_integrator
+       | or 30:40. The levels must lie in the QP window. Open-shell
+       | (UKS) runs: items apply to both spins with homo/lumo of
+       | each spin, or to one spin with the prefix alpha or beta
+       | (e.g. alpha homo-1:lumo, beta lumo); the beta gradients
+       | are stored as qp_gradients_beta, qp_gradient_levels_beta
+       | . Perturbative QP energies, G0W0 or evGW with sigma_integrator
        | ppm or exact (otherwise, or with excited_state_forces_qp_response
        | false, the gradients are those of the KS energies); no
        | embedding. Degenerate levels get the gradient of their
@@ -368,8 +374,10 @@ The following table contains the defaults input options for the calculator, The 
        | (Z-vector) and, with excited_state_forces_qp_response,
        | the response of the QP corrections (G0W0 or evGW with
        | sigma_integrator ppm or exact). For a QP level the density
-       | of the system with the electron added or removed. Closed
-       | shell, xtp DFT package with an auxiliary basis, no ECPs,
+       | of the system with the electron added or removed. Open-shell
+       | (UKS) references: UKS excitons (xuN) and QP levels of
+       | one spin (pqpaN, pqpbN), QP response for sigma_integrator
+       | ppm. xtp DFT package with an auxiliary basis, no ECPs,
        | no truncation or environment screening; external multipoles
        | (mpsfile) are kept fixed. Needs no derivative integrals.
      - 
@@ -383,9 +391,9 @@ The following table contains the defaults input options for the calculator, The 
      - 
    * - excited_state_forces_qp_response
      - true
-     - | excited_state_forces: include the response of the QP corrections
-       | (sigma_integrator ppm or exact, G0W0 and evGW); false
-       | keeps them fixed
+     - | excited_state_forces and relaxed_density: include the
+       | response of the QP corrections (sigma_integrator ppm or
+       | exact, G0W0 and evGW); false keeps them fixed
      - bool
    * - mpsfile
      - OPTIONAL
@@ -423,7 +431,10 @@ The following table contains the defaults input options for the calculator, The 
        | gradients]
    * - gwbse.tasks
      - all
-     - tasks to do
+     - | tasks to do: all (GW + BSE), gw, and the BSE on the QP
+       | data of an earlier GW run (from the .orb if gw is not
+       | given): singlets, triplets (closed shell) or exciton_uks
+       | / excitons (open shell)
      - | [gw
        | singlets
        | triplets
@@ -533,7 +544,8 @@ The following table contains the defaults input options for the calculator, The 
        | of such levels; costs one more pass over the AO integrals
        | per chunk, for GW and again for the BSE. G0W0 and evGW
        | (one stream per screening build) with sigma_integrator
-       | ppm
+       | ppm, RKS and UKS; not with dynamical BSE screening (bse.dyn_screen_max_iter
+       | > 0)
      - bool
    * - gwbse.inactive_screening_radius
      - 0
@@ -911,6 +923,14 @@ The following table contains the defaults input options for the calculator, The 
      - 0.5
      - print exciton WF composition weight larger than minimum
      - float+
+   * - gwbse.bse.exciton_dipoles
+     - 0
+     - | dipoles between the lowest N singlets and N triplets (UKS:
+       | N excitons): state-to-state transition dipoles and oscillator
+       | strengths for excited-state absorption, and the unrelaxed
+       | dipole change of each state; printed and added to the
+       | output summary; 0 = off
+     - int+
    * - gwbse.bse.fragments.fragment.indices
      - REQUIRED
      - indices of atoms in this fragment, e.g. 1 3 13:17

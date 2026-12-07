@@ -272,6 +272,17 @@ keeps the bare <span class="math notranslate nohighlight">\(v\)</span>. In both 
 each singlet is logged after the BSE is solved, as an estimate of the
 linear-response contribution. With <code class="docutils literal notranslate"><span class="pre">include_kreac</span></code> the exchange column of
 the state analysis is labelled <code class="docutils literal notranslate"><span class="pre">&lt;K_x+K_reac&gt;</span></code>.</p>
+<p>Open shells (UKS references) are treated in the same way, channel by
+channel. <span class="math notranslate nohighlight">\(\Sigma^\text{reac}\)</span> is evaluated per spin with the
+occupied levels of that spin, the integrals of both spins are dressed
+with the same <span class="math notranslate nohighlight">\((1+R)^{1/2}\)</span>, and the spin-summed
+<span class="math notranslate nohighlight">\(\varepsilon\)</span> enters <span class="math notranslate nohighlight">\(W_\text{tot}\)</span>. In the BSE,
+<span class="math notranslate nohighlight">\(K^\text{reac}\)</span> couples all spin blocks, like <span class="math notranslate nohighlight">\(K^\text{x}\)</span>,
+and its first-order shift is <span class="math notranslate nohighlight">\(d^{T} R\, d\)</span>, where <span class="math notranslate nohighlight">\(d\)</span> is the
+transition density summed over both spins. For a closed shell this gives
+the singlets and triplets of the restricted calculation, which the unit
+tests check. In QM/MM such a reference is an ion; see the <code class="docutils literal notranslate"><span class="pre">xuN</span></code> state
+below.</p>
 </section>
 <section id="site-widths-and-stability">
 <h2><span class="section-number">13.4. </span>Site widths and stability<a class="headerlink" href="#site-widths-and-stability" title="Link to this heading">¶</a></h2>
@@ -425,13 +436,33 @@ polarizabilities <span class="math notranslate nohighlight">\(\alpha/\varepsilon
 <li><p>an exciton (<code class="docutils literal notranslate"><span class="pre">s1</span></code>, <code class="docutils literal notranslate"><span class="pre">t2</span></code>, …), tracked with the <code class="docutils literal notranslate"><span class="pre">statetracker</span></code> as
 usual, or</p></li>
 <li><p>a quasiparticle level (<code class="docutils literal notranslate"><span class="pre">pqpN</span></code> or <code class="docutils literal notranslate"><span class="pre">dqpN</span></code>, with <code class="docutils literal notranslate"><span class="pre">N</span></code> the HOMO or
-LUMO index), for hole and electron site energies.</p></li>
+LUMO index), for hole and electron site energies, or</p></li>
+<li><p>an exciton of an open-shell reference (<code class="docutils literal notranslate"><span class="pre">xuN</span></code>), e.g. the absorption of
+a radical ion. The reference is set by <code class="docutils literal notranslate"><span class="pre">dftpackage.charge</span></code> and
+<code class="docutils literal notranslate"><span class="pre">dftpackage.spin</span></code> (multiplicity, at least 2) of the QM region; the
+QM/MM loop converges this ion’s ground state, and UKS GW-BSE runs on
+top of it. Without <code class="docutils literal notranslate"><span class="pre">environment_screening</span></code>, <code class="docutils literal notranslate"><span class="pre">xuN</span></code> runs in the
+state-specific loop only with its relaxed density (<code class="docutils literal notranslate"><span class="pre">relaxed_density</span></code>
+<code class="docutils literal notranslate"><span class="pre">auto</span></code> or <code class="docutils literal notranslate"><span class="pre">true</span></code>; UKS Z-vector and the response of the ppm QP
+corrections, see <a class="reference internal" href="excited_state_gradients.html"><span class="doc">Excited-State Gradients and Geometry Optimization</span></a>); the unrelaxed UKS
+density is not offered there, or</p></li>
+<li><p>a QP level of one spin of such an ion (<code class="docutils literal notranslate"><span class="pre">pqpaN</span></code>, <code class="docutils literal notranslate"><span class="pre">pqpbN</span></code>, <code class="docutils literal notranslate"><span class="pre">dqpaN</span></code>,
+<code class="docutils literal notranslate"><span class="pre">dqpbN</span></code>; <code class="docutils literal notranslate"><span class="pre">N</span></code> the absolute MO index of that spin’s level), with
+<code class="docutils literal notranslate"><span class="pre">environment_screening</span></code>, or, for <code class="docutils literal notranslate"><span class="pre">pqpaN</span></code> and <code class="docutils literal notranslate"><span class="pre">pqpbN</span></code>, in the
+state-specific loop with the relaxed density of the ion state as for
+<code class="docutils literal notranslate"><span class="pre">xuN</span></code>. <code class="docutils literal notranslate"><span class="pre">pqpa4</span></code> of a doublet cation with five
+alpha electrons is its alpha HOMO: removing that electron costs the
+ionization energy of the ion; <code class="docutils literal notranslate"><span class="pre">pqpb4</span></code> its beta LUMO: adding one gains
+its electron affinity. The region charge follows the state.</p></li>
 </ul>
 <p>Charged DFT states (<code class="docutils literal notranslate"><span class="pre">e</span></code>, <code class="docutils literal notranslate"><span class="pre">h</span></code>) are refused. Their extra charge would be
-polarized in the QM/MM loop and screened a second time in GW. Unrestricted
-excitons and truncated (DFT-in-DFT) active regions are not supported.</p>
+polarized in the QM/MM loop and screened a second time in GW. For <code class="docutils literal notranslate"><span class="pre">xuN</span></code>
+the charge belongs to the reference: it polarizes the environment in the
+ground-state loop, exactly as the neutral molecule’s density does for
+<code class="docutils literal notranslate"><span class="pre">s1</span></code>, and only the excitation is in <span class="math notranslate nohighlight">\(W\)</span>. Truncated (DFT-in-DFT)
+active regions are not supported.</p>
 <p>A job proceeds as follows:</p>
-<ol class="arabic simple">
+<ol class="arabic">
 <li><p>The screening environment is assembled from the job’s polar regions,
 and <span class="math notranslate nohighlight">\(1 + R\)</span> is checked.</p></li>
 <li><p>The QM/MM loop converges the <strong>ground state</strong>: DFT and the polar
@@ -448,6 +479,12 @@ output, the ground-state total energy <code class="docutils literal notranslate"
 <li><p><code class="docutils literal notranslate"><span class="pre">s</span></code> or <code class="docutils literal notranslate"><span class="pre">t</span></code>, the excitation energy of the tracked exciton, if the
 job’s state is one.</p></li>
 </ul>
+<p>For an <code class="docutils literal notranslate"><span class="pre">xuN</span></code> job only <code class="docutils literal notranslate"><span class="pre">xu</span></code>, the excitation energy of the tracked
+exciton of the ion, is reported; for a spin QP level only <code class="docutils literal notranslate"><span class="pre">qp</span></code>, the
+energy to remove the electron from (<code class="docutils literal notranslate"><span class="pre">-E</span></code>, occupied) or add it to
+(<code class="docutils literal notranslate"><span class="pre">+E</span></code>, empty) that level of the ion. <code class="docutils literal notranslate"><span class="pre">e</span></code>, <code class="docutils literal notranslate"><span class="pre">h</span></code>, <code class="docutils literal notranslate"><span class="pre">s</span></code> and <code class="docutils literal notranslate"><span class="pre">t</span></code> refer to
+a neutral closed-shell reference and are left out, and <code class="docutils literal notranslate"><span class="pre">-j</span> <span class="pre">read</span></code>
+does not use <code class="docutils literal notranslate"><span class="pre">xu</span></code>.</p>
 </li>
 </ol>
 <p>A screened job therefore needs no separate ground-state job. When writing

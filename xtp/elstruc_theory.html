@@ -59,7 +59,10 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#constrained-density-functional-theory">2.2. Constrained Density-Functional Theory</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#many-body-green-s-functions-and-the-bethe-salpeter-equation">2.3. Many-Body Green’s Functions and the Bethe-Salpeter Equation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#many-body-green-s-functions-and-the-bethe-salpeter-equation">2.3. Many-Body Green’s Functions and the Bethe-Salpeter Equation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#transition-dipoles-and-excited-state-absorption">2.3.1. Transition dipoles and excited-state absorption</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="projection_embedding.html">3. Projection-Based Embedding (DFT-in-DFT)</a></li>
@@ -210,6 +213,42 @@ H^{\text{res}}_{vc,v'c'}&amp;=D_{vc,v'c'}+\eta K^\mathrm{x}_{vc,v'c'}+K^\mathrm{
 \end{align}\end{split}\]</div>
 <p>and <span class="math notranslate nohighlight">\(\eta=2\)</span> (<span class="math notranslate nohighlight">\(\eta=0\)</span>) for singlet (triplet) excitations.
 Here, <span class="math notranslate nohighlight">\(K^\text{x}\)</span> is the repulsive exchange interaction originating from the bare Coulomb term <span class="math notranslate nohighlight">\(v_\mathrm{C}\)</span>, while the direct interaction <span class="math notranslate nohighlight">\(K^\text{d}\)</span> contains the attractive, but screened, interaction <span class="math notranslate nohighlight">\(W\)</span> between electron and hole, causing the binding of the electron-hole pair. In <a class="reference internal" href="#equation-equ-theory-kd">Eq.2.13</a> it is assumed that the dynamic properties of <span class="math notranslate nohighlight">\(W(\omega)\)</span> are negligible, and the computationally less demanding static approximation <span class="math notranslate nohighlight">\(\omega=0\)</span> is employed.</p>
+<section id="transition-dipoles-and-excited-state-absorption">
+<h3><span class="section-number">2.3.1. </span>Transition dipoles and excited-state absorption<a class="headerlink" href="#transition-dipoles-and-excited-state-absorption" title="Link to this heading">¶</a></h3>
+<p>The transition dipole from the ground state to a singlet exciton <span class="math notranslate nohighlight">\(S\)</span>
+(length gauge, electron charge <span class="math notranslate nohighlight">\(-1\)</span>) is</p>
+<div class="math notranslate nohighlight" id="equation-equ-theory-trdip">
+<span class="eqno">(2.14)<a class="headerlink" href="#equation-equ-theory-trdip" title="Link to this equation">¶</a></span>\[\boldsymbol{\mu}_{0S} = -\sqrt{2}\sum_{vc}\left(A_{vc}^S+B_{vc}^S\right)\langle\phi_c|\mathbf{r}|\phi_v\rangle,\]</div>
+<p>where <span class="math notranslate nohighlight">\(\sqrt{2}\)</span> comes from the two spin channels of the spin-adapted
+singlet, and the oscillator strength is
+<span class="math notranslate nohighlight">\(f_S=\tfrac{2}{3}\Omega_S|\boldsymbol{\mu}_{0S}|^2\)</span>.</p>
+<p>The dipole matrix elements between two excitons <span class="math notranslate nohighlight">\(S_i\)</span> and <span class="math notranslate nohighlight">\(S_j\)</span>
+of the same spin (singlet-singlet or triplet-triplet; singlet-triplet
+elements vanish) follow from the Slater-Condon rules in the space of
+single excitations,</p>
+<div class="math notranslate nohighlight" id="equation-equ-theory-excdip">
+<span class="eqno">(2.15)<a class="headerlink" href="#equation-equ-theory-excdip" title="Link to this equation">¶</a></span>\[\langle S_i|\mathbf{d}|S_j\rangle-\delta_{ij}\langle 0|\mathbf{d}|0\rangle
+= -\sum_{cc'}F^{ij}_{cc'}\langle\phi_c|\mathbf{r}|\phi_{c'}\rangle
+  +\sum_{vv'}E^{ij}_{vv'}\langle\phi_v|\mathbf{r}|\phi_{v'}\rangle,\]</div>
+<p>with <span class="math notranslate nohighlight">\(F^{ij}=\mathbf{A}^{i\,T}\mathbf{A}^j+\mathbf{B}^{i\,T}\mathbf{B}^j\)</span>
+and <span class="math notranslate nohighlight">\(E^{ij}=\mathbf{A}^i\mathbf{A}^{j\,T}+\mathbf{B}^i\mathbf{B}^{j\,T}\)</span>
+(<span class="math notranslate nohighlight">\(\mathbf{A}\)</span>, <span class="math notranslate nohighlight">\(\mathbf{B}\)</span> as <span class="math notranslate nohighlight">\((v,c)\)</span> matrices). The
+electron moves between unoccupied orbitals and the hole, a missing
+electron, between occupied ones, hence the opposite signs of the two terms.
+In the TDA (<span class="math notranslate nohighlight">\(\mathbf{B}=0\)</span>) this is exact within the space of single
+excitations; for the full BSE it is the quasi-boson approximation, without
+<span class="math notranslate nohighlight">\(\mathbf{A}\)</span>-<span class="math notranslate nohighlight">\(\mathbf{B}\)</span> cross terms (a quadratic-response
+treatment would add further terms). For <span class="math notranslate nohighlight">\(i\neq j\)</span> this gives the
+transition dipoles for excited-state absorption, with
+<span class="math notranslate nohighlight">\(f_{ij}=\tfrac{2}{3}(\Omega_j-\Omega_i)|\langle S_i|\mathbf{d}|S_j\rangle|^2\)</span>;
+for <span class="math notranslate nohighlight">\(i=j\)</span> the unrelaxed change of the dipole moment on excitation,
+the dipole of the unrelaxed difference density. Both are independent of the
+origin. For excitons of an unrestricted (UKS) reference the same
+expression holds in each spin block, with the alpha or beta orbitals and
+amplitudes, and the two blocks add (no spin factor). They are printed by the
+<code class="docutils literal notranslate"><span class="pre">gwbse</span></code> option <code class="docutils literal notranslate"><span class="pre">bse.exciton_dipoles</span></code> and by the tool <code class="docutils literal notranslate"><span class="pre">excitondipoles</span></code>
+from an existing <code class="docutils literal notranslate"><span class="pre">.orb</span></code> file.</p>
+</section>
 </section>
 </section>
 

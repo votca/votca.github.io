@@ -277,9 +277,15 @@ is stored in the orb file (<code class="docutils literal notranslate"><span clas
 QP Hamiltonian); the levels must lie in the QP window.</p></li>
 <li><p>For KS-degenerate levels only the gradient of the mean energy is
 defined; each partner gets this gradient (logged).</p></li>
-<li><p>The restrictions of the excited-state forces apply (closed shell, RI, no
-embedding, G0W0 or evGW with <code class="docutils literal notranslate"><span class="pre">ppm</span></code> or <code class="docutils literal notranslate"><span class="pre">exact</span></code>; otherwise the
+<li><p>The restrictions of the excited-state forces apply (RI, no embedding,
+G0W0 or evGW with <code class="docutils literal notranslate"><span class="pre">ppm</span></code> or <code class="docutils literal notranslate"><span class="pre">exact</span></code>; otherwise the
 gradient of the KS energy with fixed corrections is returned).</p></li>
+<li><p>Open-shell (UKS) runs: each item applies to both spins, with <code class="docutils literal notranslate"><span class="pre">homo</span></code>
+and <code class="docutils literal notranslate"><span class="pre">lumo</span></code> of each spin, unless it starts with <code class="docutils literal notranslate"><span class="pre">alpha</span></code> or <code class="docutils literal notranslate"><span class="pre">beta</span></code>
+(<code class="docutils literal notranslate"><span class="pre">qp_gradients</span> <span class="pre">alpha</span> <span class="pre">homo-1:lumo,</span> <span class="pre">beta</span> <span class="pre">lumo</span></code>). The alpha gradients are
+stored as <code class="docutils literal notranslate"><span class="pre">qp_gradients</span></code>/<code class="docutils literal notranslate"><span class="pre">qp_gradient_levels</span></code>, the beta ones as
+<code class="docutils literal notranslate"><span class="pre">qp_gradients_beta</span></code>/<code class="docutils literal notranslate"><span class="pre">qp_gradient_levels_beta</span></code>. Each level needs its
+own UKS Lagrangian (the integrals are not shared between levels).</p></li>
 </ul>
 <p>Gradients can be added to an existing orb file without repeating DFT and
 GW-BSE, which matters for large molecules: <code class="docutils literal notranslate"><span class="pre">dftgwbse</span></code> with
@@ -338,10 +344,86 @@ the density with the electron added or removed) and prints its dipole
 change from the ground state. The response of the QP corrections
 follows <code class="docutils literal notranslate"><span class="pre">excited_state_forces_qp_response</span></code>. With <code class="docutils literal notranslate"><span class="pre">tasks</span> <span class="pre">gradients</span></code> it
 is computed from an earlier run.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">qmmm</span></code>: <code class="docutils literal notranslate"><span class="pre">qmregion.relaxed_density</span> <span class="pre">true</span></code> polarizes the polar regions
-with the relaxed density of the tracked state in the iterative scheme
-(not with <code class="docutils literal notranslate"><span class="pre">environment_screening</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">qmmm</span></code>: in the iterative scheme the polar regions are polarized by the
+relaxed density of the tracked state by default
+(<code class="docutils literal notranslate"><span class="pre">qmregion.relaxed_density</span> <span class="pre">auto</span></code>). This holds where it is available:
+BSE singlets and triplets and perturbative QP levels, the xtp DFT
+package with an auxiliary basis, no ECP, no DFT-in-DFT, no QSGW, and
+<code class="docutils literal notranslate"><span class="pre">bse.use_Hqp_offdiag</span> <span class="pre">false</span></code>. Otherwise the unrelaxed density is used,
+and the log says why. <code class="docutils literal notranslate"><span class="pre">true</span></code> requires the relaxed density (an error
+where it is not available), <code class="docutils literal notranslate"><span class="pre">false</span></code> keeps the unrelaxed one. Each
+QM/MM iteration then solves one Z-vector equation for the tracked
+state. With <code class="docutils literal notranslate"><span class="pre">environment_screening</span></code> the environment sees the ground
+state only, so no excited-state density is used.</p></li>
 </ul>
+<p>UKS excitons (<code class="docutils literal notranslate"><span class="pre">xuN</span></code>, open-shell references) have relaxed densities as
+well (<code class="docutils literal notranslate"><span class="pre">DFTEngine::BSEExcitationRelaxedDensityUKS</span></code>). The same Lagrangian
+is used per spin: the exchange couples all spin blocks, the direct terms
+stay within a spin block, and the screening is spin summed. The orbital
+response is an unrestricted Z-vector, with the Fock response
+<span class="math notranslate nohighlight">\(G_s = J[d_\alpha + d_\beta] - a_x K[d_s] + \sum_t f_\mathrm{xc}^{st} d_t\)</span>.
+With <code class="docutils literal notranslate"><span class="pre">excited_state_forces_qp_response</span></code> (the default) the QP
+corrections of both spins respond as in the closed-shell case: G0W0 or
+evGW with <code class="docutils literal notranslate"><span class="pre">sigma_integrator</span> <span class="pre">ppm</span></code> or <code class="docutils literal notranslate"><span class="pre">exact</span></code> (<code class="docutils literal notranslate"><span class="pre">cda</span></code> keeps them
+fixed, as for closed shells). The screening is spin summed: one
+plasmon-pole model (<span class="math notranslate nohighlight">\(\epsilon(0)\)</span> and <span class="math notranslate nohighlight">\(\epsilon(i\nu)\)</span> with
+<span class="math notranslate nohighlight">\(2\Delta/(\Delta^2+\nu^2)\)</span> per spin), or for <code class="docutils literal notranslate"><span class="pre">exact</span></code> one RPA pair
+problem over the stacked alpha and beta transitions,
+<span class="math notranslate nohighlight">\(C = \Delta^{1/2}(\Delta + 2 b b^T)\Delta^{1/2}\)</span> (factor 1 per spin
+in <span class="math notranslate nohighlight">\(\Sigma_c\)</span>; the closed-shell code has 2 and <span class="math notranslate nohighlight">\(4bb^T\)</span>),
+differentiated in the eigenbasis of <span class="math notranslate nohighlight">\(C\)</span> as there; <span class="math notranslate nohighlight">\(\Sigma_x\)</span>,
+<span class="math notranslate nohighlight">\(\Sigma_c\)</span> and <span class="math notranslate nohighlight">\(v_\mathrm{xc}\)</span> are those of each spin. The
+adjoint couples the spins only through the screening (evGW: one GMRES over
+both spins, with the out-of-window shift of each spin), and the
+<span class="math notranslate nohighlight">\(v_\mathrm{xc}\)</span> expectation values add
+<span class="math notranslate nohighlight">\(Q_s \mathrel{+}= 2 V^s_\mathrm{xc} u_s\)</span> and
+<span class="math notranslate nohighlight">\(L_s \mathrel{+}= 2 \sum_t f_\mathrm{xc}^{st} U_t\)</span>. Perturbative QP
+levels of one spin (<code class="docutils literal notranslate"><span class="pre">pqpaN</span></code>, <code class="docutils literal notranslate"><span class="pre">pqpbN</span></code>) have relaxed densities in the
+same way: the density of the ion with the electron removed from (occupied)
+or added to (empty) that level. Both <code class="docutils literal notranslate"><span class="pre">dftgwbse</span></code> (<code class="docutils literal notranslate"><span class="pre">relaxed_density</span>
+<span class="pre">xu1</span></code>, <code class="docutils literal notranslate"><span class="pre">pqpa4</span></code>, …) and the iterative <code class="docutils literal notranslate"><span class="pre">qmmm</span></code> scheme use it. For a
+closed shell it reproduces the RKS
+singlet and triplet densities (<code class="docutils literal notranslate"><span class="pre">[X;</span> <span class="pre">\pm</span> <span class="pre">X]/\sqrt</span> <span class="pre">2</span></code>) and the RKS QP-level
+densities, with and without the QP response. For the water cation
+(PBE0/def2-SVP, TDA and full BSE, fixed corrections) the dipole change
+agrees with finite fields to about <span class="math notranslate nohighlight">\(10^{-5}\)</span> relative. With the QP
+response (PBE0/def2-SVP, full BSE, field along z) it is 0.042084 against
+0.042083 by finite fields for XU1 with G0W0 (0.01986 with the corrections
+kept fixed) and 0.0358616 against 0.0358613 with evGW; the QP levels
+<code class="docutils literal notranslate"><span class="pre">pqpa4</span></code>, <code class="docutils literal notranslate"><span class="pre">pqpa5</span></code>, <code class="docutils literal notranslate"><span class="pre">pqpb3</span></code> and <code class="docutils literal notranslate"><span class="pre">pqpb4</span></code> agree to <span class="math notranslate nohighlight">\(10^{-6}\)</span>.</p>
+<p>The QP response makes the density as sensitive as the QP energies: where a
+level in the QP window has two QP solutions of comparable weight (high
+virtuals of small ions in small basis sets), the energy is not smooth and
+the iterative QM/MM loop can oscillate. CH4<sup>+</sup> (PBE, 3-21G, G0W0,
+default windows) is such a case; evGW in a QP window without those levels
+converges in four iterations.</p>
+<p>The same Lagrangian gives the nuclear gradient of UKS excitons
+(<code class="docutils literal notranslate"><span class="pre">excited_state_forces</span> <span class="pre">xu1</span></code>, with <code class="docutils literal notranslate"><span class="pre">dftpackage.xtpdft.compute_forces</span></code>
+for the UKS ground-state forces; libint2 with derivative integrals). Per
+spin the energy-weighted density is that of the closed-shell case with
+the UKS factors, <span class="math notranslate nohighlight">\(W_{s,ij} \mathrel{+}= G_{s,ij}[\tilde P] +
+(G_u)_{s,ij}\)</span>, <span class="math notranslate nohighlight">\(W_{s,ai} = \tfrac12 (Q_{s,ia} - Z_{s,ai}
+\epsilon_{s,i})\)</span>; the two-electron terms are RI-J with the total
+densities, the exact exchange <span class="math notranslate nohighlight">\(-a_x \sum_s\)</span> with the occupied
+orbitals of each spin, and the XC term the first-order change of the UKS
+ground-state XC gradient along <span class="math notranslate nohighlight">\(\tilde P_s + U_s\)</span>
+(<code class="docutils literal notranslate"><span class="pre">Vxc_Potential::GradientResponseUKS</span></code>). Root following
+(<code class="docutils literal notranslate"><span class="pre">excited_state_forces_follow</span></code>) sums the overlaps of the alpha and beta
+blocks. For a closed shell the UKS gradient equals the RKS singlet one to
+<span class="math notranslate nohighlight">\(10^{-8}\)</span> Ha/Bohr (fixed corrections, G0W0, evGW, QP levels, TDA and
+full BSE). For the water cation (PBE0/def2-SVP, full BSE, directional
+finite differences with 5e-4 Å) dΩ/dR·d is 0.0343351 against 0.0343351
+(G0W0, QP response), 0.0360761 against 0.0360759 (evGW) and, with fixed
+corrections, agrees to <span class="math notranslate nohighlight">\(10^{-5}\)</span> relative (TDA and full). The QP
+levels of one spin (<code class="docutils literal notranslate"><span class="pre">qp_gradients</span></code>) agree with finite differences of the
+QP energies to <span class="math notranslate nohighlight">\(10^{-7}\)</span> Ha/Bohr (G0W0: alpha 4, 5, beta 3, 4, 5)
+and <span class="math notranslate nohighlight">\(4\times 10^{-7}\)</span> (evGW). With the exact self-energy (QP
+window 0–8, which leaves out a beta virtual whose QP solution switches
+branch at fields of <span class="math notranslate nohighlight">\(10^{-4}\)</span> a.u.) the XU1 dipole change is 0.0438846
+against 0.0438846 (G0W0) and 0.0370462 against 0.0370462 (evGW), the
+forces 0.0339523 against 0.0339523 (G0W0) and 0.0354749 against 0.0354749
+(evGW), and the QP-level gradients and <code class="docutils literal notranslate"><span class="pre">pqpa4</span></code>/<code class="docutils literal notranslate"><span class="pre">pqpb4</span></code> densities agree
+to <span class="math notranslate nohighlight">\(10^{-8}\)</span>.</p>
 <p>For water (PBE0/def2-SVP, full BSE), the dipole change of the relaxed S1
 density agrees with finite-field derivatives of the S1 energy to
 <span class="math notranslate nohighlight">\(4\times 10^{-7}\)</span> (G0W0) and <span class="math notranslate nohighlight">\(3\times 10^{-6}\)</span> (evGW)
@@ -542,7 +624,9 @@ with the exact self-energy, in agreement with <a class="reference internal" href
 <section id="limitations">
 <h2><span class="section-number">6.5. </span>Limitations<a class="headerlink" href="#limitations" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>Closed-shell ground states; singlet and triplet BSE states.</p></li>
+<li><p>Closed-shell ground states with singlet and triplet BSE states, or UKS
+(open-shell) ground states with UKS excitons (<code class="docutils literal notranslate"><span class="pre">xuN</span></code>) and QP levels of
+one spin.</p></li>
 <li><p>Only the xtp DFT package, with an auxiliary basis (RI).</p></li>
 <li><p>No embedding or environment screening (QM/MM), no truncated bases.</p></li>
 <li><p>No off-diagonal QP Hamiltonian in the BSE (<code class="docutils literal notranslate"><span class="pre">use_Hqp_offdiag</span></code>), no

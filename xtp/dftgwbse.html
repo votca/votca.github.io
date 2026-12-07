@@ -636,10 +636,12 @@ The following table contains the defaults input options for the calculator, The 
 <tr class="row-even"><td><p>excited_state_forces</p></td>
 <td><p>OPTIONAL</p></td>
 <td><div class="line-block">
-<div class="line">BSE state (e.g. s1, t1) whose analytic nuclear forces</div>
-<div class="line">are computed after the BSE and stored in the orb file</div>
-<div class="line">(closed shell, fixed QP corrections; needs dftpackage.xtpdft.compute_forces</div>
-<div class="line">true)</div>
+<div class="line">BSE state (e.g. s1, t1, or xu1 for an open-shell UKS reference)</div>
+<div class="line">whose analytic nuclear forces are computed after the BSE</div>
+<div class="line">and stored in the orb file (with the response of the QP</div>
+<div class="line">corrections, see excited_state_forces_qp_response; needs</div>
+<div class="line">dftpackage.xtpdft.compute_forces true and libint2 with</div>
+<div class="line">derivative integrals)</div>
 </div>
 </td>
 <td></td>
@@ -653,8 +655,12 @@ The following table contains the defaults input options for the calculator, The 
 <div class="line">line shapes of photoemission spectra: a comma-separated</div>
 <div class="line">list of levels or ranges relative to homo or lumo, or</div>
 <div class="line">absolute MO indices (0-based), e.g. homo-3:lumo+3 or homo,lumo</div>
-<div class="line">or 30:40. The levels must lie in the QP window. Closed</div>
-<div class="line">shell, perturbative QP energies, G0W0 or evGW with sigma_integrator</div>
+<div class="line">or 30:40. The levels must lie in the QP window. Open-shell</div>
+<div class="line">(UKS) runs: items apply to both spins with homo/lumo of</div>
+<div class="line">each spin, or to one spin with the prefix alpha or beta</div>
+<div class="line">(e.g. alpha homo-1:lumo, beta lumo); the beta gradients</div>
+<div class="line">are stored as qp_gradients_beta, qp_gradient_levels_beta</div>
+<div class="line">. Perturbative QP energies, G0W0 or evGW with sigma_integrator</div>
 <div class="line">ppm or exact (otherwise, or with excited_state_forces_qp_response</div>
 <div class="line">false, the gradients are those of the KS energies); no</div>
 <div class="line">embedding. Degenerate levels get the gradient of their</div>
@@ -674,8 +680,10 @@ The following table contains the defaults input options for the calculator, The 
 <div class="line">(Z-vector) and, with excited_state_forces_qp_response,</div>
 <div class="line">the response of the QP corrections (G0W0 or evGW with</div>
 <div class="line">sigma_integrator ppm or exact). For a QP level the density</div>
-<div class="line">of the system with the electron added or removed. Closed</div>
-<div class="line">shell, xtp DFT package with an auxiliary basis, no ECPs,</div>
+<div class="line">of the system with the electron added or removed. Open-shell</div>
+<div class="line">(UKS) references: UKS excitons (xuN) and QP levels of</div>
+<div class="line">one spin (pqpaN, pqpbN), QP response for sigma_integrator</div>
+<div class="line">ppm. xtp DFT package with an auxiliary basis, no ECPs,</div>
 <div class="line">no truncation or environment screening; external multipoles</div>
 <div class="line">(mpsfile) are kept fixed. Needs no derivative integrals.</div>
 </div>
@@ -697,9 +705,9 @@ The following table contains the defaults input options for the calculator, The 
 <tr class="row-even"><td><p>excited_state_forces_qp_response</p></td>
 <td><p>true</p></td>
 <td><div class="line-block">
-<div class="line">excited_state_forces: include the response of the QP corrections</div>
-<div class="line">(sigma_integrator ppm or exact, G0W0 and evGW); false</div>
-<div class="line">keeps them fixed</div>
+<div class="line">excited_state_forces and relaxed_density: include the</div>
+<div class="line">response of the QP corrections (sigma_integrator ppm or</div>
+<div class="line">exact, G0W0 and evGW); false keeps them fixed</div>
 </div>
 </td>
 <td><p>bool</p></td>
@@ -756,7 +764,13 @@ The following table contains the defaults input options for the calculator, The 
 </tr>
 <tr class="row-odd"><td><p>gwbse.tasks</p></td>
 <td><p>all</p></td>
-<td><p>tasks to do</p></td>
+<td><div class="line-block">
+<div class="line">tasks to do: all (GW + BSE), gw, and the BSE on the QP</div>
+<div class="line">data of an earlier GW run (from the .orb if gw is not</div>
+<div class="line">given): singlets, triplets (closed shell) or exciton_uks</div>
+<div class="line">/ excitons (open shell)</div>
+</div>
+</td>
 <td><div class="line-block">
 <div class="line">[gw</div>
 <div class="line">singlets</div>
@@ -936,7 +950,8 @@ The following table contains the defaults input options for the calculator, The 
 <div class="line">of such levels; costs one more pass over the AO integrals</div>
 <div class="line">per chunk, for GW and again for the BSE. G0W0 and evGW</div>
 <div class="line">(one stream per screening build) with sigma_integrator</div>
-<div class="line">ppm</div>
+<div class="line">ppm, RKS and UKS; not with dynamical BSE screening (bse.dyn_screen_max_iter</div>
+<div class="line">&gt; 0)</div>
 </div>
 </td>
 <td><p>bool</p></td>
@@ -1528,22 +1543,34 @@ The following table contains the defaults input options for the calculator, The 
 <td><p>print exciton WF composition weight larger than minimum</p></td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-odd"><td><p>gwbse.bse.fragments.fragment.indices</p></td>
+<tr class="row-odd"><td><p>gwbse.bse.exciton_dipoles</p></td>
+<td><p>0</p></td>
+<td><div class="line-block">
+<div class="line">dipoles between the lowest N singlets and N triplets (UKS:</div>
+<div class="line">N excitons): state-to-state transition dipoles and oscillator</div>
+<div class="line">strengths for excited-state absorption, and the unrelaxed</div>
+<div class="line">dipole change of each state; printed and added to the</div>
+<div class="line">output summary; 0 = off</div>
+</div>
+</td>
+<td><p>int+</p></td>
+</tr>
+<tr class="row-even"><td><p>gwbse.bse.fragments.fragment.indices</p></td>
 <td><p>REQUIRED</p></td>
 <td><p>indices of atoms in this fragment, e.g. 1 3 13:17</p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p>localize.max_iterations</p></td>
+<tr class="row-odd"><td><p>localize.max_iterations</p></td>
 <td><p>10000</p></td>
 <td><p>Maximum number of iterations for PM Localization</p></td>
 <td><p>int+</p></td>
 </tr>
-<tr class="row-odd"><td><p>localize.convergence_limit</p></td>
+<tr class="row-even"><td><p>localize.convergence_limit</p></td>
 <td><p>1e-5</p></td>
 <td><p>Convergence criteria for PM localization</p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p>localize.method</p></td>
+<tr class="row-odd"><td><p>localize.method</p></td>
 <td><p>unitary-optimizer</p></td>
 <td><p>Method for the localization optimization</p></td>
 <td><div class="line-block">
@@ -1552,17 +1579,17 @@ The following table contains the defaults input options for the calculator, The 
 </div>
 </td>
 </tr>
-<tr class="row-odd"><td><p>logging_file</p></td>
+<tr class="row-even"><td><p>logging_file</p></td>
 <td><p>OPTIONAL</p></td>
 <td><p>File to send logging data to.</p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p>archiveA</p></td>
+<tr class="row-odd"><td><p>archiveA</p></td>
 <td><p>OPTIONAL</p></td>
 <td><p>orbfile for moleculeA of guess</p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p>archiveB</p></td>
+<tr class="row-even"><td><p>archiveB</p></td>
 <td><p>OPTIONAL</p></td>
 <td><p>orbfile for moleculeA of guess</p></td>
 <td></td>

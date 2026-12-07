@@ -787,9 +787,30 @@ Hamiltonian reproduce themselves. <code class="docutils literal notranslate"><sp
 perturbative step (<code class="docutils literal notranslate"><span class="pre">mode=G0W0</span></code> or <code class="docutils literal notranslate"><span class="pre">evGW</span></code>), whose QP energies are the
 starting point. The QSGW energies replace the perturbative ones, and the
 BSE is set up in the QSGW orbitals.</p>
-<p>QSGW is available for closed shells (RKS) with <code class="docutils literal notranslate"><span class="pre">sigma_integrator=ppm</span></code> or
-<code class="docutils literal notranslate"><span class="pre">exact</span></code>. With <code class="docutils literal notranslate"><span class="pre">cda</span></code> it stops with an error: the quadrature becomes
-ill-conditioned as the orbitals rotate.</p>
+<p>QSGW is available with <code class="docutils literal notranslate"><span class="pre">sigma_integrator=ppm</span></code> or <code class="docutils literal notranslate"><span class="pre">exact</span></code>, for closed
+shells (RKS) and open shells (UKS). With <code class="docutils literal notranslate"><span class="pre">cda</span></code> it stops with an error: the
+quadrature becomes ill-conditioned as the orbitals rotate.</p>
+<p>For UKS, each spin has its own Hamiltonian, energies and orbitals
+<span class="math notranslate nohighlight">\(U_\alpha\)</span>, <span class="math notranslate nohighlight">\(U_\beta\)</span>. The two are coupled in two ways:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(W\)</span> is built from both rotated channels;</p></li>
+<li><p>the Hartree update <span class="math notranslate nohighlight">\(\Delta J\)</span> contains the change of the <em>total</em>
+(<span class="math notranslate nohighlight">\(\alpha+\beta\)</span>) density.</p></li>
+</ul>
+<p>One Anderson history mixes <span class="math notranslate nohighlight">\([\tilde\Sigma_\alpha;
+\tilde\Sigma_\beta]\)</span>. The virtual window is trimmed at the first level
+whose perturbative correction is too large in either spin. The QSGW
+orbitals and energies are stored in <code class="docutils literal notranslate"><span class="pre">QPdiag_alpha</span></code> and <code class="docutils literal notranslate"><span class="pre">QPdiag_beta</span></code>.
+The UKS BSE, transition dipoles, exciton densities and <span class="math notranslate nohighlight">\(\langle
+S^2\rangle\)</span> all use them. The reference <span class="math notranslate nohighlight">\(\langle S^2\rangle\)</span> is
+then that of the QSGW determinant. For a closed shell, the UKS path
+reproduces RKS QSGW (unit test).</p>
+<p>For H<sub>2</sub>CO<sup>+</sup> (def2-SVP, G0W0 seed, <code class="docutils literal notranslate"><span class="pre">ppm</span></code>), the
+starting-point dependence of the frontier levels drops from 0.4–0.8 eV
+(<a class="reference external" href="mailto:G0W0&#37;&#52;&#48;PBE">G0W0<span>&#64;</span>PBE</a> vs <a class="reference external" href="mailto:G0W0&#37;&#52;&#48;PBE0">G0W0<span>&#64;</span>PBE0</a>) to 0.005–0.03 eV with QSGW. Here <code class="docutils literal notranslate"><span class="pre">exact</span></code> with
+the default <code class="docutils literal notranslate"><span class="pre">eta</span></code> (0.001 Ha) did not converge. <code class="docutils literal notranslate"><span class="pre">eta=0.01</span></code> or
+<code class="docutils literal notranslate"><span class="pre">qsgw_regularization=srg</span></code> did: poles of the open-shell
+<span class="math notranslate nohighlight">\(\Sigma_c\)</span> come close to QP energies.</p>
 <section id="the-qsgw-hamiltonian">
 <h3><a class="toc-backref" href="#id42" role="doc-backlink"><span class="section-number">5.6.1. </span>The QSGW Hamiltonian</a><a class="headerlink" href="#the-qsgw-hamiltonian" title="Link to this heading">¶</a></h3>
 <p>In the DFT orbitals of the GW window the QSGW Hamiltonian is</p>
@@ -1183,7 +1204,11 @@ of 163 occupied levels below the windows) the stored integrals go from
 chunks). In evGW the stream is repeated at every build of the screening
 (<code class="docutils literal notranslate"><span class="pre">screening_update</span></code>): for the same system, 6 builds made the run 40 %
 longer (574 to 803 s) at the same memory saving. Implemented for G0W0 and
-evGW with <code class="docutils literal notranslate"><span class="pre">sigma_integrator</span> <span class="pre">ppm</span></code>.</p>
+evGW with <code class="docutils literal notranslate"><span class="pre">sigma_integrator</span> <span class="pre">ppm</span></code>, closed and open shells; for UKS the
+same number of levels is streamed in both spin channels (at most the
+occupied levels of the minority channel), one pass per channel. Not with
+the dynamical screening of the BSE, which needs the response at other
+frequencies.</p>
 </section>
 <section id="platforms">
 <h3><a class="toc-backref" href="#id54" role="doc-backlink"><span class="section-number">5.9.3. </span>Platforms</a><a class="headerlink" href="#platforms" title="Link to this heading">¶</a></h3>
