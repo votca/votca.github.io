@@ -204,7 +204,18 @@ The following table contains the defaults input options for the calculator, The 
 </div>
 </td>
 </tr>
-<tr class="row-even"><td><p>job_name</p></td>
+<tr class="row-even"><td><p>polar.guess</p></td>
+<td><p>OPTIONAL</p></td>
+<td><div class="line-block">
+<div class="line">checkpoint (hdf5) of an earlier qmmm job of the same setup,</div>
+<div class="line">e.g. the previous step of a geometry optimization: its</div>
+<div class="line">induced moments of this region start the first solve (ignored</div>
+<div class="line">with a warning if the segments differ)</div>
+</div>
+</td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>job_name</p></td>
 <td><p>system</p></td>
 <td><div class="line-block">
 <div class="line">Input file name without extension, also used for intermediate</div>
@@ -213,17 +224,17 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p>input</p></td>
+<tr class="row-even"><td><p>input</p></td>
 <td><p>OPTIONAL</p></td>
 <td><p>mps to read from, otherwise use job_name</p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p>output</p></td>
+<tr class="row-odd"><td><p>output</p></td>
 <td><p>OPTIONAL</p></td>
 <td><p>File to write mps and polarisation to</p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p>mode</p></td>
+<tr class="row-even"><td><p>mode</p></td>
 <td><p>qmpackage</p></td>
 <td><p>Read the polar target from a file or a qmpackage logfile</p></td>
 <td><div class="line-block">
@@ -232,12 +243,12 @@ The following table contains the defaults input options for the calculator, The 
 </div>
 </td>
 </tr>
-<tr class="row-even"><td><p>target_polarisability</p></td>
+<tr class="row-odd"><td><p>target_polarisability</p></td>
 <td><p>OPTIONAL</p></td>
 <td><p>should have this format: pxx pxy pxz pyy pyz pzz</p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p>qmpackage</p></td>
+<tr class="row-even"><td><p>qmpackage</p></td>
 <td><p>orca</p></td>
 <td><div class="line-block">
 <div class="line">qmpackage name if mode is qmpackage: orca (polarizability</div>
@@ -251,7 +262,7 @@ The following table contains the defaults input options for the calculator, The 
 </div>
 </td>
 </tr>
-<tr class="row-even"><td><p>logfile</p></td>
+<tr class="row-odd"><td><p>logfile</p></td>
 <td><p>system.log</p></td>
 <td><div class="line-block">
 <div class="line">logfile of qmpackage to read Target polarisability from</div>
@@ -260,12 +271,12 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p>tolerance</p></td>
+<tr class="row-even"><td><p>tolerance</p></td>
 <td><p>1e-4</p></td>
 <td><p>convergence tolerance</p></td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-even"><td><p>iterations</p></td>
+<tr class="row-odd"><td><p>iterations</p></td>
 <td><p>100</p></td>
 <td><p>maximum number of iterations</p></td>
 <td><p>int+</p></td>

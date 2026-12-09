@@ -421,6 +421,15 @@ The following table contains the defaults input options for the calculator, The 
        | keeps the response to the DFT density). No effect without
        | environment screening or with qsgw_hartree_update=false
      - bool
+   * - regions.qmregion.gwbse.gw.reaction_shift_in_g
+     - true
+     - | Environment screening with G0W0: the poles of G in Sigma_c
+       | are placed at the starting energies plus the static Sigma_reac
+       | shifts (W unchanged), so the QP energies follow Sigma_reac
+       | fully instead of Z Sigma_reac, as they do in evGW. No
+       | effect without environment screening or with evGW/QSGW;
+       | false restores the earlier G0W0 behaviour
+     - bool
    * - regions.qmregion.gwbse.gw.out_of_window_shift
      - max
      - | Shift of the RPA energies of levels outside the GW window
@@ -584,7 +593,9 @@ The following table contains the defaults input options for the calculator, The 
      - 
    * - regions.qmregion.dftpackage.externalfield
      - OPTIONAL
-     - Field given in x y z components
+     - | Homogeneous field F in x y z components: adds -F.(r-R_com)
+       | for the electrons and Z_A F.(R_A-R_com) for the nuclei,
+       | so dE/dF is the dipole
      - 
    * - regions.qmregion.dftpackage.executable
      - OPTIONAL
@@ -925,6 +936,58 @@ The following table contains the defaults input options for the calculator, The 
        | state, you have to specify a minimum threshold, which
        | can be zero
      - float+
+   * - regions.qmregion.compute_forces
+     - false
+     - | after the inter-region loop has converged, compute the
+       | analytic forces on the QM atoms of the tracked state (DFT
+       | ground state, charged e/h states, BSE singlets/triplets
+       | and perturbative QP levels with GW-BSE; closed-shell references)
+       | with the environment at its converged moments, and write
+       | them to the job output (Hartree/Bohr). For the iterative
+       | scheme these are the derivatives of the QM/MM energy when
+       | the environment is converged against the density the energy
+       | responds to: the ground-state density, or for excited
+       | states the relaxed density (relaxed_density auto or true).
+       | xtp DFT package with an auxiliary basis; with environment_screening
+       | the forces of the ground-state QM/MM energy plus the screened
+       | excitation energy; not with DFT-in-DFT
+     - bool
+   * - regions.qmregion.geometry
+     - OPTIONAL
+     - | xyz file (Angstrom) with the coordinates of the QM atoms
+       | in the frame of this job, e.g. the geometry block of a
+       | previous compute_forces output, used instead of the segment
+       | mapping (which fits each fragment onto its MD frame).
+       | Same atoms in the same order as the mapped region; the
+       | region partition and the Ewald background stay as set
+       | up from the topology. For geometry optimizations
+     - 
+   * - regions.qmregion.guess
+     - OPTIONAL
+     - | orb file whose MOs start the first SCF (orthogonalized
+       | in the current geometry), e.g. qmregion_final.orb written
+       | by a previous compute_forces job
+     - 
+   * - regions.qmregion.environment_polarization
+     - state
+     - | density the polar regions are converged against for an
+       | excited state or QP level: state (the state density; relaxed
+       | with relaxed_density) or ground (the ground-state density,
+       | the excitation energy on top of the ground-state QM/MM
+       | energy; compute_forces includes the response of the environment
+       | through the ground state; Thole and charge-response segments)
+     - | state
+       | ground
+   * - regions.qmregion.polarization_mixing
+     - 0.0
+     - | damping of the inter-region loop: the polar regions are
+       | polarized by (1 - polarization_mixing) times the density
+       | of the current QM run plus polarization_mixing times the
+       | density they saw before. Use 0.3-0.5 when the QM and polar
+       | energies oscillate with opposite signs from iteration
+       | to iteration (e.g. relaxed_density with evGW); the converged
+       | result is the same as without mixing
+     - float+
    * - regions.qmregion.relaxed_density
      - auto
      - | density of the tracked state that polarizes the polar
@@ -937,7 +1000,8 @@ The following table contains the defaults input options for the calculator, The 
        | no ECP, no DFT-in-DFT, no QSGW, bse.use_Hqp_offdiag false
        | -- and the unrelaxed one otherwise (logged); true: the
        | relaxed one or an error; false: the unrelaxed one. Not
-       | used with environment_screening (true is an error there)
+       | used with environment_screening or environment_polarization
+       | ground (true is an error there)
      - | auto
        | true
        | false
@@ -1100,6 +1164,13 @@ The following table contains the defaults input options for the calculator, The 
        | with exp_damp
      - | gaussian
        | thole
+   * - regions.polarregion.guess
+     - OPTIONAL
+     - | checkpoint (hdf5) of an earlier qmmm job of the same setup,
+       | e.g. the previous step of a geometry optimization: its
+       | induced moments of this region start the first solve (ignored
+       | with a warning if the segments differ)
+     - 
    * - regions.staticregion.id
      - REQUIRED
      - | id of the region, first region has to have id 0, ids must

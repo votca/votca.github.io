@@ -396,6 +396,15 @@ The following table contains the defaults input options for the calculator, The 
        | keeps the response to the DFT density). No effect without
        | environment screening or with qsgw_hartree_update=false
      - bool
+   * - gwbse.gw.reaction_shift_in_g
+     - true
+     - | Environment screening with G0W0: the poles of G in Sigma_c
+       | are placed at the starting energies plus the static Sigma_reac
+       | shifts (W unchanged), so the QP energies follow Sigma_reac
+       | fully instead of Z Sigma_reac, as they do in evGW. No
+       | effect without environment screening or with evGW/QSGW;
+       | false restores the earlier G0W0 behaviour
+     - bool
    * - gwbse.gw.out_of_window_shift
      - max
      - | Shift of the RPA energies of levels outside the GW window
@@ -559,7 +568,9 @@ The following table contains the defaults input options for the calculator, The 
      - 
    * - dftpackage.externalfield
      - OPTIONAL
-     - Field given in x y z components
+     - | Homogeneous field F in x y z components: adds -F.(r-R_com)
+       | for the electrons and Z_A F.(R_A-R_com) for the nuclei,
+       | so dE/dF is the dipole
      - 
    * - dftpackage.executable
      - OPTIONAL

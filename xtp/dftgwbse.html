@@ -189,7 +189,12 @@ The following table contains the defaults input options for the calculator, The 
 </tr>
 <tr class="row-even"><td><p>dftpackage.externalfield</p></td>
 <td><p>OPTIONAL</p></td>
-<td><p>Field given in x y z components</p></td>
+<td><div class="line-block">
+<div class="line">Homogeneous field F in x y z components: adds -F.(r-R_com)</div>
+<div class="line">for the electrons and Z_A F.(R_A-R_com) for the nuclei,</div>
+<div class="line">so dE/dF is the dipole</div>
+</div>
+</td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p>dftpackage.executable</p></td>
@@ -641,7 +646,8 @@ The following table contains the defaults input options for the calculator, The 
 <div class="line">and stored in the orb file (with the response of the QP</div>
 <div class="line">corrections, see excited_state_forces_qp_response; needs</div>
 <div class="line">dftpackage.xtpdft.compute_forces true and libint2 with</div>
-<div class="line">derivative integrals)</div>
+<div class="line">derivative integrals; with mpsfile, closed shell only,</div>
+<div class="line">the frozen external multipoles are included)</div>
 </div>
 </td>
 <td></td>
@@ -662,8 +668,9 @@ The following table contains the defaults input options for the calculator, The 
 <div class="line">are stored as qp_gradients_beta, qp_gradient_levels_beta</div>
 <div class="line">. Perturbative QP energies, G0W0 or evGW with sigma_integrator</div>
 <div class="line">ppm or exact (otherwise, or with excited_state_forces_qp_response</div>
-<div class="line">false, the gradients are those of the KS energies); no</div>
-<div class="line">embedding. Degenerate levels get the gradient of their</div>
+<div class="line">false, the gradients are those of the KS energies); with</div>
+<div class="line">mpsfile the frozen external multipoles are included (closed</div>
+<div class="line">shell only). Degenerate levels get the gradient of their</div>
 <div class="line">mean energy.</div>
 </div>
 </td>
@@ -714,7 +721,14 @@ The following table contains the defaults input options for the calculator, The 
 </tr>
 <tr class="row-odd"><td><p>mpsfile</p></td>
 <td><p>OPTIONAL</p></td>
-<td><p>MPS file to read from with external multipoles for embedding</p></td>
+<td><div class="line-block">
+<div class="line">MPS file to read from with external multipoles for embedding.</div>
+<div class="line">The ground-state and excited-state forces and the QP gradients</div>
+<div class="line">then include the interaction with these sites (frozen</div>
+<div class="line">moments; closed shell only), and the forces on the sites</div>
+<div class="line">are stored in the orb file (site_forces, excited_state_site_forces)</div>
+</div>
+</td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p>guess</p></td>
@@ -1353,7 +1367,20 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>bool</p></td>
 </tr>
-<tr class="row-odd"><td><p>gwbse.gw.out_of_window_shift</p></td>
+<tr class="row-odd"><td><p>gwbse.gw.reaction_shift_in_g</p></td>
+<td><p>true</p></td>
+<td><div class="line-block">
+<div class="line">Environment screening with G0W0: the poles of G in Sigma_c</div>
+<div class="line">are placed at the starting energies plus the static Sigma_reac</div>
+<div class="line">shifts (W unchanged), so the QP energies follow Sigma_reac</div>
+<div class="line">fully instead of Z Sigma_reac, as they do in evGW. No</div>
+<div class="line">effect without environment screening or with evGW/QSGW;</div>
+<div class="line">false restores the earlier G0W0 behaviour</div>
+</div>
+</td>
+<td><p>bool</p></td>
+</tr>
+<tr class="row-even"><td><p>gwbse.gw.out_of_window_shift</p></td>
 <td><p>max</p></td>
 <td><div class="line-block">
 <div class="line">Shift of the RPA energies of levels outside the GW window</div>
@@ -1371,7 +1398,7 @@ The following table contains the defaults input options for the calculator, The 
 </div>
 </td>
 </tr>
-<tr class="row-even"><td><p>gwbse.gw.out_of_window_fit_fraction</p></td>
+<tr class="row-odd"><td><p>gwbse.gw.out_of_window_fit_fraction</p></td>
 <td><p>0.3</p></td>
 <td><div class="line-block">
 <div class="line">linear out_of_window_shift: fraction of the occupied/virtual</div>
@@ -1381,7 +1408,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-odd"><td><p>gwbse.gw.rebuild_3c_freq</p></td>
+<tr class="row-even"><td><p>gwbse.gw.rebuild_3c_freq</p></td>
 <td><p>0</p></td>
 <td><div class="line-block">
 <div class="line">rebuild the 3c integrals from scratch every this many</div>
@@ -1392,32 +1419,32 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>int+</p></td>
 </tr>
-<tr class="row-even"><td><p>gwbse.gw.sigma_plot.states</p></td>
+<tr class="row-odd"><td><p>gwbse.gw.sigma_plot.states</p></td>
 <td></td>
 <td><p>plot sigma(omega) for the following states, e.g 1 3 5</p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p>gwbse.gw.sigma_plot.steps</p></td>
+<tr class="row-even"><td><p>gwbse.gw.sigma_plot.steps</p></td>
 <td><p>201</p></td>
 <td><p>points to plot, centred on the DFT energy of each state</p></td>
 <td><p>int+</p></td>
 </tr>
-<tr class="row-even"><td><p>gwbse.gw.sigma_plot.spacing</p></td>
+<tr class="row-odd"><td><p>gwbse.gw.sigma_plot.spacing</p></td>
 <td><p>1e-2</p></td>
 <td><p>spacing of points units</p></td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-odd"><td><p>gwbse.gw.sigma_plot.filename</p></td>
+<tr class="row-even"><td><p>gwbse.gw.sigma_plot.filename</p></td>
 <td><p>QPenergies_sigma.dat</p></td>
 <td><p>File with the sigma plot data</p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p>gwbse.gw.sigma_dump.filename</p></td>
+<tr class="row-odd"><td><p>gwbse.gw.sigma_dump.filename</p></td>
 <td><p>sigma_dump.h5</p></td>
 <td><p>HDF5 output file</p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p>gwbse.gw.sigma_dump.levels_emax</p></td>
+<tr class="row-even"><td><p>gwbse.gw.sigma_dump.levels_emax</p></td>
 <td><p>20</p></td>
 <td><div class="line-block">
 <div class="line">pole spectra and imaginary-axis Sigma_c only for levels</div>
@@ -1426,32 +1453,32 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-even"><td><p>gwbse.gw.sigma_dump.imag_points</p></td>
+<tr class="row-odd"><td><p>gwbse.gw.sigma_dump.imag_points</p></td>
 <td><p>24</p></td>
 <td><p>number of Gauss-Legendre points on the imaginary axis</p></td>
 <td><p>int+</p></td>
 </tr>
-<tr class="row-odd"><td><p>gwbse.gw.sigma_dump.imag_scale</p></td>
+<tr class="row-even"><td><p>gwbse.gw.sigma_dump.imag_scale</p></td>
 <td><p>0.5</p></td>
 <td><p>scale s of the imaginary grid nu = s(1+x)/(1-x)</p></td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-even"><td><p>gwbse.gw.sigma_dump.spectral_min</p></td>
+<tr class="row-odd"><td><p>gwbse.gw.sigma_dump.spectral_min</p></td>
 <td><p>-3.0</p></td>
 <td><p>lower edge of the pole histogram (absolute energy)</p></td>
 <td><p>float</p></td>
 </tr>
-<tr class="row-odd"><td><p>gwbse.gw.sigma_dump.spectral_max</p></td>
+<tr class="row-even"><td><p>gwbse.gw.sigma_dump.spectral_max</p></td>
 <td><p>3.0</p></td>
 <td><p>upper edge of the pole histogram (absolute energy)</p></td>
 <td><p>float</p></td>
 </tr>
-<tr class="row-even"><td><p>gwbse.gw.sigma_dump.spectral_binwidth</p></td>
+<tr class="row-odd"><td><p>gwbse.gw.sigma_dump.spectral_binwidth</p></td>
 <td><p>0.02</p></td>
 <td><p>bin width of the pole histogram</p></td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-odd"><td><p>gwbse.gw.sigma_dump.plot_steps</p></td>
+<tr class="row-even"><td><p>gwbse.gw.sigma_dump.plot_steps</p></td>
 <td><p>201</p></td>
 <td><div class="line-block">
 <div class="line">Sigma_c(omega) of all QP levels on this many points around</div>
@@ -1461,22 +1488,22 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>int+</p></td>
 </tr>
-<tr class="row-even"><td><p>gwbse.gw.sigma_dump.plot_spacing</p></td>
+<tr class="row-odd"><td><p>gwbse.gw.sigma_dump.plot_spacing</p></td>
 <td><p>0.01</p></td>
 <td><p>spacing of the Sigma_c(omega) grid</p></td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-odd"><td><p>gwbse.bse.exctotal</p></td>
+<tr class="row-even"><td><p>gwbse.bse.exctotal</p></td>
 <td><p>10</p></td>
 <td><p>maximum number of BSE states to calculate</p></td>
 <td><p>int+</p></td>
 </tr>
-<tr class="row-even"><td><p>gwbse.bse.useTDA</p></td>
+<tr class="row-odd"><td><p>gwbse.bse.useTDA</p></td>
 <td><p>false</p></td>
 <td><p>use TDA for BSE</p></td>
 <td><p>bool</p></td>
 </tr>
-<tr class="row-odd"><td><p>gwbse.bse.dyn_screen_max_iter</p></td>
+<tr class="row-even"><td><p>gwbse.bse.dyn_screen_max_iter</p></td>
 <td><p>0</p></td>
 <td><div class="line-block">
 <div class="line">maximum number of iterations for perturbative dynamical</div>
@@ -1485,7 +1512,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>int+</p></td>
 </tr>
-<tr class="row-even"><td><p>gwbse.bse.dyn_screen_tol</p></td>
+<tr class="row-odd"><td><p>gwbse.bse.dyn_screen_tol</p></td>
 <td><p>1e-5</p></td>
 <td><div class="line-block">
 <div class="line">convergence tolerance for perturbative dynamical screening</div>
@@ -1494,7 +1521,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-odd"><td><p>gwbse.bse.davidson.correction</p></td>
+<tr class="row-even"><td><p>gwbse.bse.davidson.correction</p></td>
 <td><p>DPR</p></td>
 <td><p>Davidson correction method</p></td>
 <td><div class="line-block">
@@ -1503,7 +1530,7 @@ The following table contains the defaults input options for the calculator, The 
 </div>
 </td>
 </tr>
-<tr class="row-even"><td><p>gwbse.bse.davidson.tolerance</p></td>
+<tr class="row-odd"><td><p>gwbse.bse.davidson.tolerance</p></td>
 <td><p>normal</p></td>
 <td><p>Numerical tolerance</p></td>
 <td><div class="line-block">
@@ -1514,7 +1541,7 @@ The following table contains the defaults input options for the calculator, The 
 </div>
 </td>
 </tr>
-<tr class="row-odd"><td><p>gwbse.bse.davidson.update</p></td>
+<tr class="row-even"><td><p>gwbse.bse.davidson.update</p></td>
 <td><p>safe</p></td>
 <td><p>how large the search space</p></td>
 <td><div class="line-block">
@@ -1524,12 +1551,12 @@ The following table contains the defaults input options for the calculator, The 
 </div>
 </td>
 </tr>
-<tr class="row-even"><td><p>gwbse.bse.davidson.maxiter</p></td>
+<tr class="row-odd"><td><p>gwbse.bse.davidson.maxiter</p></td>
 <td><p>50</p></td>
 <td><p>max iterations</p></td>
 <td><p>int+</p></td>
 </tr>
-<tr class="row-odd"><td><p>gwbse.bse.use_Hqp_offdiag</p></td>
+<tr class="row-even"><td><p>gwbse.bse.use_Hqp_offdiag</p></td>
 <td><p>false</p></td>
 <td><div class="line-block">
 <div class="line">Using symmetrized off-diagonal elements of QP Hamiltonian</div>
@@ -1538,12 +1565,12 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>bool</p></td>
 </tr>
-<tr class="row-even"><td><p>gwbse.bse.print_weight</p></td>
+<tr class="row-odd"><td><p>gwbse.bse.print_weight</p></td>
 <td><p>0.5</p></td>
 <td><p>print exciton WF composition weight larger than minimum</p></td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-odd"><td><p>gwbse.bse.exciton_dipoles</p></td>
+<tr class="row-even"><td><p>gwbse.bse.exciton_dipoles</p></td>
 <td><p>0</p></td>
 <td><div class="line-block">
 <div class="line">dipoles between the lowest N singlets and N triplets (UKS:</div>
@@ -1555,22 +1582,22 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>int+</p></td>
 </tr>
-<tr class="row-even"><td><p>gwbse.bse.fragments.fragment.indices</p></td>
+<tr class="row-odd"><td><p>gwbse.bse.fragments.fragment.indices</p></td>
 <td><p>REQUIRED</p></td>
 <td><p>indices of atoms in this fragment, e.g. 1 3 13:17</p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p>localize.max_iterations</p></td>
+<tr class="row-even"><td><p>localize.max_iterations</p></td>
 <td><p>10000</p></td>
 <td><p>Maximum number of iterations for PM Localization</p></td>
 <td><p>int+</p></td>
 </tr>
-<tr class="row-even"><td><p>localize.convergence_limit</p></td>
+<tr class="row-odd"><td><p>localize.convergence_limit</p></td>
 <td><p>1e-5</p></td>
 <td><p>Convergence criteria for PM localization</p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p>localize.method</p></td>
+<tr class="row-even"><td><p>localize.method</p></td>
 <td><p>unitary-optimizer</p></td>
 <td><p>Method for the localization optimization</p></td>
 <td><div class="line-block">
@@ -1579,17 +1606,17 @@ The following table contains the defaults input options for the calculator, The 
 </div>
 </td>
 </tr>
-<tr class="row-even"><td><p>logging_file</p></td>
+<tr class="row-odd"><td><p>logging_file</p></td>
 <td><p>OPTIONAL</p></td>
 <td><p>File to send logging data to.</p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p>archiveA</p></td>
+<tr class="row-even"><td><p>archiveA</p></td>
 <td><p>OPTIONAL</p></td>
 <td><p>orbfile for moleculeA of guess</p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p>archiveB</p></td>
+<tr class="row-odd"><td><p>archiveB</p></td>
 <td><p>OPTIONAL</p></td>
 <td><p>orbfile for moleculeA of guess</p></td>
 <td></td>

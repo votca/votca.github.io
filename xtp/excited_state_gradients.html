@@ -74,7 +74,13 @@
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#recommended-settings">6.3. Recommended settings</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#validation">6.4. Validation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#limitations">6.5. Limitations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#embedding-in-frozen-multipoles">6.5. Embedding in frozen multipoles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#homogeneous-field-and-ewald-background">6.6. Homogeneous field and Ewald background</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#qm-mm-forces">6.7. QM/MM forces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#environment-polarized-by-the-ground-state">6.8. Environment polarized by the ground state</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#screened-gw-bse">6.9. Screened GW-BSE</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#geometry-optimization-in-qm-mm">6.10. Geometry optimization in QM/MM</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#limitations">6.11. Limitations</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="vibronic_spectra.html">7. Vibronic Spectra</a></li>
@@ -277,15 +283,17 @@ is stored in the orb file (<code class="docutils literal notranslate"><span clas
 QP Hamiltonian); the levels must lie in the QP window.</p></li>
 <li><p>For KS-degenerate levels only the gradient of the mean energy is
 defined; each partner gets this gradient (logged).</p></li>
-<li><p>The restrictions of the excited-state forces apply (RI, no embedding,
-G0W0 or evGW with <code class="docutils literal notranslate"><span class="pre">ppm</span></code> or <code class="docutils literal notranslate"><span class="pre">exact</span></code>; otherwise the
-gradient of the KS energy with fixed corrections is returned).</p></li>
+<li><p>The restrictions of the excited-state forces apply (RI, G0W0 or evGW
+with <code class="docutils literal notranslate"><span class="pre">ppm</span></code> or <code class="docutils literal notranslate"><span class="pre">exact</span></code>; otherwise the gradient of the KS energy with
+fixed corrections is returned).</p></li>
 <li><p>Open-shell (UKS) runs: each item applies to both spins, with <code class="docutils literal notranslate"><span class="pre">homo</span></code>
 and <code class="docutils literal notranslate"><span class="pre">lumo</span></code> of each spin, unless it starts with <code class="docutils literal notranslate"><span class="pre">alpha</span></code> or <code class="docutils literal notranslate"><span class="pre">beta</span></code>
 (<code class="docutils literal notranslate"><span class="pre">qp_gradients</span> <span class="pre">alpha</span> <span class="pre">homo-1:lumo,</span> <span class="pre">beta</span> <span class="pre">lumo</span></code>). The alpha gradients are
 stored as <code class="docutils literal notranslate"><span class="pre">qp_gradients</span></code>/<code class="docutils literal notranslate"><span class="pre">qp_gradient_levels</span></code>, the beta ones as
 <code class="docutils literal notranslate"><span class="pre">qp_gradients_beta</span></code>/<code class="docutils literal notranslate"><span class="pre">qp_gradient_levels_beta</span></code>. Each level needs its
-own UKS Lagrangian (the integrals are not shared between levels).</p></li>
+own UKS Lagrangian (the integrals are not shared between levels). UKS
+gradients do not yet support embedding in external multipoles
+(<code class="docutils literal notranslate"><span class="pre">mpsfile</span></code>).</p></li>
 </ul>
 <p>Gradients can be added to an existing orb file without repeating DFT and
 GW-BSE, which matters for large molecules: <code class="docutils literal notranslate"><span class="pre">dftgwbse</span></code> with
@@ -621,14 +629,278 @@ For acetylene in its <span class="math notranslate nohighlight">\(^1\Sigma_u^-\)
 response moves the C–C minimum by +0.003 Å (G0W0) and +0.006 Å (evGW)
 with the exact self-energy, in agreement with <a class="reference internal" href="bibliography.html#holzer-2026" id="id6"><span>[Holzer:2026]</span></a>.</p>
 </section>
+<section id="embedding-in-frozen-multipoles">
+<h2><span class="section-number">6.5. </span>Embedding in frozen multipoles<a class="headerlink" href="#embedding-in-frozen-multipoles" title="Link to this heading">¶</a></h2>
+<p>With external multipoles (<code class="docutils literal notranslate"><span class="pre">dftgwbse</span></code> <code class="docutils literal notranslate"><span class="pre">mpsfile</span></code>, or sites given to the
+DFT engine), the ground-state forces, the excited-state forces and the QP
+gradients include the interaction with the sites at frozen moments:
+point charges, dipoles (including induced dipoles of polar sites) and
+quadrupoles, and the Gaussian induced charges and dipoles of
+charge-response sites. The electrons enter with the ground-state density
+or the relaxed density of the state (the sites are a one-electron
+operator), the nuclei through the classical nucleus-site energy. The
+forces on the sites are stored as well (orb datasets <code class="docutils literal notranslate"><span class="pre">site_forces</span></code> and
+<code class="docutils literal notranslate"><span class="pre">excited_state_site_forces</span></code>, one row per site in the order of the mps
+file), so that atoms and sites together obey Newton’s third law.</p>
+<p>The derivative integrals are three-centre Coulomb integrals between the
+AO pair and Gaussian charges, dipoles and quadrupoles at the sites; point
+multipoles are represented by narrow Gaussians whose width is extrapolated
+to zero (agreement with finite differences of the point-multipole energy
+to <span class="math notranslate nohighlight">\(10^{-9}\)</span>). Frozen moments means that the induced moments of a
+polarizable environment do not respond to the displacement; for an
+environment converged self-consistently with the QM density their
+response does not contribute to the ground-state forces (the polarization
+energy is stationary), but it does for excited states.</p>
+</section>
+<section id="homogeneous-field-and-ewald-background">
+<h2><span class="section-number">6.6. </span>Homogeneous field and Ewald background<a class="headerlink" href="#homogeneous-field-and-ewald-background" title="Link to this heading">¶</a></h2>
+<p>A homogeneous field (<code class="docutils literal notranslate"><span class="pre">externalfield</span></code>) adds
+<span class="math notranslate nohighlight">\(-\mathbf{F}\cdot(\mathbf{r}-\mathbf{R}_\mathrm{com})\)</span> to the
+one-electron Hamiltonian and
+<span class="math notranslate nohighlight">\(\sum_A Z_A\mathbf{F}\cdot(\mathbf{R}_A-\mathbf{R}_\mathrm{com})\)</span> to
+the energy of the nuclei, so that <span class="math notranslate nohighlight">\(\mathrm{d}E/\mathrm{d}\mathbf{F}\)</span>
+is the total dipole and a nucleus feels <span class="math notranslate nohighlight">\(-Z_A\mathbf{F}\)</span> (the
+nuclear term was added with the forces; DFT total energies in a field
+change by it, excitation energies do not). The periodic Ewald background
+of <code class="docutils literal notranslate"><span class="pre">qmmm</span></code> (<code class="docutils literal notranslate"><span class="pre">ewaldregion</span></code>) acts on the electrons through its potential
+on the integration grid and on the nuclei through the potential at the
+nuclei. For both, the electronic part of the force is the derivative of
+the exact integral <span class="math notranslate nohighlight">\(-\int (\partial\rho/\partial R_A)\,\phi\)</span>,
+evaluated on the integration grid; finite differences of the energy, which
+for the Ewald background is itself a grid quadrature, agree with it to the
+accuracy of the grid (<span class="math notranslate nohighlight">\(2\times 10^{-5}\)</span> relative on the <code class="docutils literal notranslate"><span class="pre">fine</span></code>
+grid). The gradient of the Ewald potential at the nuclei is taken by
+central differences (<span class="math notranslate nohighlight">\(h=10^{-4}\)</span> bohr) in the same evaluation. In a
+<code class="docutils literal notranslate"><span class="pre">qmmm</span></code> job (methane in the periodic methane background of the
+integration tests, with a Thole region) finite differences of the total
+energy agree with the forces to <span class="math notranslate nohighlight">\(2\times 10^{-5}\)</span> (ground state)
+and <span class="math notranslate nohighlight">\(5\times 10^{-4}\)</span> (S1, limited by the near-degenerate state);
+the Ewald part alone, from the difference of runs with and without the
+background, to <span class="math notranslate nohighlight">\(5\times 10^{-5}\)</span>. The
+background is frozen, including the periodic images of the QM molecule
+itself: the copy of the QM segment it leaves out is the lattice image of
+the classical background copy nearest to the QM centroid, so small changes
+of the QM geometry leave the background potential unchanged.</p>
+</section>
+<section id="qm-mm-forces">
+<h2><span class="section-number">6.7. </span>QM/MM forces<a class="headerlink" href="#qm-mm-forces" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">qmmm</span></code> with <code class="docutils literal notranslate"><span class="pre">qmregion.compute_forces</span> <span class="pre">true</span></code> computes, after the
+inter-region loop has converged, the forces on the QM atoms of the tracked
+state (ground state, charged e/h states, BSE singlets and triplets,
+perturbative QP levels) with the environment at its converged moments,
+and writes them to the job output (<code class="docutils literal notranslate"><span class="pre">forces</span></code>, Hartree/Bohr). They are
+the derivatives of the converged QM/MM energy if the environment has been
+converged against the density whose energy derivative it is: the
+ground-state density for the ground state, and the relaxed density for
+excited states (<code class="docutils literal notranslate"><span class="pre">relaxed_density</span> <span class="pre">true</span></code>; a warning is given otherwise).
+The total energy is then stationary in the induced moments, so their
+response does not enter the forces.
+With <code class="docutils literal notranslate"><span class="pre">environment_polarization</span> <span class="pre">ground</span></code> and with <code class="docutils literal notranslate"><span class="pre">environment_screening</span></code>
+the environment is converged against the ground state, and its response
+to the excitation’s geometry dependence is part of the gradient (below).</p>
+<p>Checks (methane S1, G0W0, 3-21G, finite differences of the converged
+total energy): a self-consistent polarizable site in a unit test agrees
+to <span class="math notranslate nohighlight">\(6\times 10^{-6}\)</span>; a QM/MM run with one Thole region to
+<span class="math notranslate nohighlight">\(7\times 10^{-4}\)</span> and with static regions only to
+<span class="math notranslate nohighlight">\(1\times 10^{-4}\)</span> (the finite-difference accuracy); with two Thole
+regions and a static region to <span class="math notranslate nohighlight">\(1\times 10^{-4}\)</span> (ground state) and
+<span class="math notranslate nohighlight">\(8\times 10^{-4}\)</span> (S1).
+With the relaxed density replaced by the unrelaxed one in the unit test
+the forces are off by 7%.</p>
+</section>
+<section id="environment-polarized-by-the-ground-state">
+<h2><span class="section-number">6.8. </span>Environment polarized by the ground state<a class="headerlink" href="#environment-polarized-by-the-ground-state" title="Link to this heading">¶</a></h2>
+<p>With <code class="docutils literal notranslate"><span class="pre">qmregion.environment_polarization</span> <span class="pre">ground</span></code> the polar regions are
+converged against the ground-state density, and the energy of an excited
+state (or QP level) is the ground-state QM/MM energy plus the excitation
+energy. The induced dipoles then follow the geometry through the ground
+state, and the excitation energy depends on them, so frozen moments are
+not enough. With the dipoles as variables of their own, the Lagrangian
+gives two additional pieces:</p>
+<ul class="simple">
+<li><p>the Z-vector equation of the relaxed density contains the reaction field
+of the environment: a density change induces dipoles
+<span class="math notranslate nohighlight">\(\delta\mu = -A^{-1} t\)</span>, <span class="math notranslate nohighlight">\(t_i\)</span> its coupling to a dipole at
+site <span class="math notranslate nohighlight">\(i\)</span>, <span class="math notranslate nohighlight">\(A\)</span> the Thole operator of all polar regions
+together, whose potential acts back on the electrons (in the response,
+its source and the energy-weighted density);</p></li>
+<li><p>the dipoles <span class="math notranslate nohighlight">\(\lambda = \delta\mu[P]\)</span> that the relaxed density
+<span class="math notranslate nohighlight">\(P\)</span> would induce interact with the ground-state charges (density
+and nuclei); the derivative of that interaction is added.</p></li>
+</ul>
+<p>The couplings are the exact AO integrals the QM Hamiltonian uses (an
+RI-fitted field is off by several percent at sites in the tails of the
+density). Checks: a polarizable site converged against the ground state
+with S1 on top agrees with finite differences to
+<span class="math notranslate nohighlight">\(2\times 10^{-5}\)</span> (without the two pieces 4%); in QM/MM (methane
+S1, two Thole regions) <span class="math notranslate nohighlight">\(2\times 10^{-4}\)</span>, and along the direction
+of the correction <span class="math notranslate nohighlight">\(2\times 10^{-4}\)</span> against <span class="math notranslate nohighlight">\(2\times 10^{-3}\)</span>
+without it. With charge-response segments (methane model fitted with
+<code class="docutils literal notranslate"><span class="pre">crfit</span></code>): a charge-response molecule converged against the ground state
+<span class="math notranslate nohighlight">\(3\times 10^{-5}\)</span> (5% without), QM/MM <span class="math notranslate nohighlight">\(1.6\times 10^{-4}\)</span>,
+along the correction <span class="math notranslate nohighlight">\(1.4\times 10^{-4}\)</span> against
+<span class="math notranslate nohighlight">\(1.2\times 10^{-3}\)</span>. All polar regions with the same <code class="docutils literal notranslate"><span class="pre">exp_damp</span></code>
+(several polar regions: the default, which also couples them).</p>
+</section>
+<section id="screened-gw-bse">
+<h2><span class="section-number">6.9. </span>Screened GW-BSE<a class="headerlink" href="#screened-gw-bse" title="Link to this heading">¶</a></h2>
+<p>In the screened scheme (<code class="docutils literal notranslate"><span class="pre">environment_screening</span></code>) the QM/MM loop
+converges the polar regions against the ground state, and one GW-BSE run
+on top screens the excitation by the environment: the three-centre
+integrals are dressed with <span class="math notranslate nohighlight">\((1+R)^{1/2}\)</span> on the auxiliary index,
+<span class="math notranslate nohighlight">\(R\)</span> the reaction field of the polar sites in the metric of the fit
+functions, and the QP energies contain the static reaction-field
+self-energy <span class="math notranslate nohighlight">\(\Sigma_\mathrm{reac}\)</span>. With <code class="docutils literal notranslate"><span class="pre">qmregion.compute_forces</span></code>
+the forces are those of <span class="math notranslate nohighlight">\(E_\mathrm{GS}^\mathrm{QM/MM} + \Omega\)</span>:
+the ground-state forces at the converged moments plus the gradient of
+<span class="math notranslate nohighlight">\(\Omega\)</span>, which includes the response of the environment through
+the ground state (as with <code class="docutils literal notranslate"><span class="pre">environment_polarization</span> <span class="pre">ground</span></code>, above) and
+the dependence of the screening on the geometry.
+<code class="docutils literal notranslate"><span class="pre">DFTEngine::setScreeningEnvironment</span></code> makes the BSE gradient use the
+same dressed integrals. The energy depends on the auxiliary representation
+only through the effective interaction between the fit functions,
+<span class="math notranslate nohighlight">\(u = V^{-1} + V^{-1} B_\mathrm{env} V^{-1}\)</span>
+(<span class="math notranslate nohighlight">\(B_\mathrm{env} = -C^T \chi C\)</span>, <span class="math notranslate nohighlight">\(C\)</span> the fields and
+potentials of the auxiliary functions at the sites, <span class="math notranslate nohighlight">\(\chi\)</span> the
+fixed response of the environment), so its derivative follows from that
+of the gas-phase code: the three-centre integrals, the Coulomb metric, and
+<span class="math notranslate nohighlight">\(B_\mathrm{env}\)</span>, whose sources move with the atoms
+(<code class="docutils literal notranslate"><span class="pre">EnvironmentScreening::KernelGradient</span></code>; derivatives with respect to the
+site positions by central differences). The static self-energies are not
+functions of the dressed integrals: <span class="math notranslate nohighlight">\((1-a_x)\Sigma_x\)</span> is with the
+bare <span class="math notranslate nohighlight">\(V^{-1}\)</span>, <span class="math notranslate nohighlight">\(\Sigma_\mathrm{reac}\)</span> with
+<span class="math notranslate nohighlight">\(V^{-1} B_\mathrm{env} V^{-1}\)</span>; the response of the QP corrections
+(G0W0/evGW, <code class="docutils literal notranslate"><span class="pre">ppm</span></code> or <code class="docutils literal notranslate"><span class="pre">exact</span></code>) differentiates both kernels explicitly.
+Without <code class="docutils literal notranslate"><span class="pre">include_kreac</span></code> the BSE exchange is with the bare
+<span class="math notranslate nohighlight">\(V^{-1}\)</span> as well, and is differentiated the same way; the direct
+term is unchanged, since <span class="math notranslate nohighlight">\(W_\mathrm{tot} = (u^{-1} + \epsilon - 1)^{-1}\)</span>
+with the bare integrals gives the same interaction as
+<span class="math notranslate nohighlight">\(\epsilon^{-1}\)</span> with the dressed ones.</p>
+<p>Checks: S1 of water in a fixed Thole environment (explicit and shell
+sites, smeared) and in a charge-response molecule, QP corrections fixed:
+finite differences <span class="math notranslate nohighlight">\(3\times 10^{-6}\)</span> and <span class="math notranslate nohighlight">\(3\times 10^{-5}\)</span>
+(the screening moves the projected gradient by 40%). <code class="docutils literal notranslate"><span class="pre">qmmm</span></code> (methane
+S1, G0W0, two Thole regions, one of them a shell with
+<span class="math notranslate nohighlight">\(\epsilon = 4\)</span>): <span class="math notranslate nohighlight">\(7\times 10^{-5}\)</span> along the forces,
+<span class="math notranslate nohighlight">\(8\times 10^{-4}\)</span> along a random direction (absolute
+<span class="math notranslate nohighlight">\(4\times 10^{-8}\)</span> Ha); with the QP corrections kept fixed the
+forces are off by 7% and 28% along those directions, without the
+response of <span class="math notranslate nohighlight">\(\Sigma_\mathrm{reac}\)</span> by 2% and 18%. Without
+<code class="docutils literal notranslate"><span class="pre">include_kreac</span></code>: water in the Thole environment
+<span class="math notranslate nohighlight">\(2\times 10^{-5}\)</span>; <code class="docutils literal notranslate"><span class="pre">qmmm</span></code> along the forces
+<span class="math notranslate nohighlight">\(1\times 10^{-5}\)</span> (Richardson extrapolation of the steps
+<span class="math notranslate nohighlight">\(5\times 10^{-4}\)</span> and <span class="math notranslate nohighlight">\(10^{-3}\)</span> Å, which differ from the
+forces by <span class="math notranslate nohighlight">\(2.4\times 10^{-4}\)</span> and <span class="math notranslate nohighlight">\(9.9\times 10^{-4}\)</span>, the
+quadratic truncation of the near-degenerate S1 of methane),
+<span class="math notranslate nohighlight">\(6\times 10^{-4}\)</span> along a random direction.</p>
+</section>
+<section id="geometry-optimization-in-qm-mm">
+<h2><span class="section-number">6.10. </span>Geometry optimization in QM/MM<a class="headerlink" href="#geometry-optimization-in-qm-mm" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">qmmm</span></code> itself does not move atoms; an optimizer drives it by running one
+job per geometry. With <code class="docutils literal notranslate"><span class="pre">compute_forces</span></code> the job output also holds the QM
+coordinates the forces belong to, in the frame of the job (<code class="docutils literal notranslate"><span class="pre">geometry</span></code>,
+Angstrom), and the job directory holds the final orbitals
+(<code class="docutils literal notranslate"><span class="pre">qmregion_final.orb</span></code>). The next step gives the new coordinates as an xyz
+file in that frame (<code class="docutils literal notranslate"><span class="pre">qmregion.geometry</span></code>), which replaces the segment
+mapping: the mapping fits each fragment onto its MD frame and would undo
+rigid-body motion and change the geometry between fragments. The orbitals of
+the previous step can start the SCF (<code class="docutils literal notranslate"><span class="pre">qmregion.guess</span></code>; they are
+orthogonalized in the new geometry), and the induced moments of the
+previous step the polar regions (<code class="docutils literal notranslate"><span class="pre">polarregion.guess</span></code>, a checkpoint of
+that job; segments are matched by id, and a checkpoint that does not fit
+the region is ignored with a warning).</p>
+<p>The environment is frozen at its topology: the region partition follows
+the segment positions of the topology, and the Ewald background, including
+the periodic images of the QM molecule, stays as converged (the copy of the
+QM segment it leaves out is fixed by the topology). The polar regions are
+re-converged in every job, so with <code class="docutils literal notranslate"><span class="pre">relaxed_density</span></code> the energy is
+stationary in their induced moments and the forces are its derivatives.
+If the geometry changes much, the multipoles of the QM segment can be
+refitted at the optimized geometry and the background recomputed (usually
+one such cycle).</p>
+<p>Check (the S1 setup above, H1 displaced by <span class="math notranslate nohighlight">\(\pm 5\times 10^{-4}\)</span> Å
+through <code class="docutils literal notranslate"><span class="pre">qmregion.geometry</span></code>, guess from the reference job): finite
+differences agree with the forces to <span class="math notranslate nohighlight">\(8\times 10^{-4}\)</span>; the
+orbital guess halves the number of iterations of the first SCF, and the
+induced moments of the reference job reduce the QM/MM iterations from 19
+to 14 at unchanged energy and forces.</p>
+<p><code class="docutils literal notranslate"><span class="pre">xtp_qmmm_optimize</span></code> (with <code class="docutils literal notranslate"><span class="pre">pyxtp</span></code>) runs this loop with an ASE optimizer
+(BFGS, FIRE or Sella):</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">xtp_qmmm_optimize</span> <span class="o">-</span><span class="n">o</span> <span class="n">qmmm</span><span class="o">.</span><span class="n">xml</span> <span class="o">-</span><span class="n">f</span> <span class="n">state</span><span class="o">.</span><span class="n">hdf5</span> <span class="o">-</span><span class="n">t</span> <span class="mi">4</span> <span class="o">--</span><span class="n">fmax</span> <span class="mf">0.05</span>
+</pre></div>
+</div>
+<p>With <code class="docutils literal notranslate"><span class="pre">--optimizer</span> <span class="pre">Sella</span></code> the QM region is optimized in internal
+coordinates plus explicit translations and rotations of the whole region:
+in a fixed environment the energy is not invariant under rigid-body motion,
+which Sella projects out by default (as for a free molecule) and would then
+stop with a net force and torque left. Sella converges the soft modes of a
+solute in a cage (torsions, out-of-plane modes, rigid-body motion) much
+faster than BFGS in Cartesian coordinates.
+A frozen cage from a classical MD snapshot need not fit the QM model (other
+charges, polarization, the excited state), and the QM region can then
+drift and rotate in it for many steps (anisole S1 in water: 0.28 Å and
+13° within 17 steps, 1 meV per step). <code class="docutils literal notranslate"><span class="pre">--freeze-rigid-body</span></code> (Sella)
+keeps the position and orientation of the QM region and relaxes only its
+internal coordinates; convergence then refers to the forces without net
+force and torque.</p>
+<p>It takes the qmmm options and job file of an existing setup (the first job,
+or <code class="docutils literal notranslate"><span class="pre">--job-id</span></code>), passes the orbitals and induced moments of each step on
+to the next, runs every step in its own directory under <code class="docutils literal notranslate"><span class="pre">--workdir</span></code>
+(the entries of the setup directory are linked there; the state file is
+only read), and writes the trajectory and the optimized geometry in the job
+frame (<code class="docutils literal notranslate"><span class="pre">optimized.xyz</span></code>, for <code class="docutils literal notranslate"><span class="pre">qmregion.geometry</span></code> of later jobs). Atoms
+can be kept in place with <code class="docutils literal notranslate"><span class="pre">--fix</span></code>. In Python,
+<code class="docutils literal notranslate"><span class="pre">pyxtp.qmmm_optimize.QMMMCalculator</span></code> is the ASE calculator behind it.
+A job that fails (e.g. a QM/MM loop that does not converge in
+<code class="docutils literal notranslate"><span class="pre">max_iterations</span></code> once the state changes character) stops the
+optimization with the step directory to look at; check that the tracked
+state stays the intended one (the summary prints it per step).</p>
+<p>Short-range terms: the qmmm energy has no repulsion between QM and
+environment atoms (the polar and static regions are point multipoles,
+point or Gaussian induced moments), and the xtp DFT has no dispersion.
+Single points are fine with that; an optimization is not: in water, the
+hydroxyl H of phenol moves onto the O of a neighbouring water and the O-H
+bond stretches (0.96 to 1.00 Å in a few steps, energy still falling). As
+in standard QM/MM, <code class="docutils literal notranslate"><span class="pre">--lj</span> <span class="pre">params.json</span></code> (<code class="docutils literal notranslate"><span class="pre">pyxtp.qmmm_optimize.</span>
+<span class="pre">LennardJones</span></code>) adds Lennard-Jones terms between QM and environment atoms,
+typically with the parameters of the force field of the MD (JSON:
+<code class="docutils literal notranslate"><span class="pre">&quot;qm&quot;</span></code> element table or one <code class="docutils literal notranslate"><span class="pre">[sigma,</span> <span class="pre">epsilon]</span></code> per QM atom,
+<code class="docutils literal notranslate"><span class="pre">&quot;environment&quot;</span></code> element table, optional <code class="docutils literal notranslate"><span class="pre">&quot;cutoff&quot;</span></code>; σ in Å, ε in
+kJ/mol, Lorentz-Berthelot mixing; environment elements without an entry get
+none). <code class="docutils literal notranslate"><span class="pre">--d3</span> <span class="pre">pbe0</span></code> (<code class="docutils literal notranslate"><span class="pre">pyxtp.qmmm_optimize.D3Dispersion</span></code>, needs the python
+package <code class="docutils literal notranslate"><span class="pre">dftd3</span></code> of simple-dftd3) adds Grimme’s D3 with the damping
+parameters of the given functional (<code class="docutils literal notranslate"><span class="pre">--d3-damping</span></code>, default
+Becke-Johnson; three-body term with <code class="docutils literal notranslate"><span class="pre">--d3-atm</span></code>) within the QM region and,
+without <code class="docutils literal notranslate"><span class="pre">--lj</span></code>, also with the environment atoms within <code class="docutils literal notranslate"><span class="pre">--d3-cutoff</span></code>
+(15 Å) of a QM atom (<code class="docutils literal notranslate"><span class="pre">--d3-qm-only</span></code> for the QM region alone; with
+<code class="docutils literal notranslate"><span class="pre">--lj</span></code> the dispersion between QM and environment is that of LJ). The
+environment atoms are the sites with an element name in the checkpoint of
+the first job; they stay where they are, each term keeps the atoms within
+its cutoff at the start, and the D3 energy with the environment is
+<span class="math notranslate nohighlight">\(E_\mathrm{D3}(\mathrm{QM+env}) - E_\mathrm{D3}(\mathrm{env})\)</span>, so
+the forces on the QM atoms are its exact derivatives. These terms enter
+the geometry only: the electronic structure (and the excitation energy) is
+that of the job, and the same terms are added for ground and excited
+states.</p>
+</section>
 <section id="limitations">
-<h2><span class="section-number">6.5. </span>Limitations<a class="headerlink" href="#limitations" title="Link to this heading">¶</a></h2>
+<h2><span class="section-number">6.11. </span>Limitations<a class="headerlink" href="#limitations" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>Closed-shell ground states with singlet and triplet BSE states, or UKS
 (open-shell) ground states with UKS excitons (<code class="docutils literal notranslate"><span class="pre">xuN</span></code>) and QP levels of
 one spin.</p></li>
 <li><p>Only the xtp DFT package, with an auxiliary basis (RI).</p></li>
-<li><p>No embedding or environment screening (QM/MM), no truncated bases.</p></li>
+<li><p>Embedding in frozen external multipoles, homogeneous fields and the
+frozen Ewald background, and polar regions converged against the state
+(<code class="docutils literal notranslate"><span class="pre">relaxed_density</span></code>) or the ground state (<code class="docutils literal notranslate"><span class="pre">environment_polarization</span>
+<span class="pre">ground</span></code>; see above), and the screened scheme
+(<code class="docutils literal notranslate"><span class="pre">environment_screening</span></code>); no external
+densities or potential matrices, no truncated bases. The embedding
+terms are implemented for closed shells only: UKS forces and QP
+gradients refuse <code class="docutils literal notranslate"><span class="pre">mpsfile</span></code> and QM/MM force runs.</p></li>
+<li><p>UKS relaxed densities in QM/MM (<code class="docutils literal notranslate"><span class="pre">relaxed_density</span></code>) cover the
+unscreened environment; <code class="docutils literal notranslate"><span class="pre">environment_screening</span></code> and <code class="docutils literal notranslate"><span class="pre">environment_polarization</span>
+<span class="pre">ground</span></code> use the unrelaxed density for UKS states.</p></li>
 <li><p>No off-diagonal QP Hamiltonian in the BSE (<code class="docutils literal notranslate"><span class="pre">use_Hqp_offdiag</span></code>), no
 QSGW, no contour deformation (QP corrections are then kept fixed), no
 dynamical screening of the BSE kernel.</p></li>

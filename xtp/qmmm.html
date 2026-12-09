@@ -792,7 +792,20 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>bool</p></td>
 </tr>
-<tr class="row-even"><td><p>regions.qmregion.gwbse.gw.out_of_window_shift</p></td>
+<tr class="row-even"><td><p>regions.qmregion.gwbse.gw.reaction_shift_in_g</p></td>
+<td><p>true</p></td>
+<td><div class="line-block">
+<div class="line">Environment screening with G0W0: the poles of G in Sigma_c</div>
+<div class="line">are placed at the starting energies plus the static Sigma_reac</div>
+<div class="line">shifts (W unchanged), so the QP energies follow Sigma_reac</div>
+<div class="line">fully instead of Z Sigma_reac, as they do in evGW. No</div>
+<div class="line">effect without environment screening or with evGW/QSGW;</div>
+<div class="line">false restores the earlier G0W0 behaviour</div>
+</div>
+</td>
+<td><p>bool</p></td>
+</tr>
+<tr class="row-odd"><td><p>regions.qmregion.gwbse.gw.out_of_window_shift</p></td>
 <td><p>max</p></td>
 <td><div class="line-block">
 <div class="line">Shift of the RPA energies of levels outside the GW window</div>
@@ -810,7 +823,7 @@ The following table contains the defaults input options for the calculator, The 
 </div>
 </td>
 </tr>
-<tr class="row-odd"><td><p>regions.qmregion.gwbse.gw.out_of_window_fit_fraction</p></td>
+<tr class="row-even"><td><p>regions.qmregion.gwbse.gw.out_of_window_fit_fraction</p></td>
 <td><p>0.3</p></td>
 <td><div class="line-block">
 <div class="line">linear out_of_window_shift: fraction of the occupied/virtual</div>
@@ -820,7 +833,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-even"><td><p>regions.qmregion.gwbse.gw.rebuild_3c_freq</p></td>
+<tr class="row-odd"><td><p>regions.qmregion.gwbse.gw.rebuild_3c_freq</p></td>
 <td><p>0</p></td>
 <td><div class="line-block">
 <div class="line">rebuild the 3c integrals from scratch every this many</div>
@@ -831,32 +844,32 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>int+</p></td>
 </tr>
-<tr class="row-odd"><td><p>regions.qmregion.gwbse.gw.sigma_plot.states</p></td>
+<tr class="row-even"><td><p>regions.qmregion.gwbse.gw.sigma_plot.states</p></td>
 <td></td>
 <td><p>plot sigma(omega) for the following states, e.g 1 3 5</p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p>regions.qmregion.gwbse.gw.sigma_plot.steps</p></td>
+<tr class="row-odd"><td><p>regions.qmregion.gwbse.gw.sigma_plot.steps</p></td>
 <td><p>201</p></td>
 <td><p>points to plot, centred on the DFT energy of each state</p></td>
 <td><p>int+</p></td>
 </tr>
-<tr class="row-odd"><td><p>regions.qmregion.gwbse.gw.sigma_plot.spacing</p></td>
+<tr class="row-even"><td><p>regions.qmregion.gwbse.gw.sigma_plot.spacing</p></td>
 <td><p>1e-2</p></td>
 <td><p>spacing of points units</p></td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-even"><td><p>regions.qmregion.gwbse.gw.sigma_plot.filename</p></td>
+<tr class="row-odd"><td><p>regions.qmregion.gwbse.gw.sigma_plot.filename</p></td>
 <td><p>QPenergies_sigma.dat</p></td>
 <td><p>File with the sigma plot data</p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p>regions.qmregion.gwbse.gw.sigma_dump.filename</p></td>
+<tr class="row-even"><td><p>regions.qmregion.gwbse.gw.sigma_dump.filename</p></td>
 <td><p>sigma_dump.h5</p></td>
 <td><p>HDF5 output file</p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p>regions.qmregion.gwbse.gw.sigma_dump.levels_emax</p></td>
+<tr class="row-odd"><td><p>regions.qmregion.gwbse.gw.sigma_dump.levels_emax</p></td>
 <td><p>20</p></td>
 <td><div class="line-block">
 <div class="line">pole spectra and imaginary-axis Sigma_c only for levels</div>
@@ -865,32 +878,32 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-odd"><td><p>regions.qmregion.gwbse.gw.sigma_dump.imag_points</p></td>
+<tr class="row-even"><td><p>regions.qmregion.gwbse.gw.sigma_dump.imag_points</p></td>
 <td><p>24</p></td>
 <td><p>number of Gauss-Legendre points on the imaginary axis</p></td>
 <td><p>int+</p></td>
 </tr>
-<tr class="row-even"><td><p>regions.qmregion.gwbse.gw.sigma_dump.imag_scale</p></td>
+<tr class="row-odd"><td><p>regions.qmregion.gwbse.gw.sigma_dump.imag_scale</p></td>
 <td><p>0.5</p></td>
 <td><p>scale s of the imaginary grid nu = s(1+x)/(1-x)</p></td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-odd"><td><p>regions.qmregion.gwbse.gw.sigma_dump.spectral_min</p></td>
+<tr class="row-even"><td><p>regions.qmregion.gwbse.gw.sigma_dump.spectral_min</p></td>
 <td><p>-3.0</p></td>
 <td><p>lower edge of the pole histogram (absolute energy)</p></td>
 <td><p>float</p></td>
 </tr>
-<tr class="row-even"><td><p>regions.qmregion.gwbse.gw.sigma_dump.spectral_max</p></td>
+<tr class="row-odd"><td><p>regions.qmregion.gwbse.gw.sigma_dump.spectral_max</p></td>
 <td><p>3.0</p></td>
 <td><p>upper edge of the pole histogram (absolute energy)</p></td>
 <td><p>float</p></td>
 </tr>
-<tr class="row-odd"><td><p>regions.qmregion.gwbse.gw.sigma_dump.spectral_binwidth</p></td>
+<tr class="row-even"><td><p>regions.qmregion.gwbse.gw.sigma_dump.spectral_binwidth</p></td>
 <td><p>0.02</p></td>
 <td><p>bin width of the pole histogram</p></td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-even"><td><p>regions.qmregion.gwbse.gw.sigma_dump.plot_steps</p></td>
+<tr class="row-odd"><td><p>regions.qmregion.gwbse.gw.sigma_dump.plot_steps</p></td>
 <td><p>201</p></td>
 <td><div class="line-block">
 <div class="line">Sigma_c(omega) of all QP levels on this many points around</div>
@@ -900,22 +913,22 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>int+</p></td>
 </tr>
-<tr class="row-odd"><td><p>regions.qmregion.gwbse.gw.sigma_dump.plot_spacing</p></td>
+<tr class="row-even"><td><p>regions.qmregion.gwbse.gw.sigma_dump.plot_spacing</p></td>
 <td><p>0.01</p></td>
 <td><p>spacing of the Sigma_c(omega) grid</p></td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-even"><td><p>regions.qmregion.gwbse.bse.exctotal</p></td>
+<tr class="row-odd"><td><p>regions.qmregion.gwbse.bse.exctotal</p></td>
 <td><p>10</p></td>
 <td><p>maximum number of BSE states to calculate</p></td>
 <td><p>int+</p></td>
 </tr>
-<tr class="row-odd"><td><p>regions.qmregion.gwbse.bse.useTDA</p></td>
+<tr class="row-even"><td><p>regions.qmregion.gwbse.bse.useTDA</p></td>
 <td><p>false</p></td>
 <td><p>use TDA for BSE</p></td>
 <td><p>bool</p></td>
 </tr>
-<tr class="row-even"><td><p>regions.qmregion.gwbse.bse.dyn_screen_max_iter</p></td>
+<tr class="row-odd"><td><p>regions.qmregion.gwbse.bse.dyn_screen_max_iter</p></td>
 <td><p>0</p></td>
 <td><div class="line-block">
 <div class="line">maximum number of iterations for perturbative dynamical</div>
@@ -924,7 +937,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>int+</p></td>
 </tr>
-<tr class="row-odd"><td><p>regions.qmregion.gwbse.bse.dyn_screen_tol</p></td>
+<tr class="row-even"><td><p>regions.qmregion.gwbse.bse.dyn_screen_tol</p></td>
 <td><p>1e-5</p></td>
 <td><div class="line-block">
 <div class="line">convergence tolerance for perturbative dynamical screening</div>
@@ -933,7 +946,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-even"><td><p>regions.qmregion.gwbse.bse.davidson.correction</p></td>
+<tr class="row-odd"><td><p>regions.qmregion.gwbse.bse.davidson.correction</p></td>
 <td><p>DPR</p></td>
 <td><p>Davidson correction method</p></td>
 <td><div class="line-block">
@@ -942,7 +955,7 @@ The following table contains the defaults input options for the calculator, The 
 </div>
 </td>
 </tr>
-<tr class="row-odd"><td><p>regions.qmregion.gwbse.bse.davidson.tolerance</p></td>
+<tr class="row-even"><td><p>regions.qmregion.gwbse.bse.davidson.tolerance</p></td>
 <td><p>normal</p></td>
 <td><p>Numerical tolerance</p></td>
 <td><div class="line-block">
@@ -953,7 +966,7 @@ The following table contains the defaults input options for the calculator, The 
 </div>
 </td>
 </tr>
-<tr class="row-even"><td><p>regions.qmregion.gwbse.bse.davidson.update</p></td>
+<tr class="row-odd"><td><p>regions.qmregion.gwbse.bse.davidson.update</p></td>
 <td><p>safe</p></td>
 <td><p>how large the search space</p></td>
 <td><div class="line-block">
@@ -963,12 +976,12 @@ The following table contains the defaults input options for the calculator, The 
 </div>
 </td>
 </tr>
-<tr class="row-odd"><td><p>regions.qmregion.gwbse.bse.davidson.maxiter</p></td>
+<tr class="row-even"><td><p>regions.qmregion.gwbse.bse.davidson.maxiter</p></td>
 <td><p>50</p></td>
 <td><p>max iterations</p></td>
 <td><p>int+</p></td>
 </tr>
-<tr class="row-even"><td><p>regions.qmregion.gwbse.bse.use_Hqp_offdiag</p></td>
+<tr class="row-odd"><td><p>regions.qmregion.gwbse.bse.use_Hqp_offdiag</p></td>
 <td><p>false</p></td>
 <td><div class="line-block">
 <div class="line">Using symmetrized off-diagonal elements of QP Hamiltonian</div>
@@ -977,12 +990,12 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>bool</p></td>
 </tr>
-<tr class="row-odd"><td><p>regions.qmregion.gwbse.bse.print_weight</p></td>
+<tr class="row-even"><td><p>regions.qmregion.gwbse.bse.print_weight</p></td>
 <td><p>0.5</p></td>
 <td><p>print exciton WF composition weight larger than minimum</p></td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-even"><td><p>regions.qmregion.gwbse.bse.exciton_dipoles</p></td>
+<tr class="row-odd"><td><p>regions.qmregion.gwbse.bse.exciton_dipoles</p></td>
 <td><p>0</p></td>
 <td><div class="line-block">
 <div class="line">dipoles between the lowest N singlets and N triplets (UKS:</div>
@@ -994,12 +1007,12 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>int+</p></td>
 </tr>
-<tr class="row-odd"><td><p>regions.qmregion.gwbse.bse.fragments.fragment.indices</p></td>
+<tr class="row-even"><td><p>regions.qmregion.gwbse.bse.fragments.fragment.indices</p></td>
 <td><p>REQUIRED</p></td>
 <td><p>indices of atoms in this fragment, e.g. 1 3 13:17</p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p>regions.qmregion.dftpackage.name</p></td>
+<tr class="row-odd"><td><p>regions.qmregion.dftpackage.name</p></td>
 <td><p>xtp</p></td>
 <td><p>Name of the DFT package</p></td>
 <td><div class="line-block">
@@ -1008,47 +1021,52 @@ The following table contains the defaults input options for the calculator, The 
 </div>
 </td>
 </tr>
-<tr class="row-odd"><td><p>regions.qmregion.dftpackage.charge</p></td>
+<tr class="row-even"><td><p>regions.qmregion.dftpackage.charge</p></td>
 <td><p>0</p></td>
 <td><p>Molecular charge</p></td>
 <td><p>int</p></td>
 </tr>
-<tr class="row-even"><td><p>regions.qmregion.dftpackage.spin</p></td>
+<tr class="row-odd"><td><p>regions.qmregion.dftpackage.spin</p></td>
 <td><p>1</p></td>
 <td><p>Molecular multiplicity</p></td>
 <td><p>int+</p></td>
 </tr>
-<tr class="row-odd"><td><p>regions.qmregion.dftpackage.basisset</p></td>
+<tr class="row-even"><td><p>regions.qmregion.dftpackage.basisset</p></td>
 <td><p>def2-tzvp</p></td>
 <td><p>Basis set for MOs</p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p>regions.qmregion.dftpackage.auxbasisset</p></td>
+<tr class="row-odd"><td><p>regions.qmregion.dftpackage.auxbasisset</p></td>
 <td><p>OPTIONAL</p></td>
 <td><p>Auxiliary basis set for RI</p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p>regions.qmregion.dftpackage.externalfield</p></td>
+<tr class="row-even"><td><p>regions.qmregion.dftpackage.externalfield</p></td>
 <td><p>OPTIONAL</p></td>
-<td><p>Field given in x y z components</p></td>
+<td><div class="line-block">
+<div class="line">Homogeneous field F in x y z components: adds -F.(r-R_com)</div>
+<div class="line">for the electrons and Z_A F.(R_A-R_com) for the nuclei,</div>
+<div class="line">so dE/dF is the dipole</div>
+</div>
+</td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p>regions.qmregion.dftpackage.executable</p></td>
+<tr class="row-odd"><td><p>regions.qmregion.dftpackage.executable</p></td>
 <td><p>OPTIONAL</p></td>
 <td><p>Path to executable for dftpackage</p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p>regions.qmregion.dftpackage.ecp</p></td>
+<tr class="row-even"><td><p>regions.qmregion.dftpackage.ecp</p></td>
 <td><p>OPTIONAL</p></td>
 <td><p>Effective Core Potentials for DFT Calculations</p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p>regions.qmregion.dftpackage.optimize</p></td>
+<tr class="row-odd"><td><p>regions.qmregion.dftpackage.optimize</p></td>
 <td><p>false</p></td>
 <td><p>Perform a molecular geometry optimization</p></td>
 <td><p>bool</p></td>
 </tr>
-<tr class="row-odd"><td><p>regions.qmregion.dftpackage.functional</p></td>
+<tr class="row-even"><td><p>regions.qmregion.dftpackage.functional</p></td>
 <td><p>XC_HYB_GGA_XC_PBEH</p></td>
 <td><div class="line-block">
 <div class="line">Exchange correlation functional used. You can also specify</div>
@@ -1057,27 +1075,27 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p>regions.qmregion.dftpackage.scratch</p></td>
+<tr class="row-odd"><td><p>regions.qmregion.dftpackage.scratch</p></td>
 <td><p>/tmp/qmpackage</p></td>
 <td><p>path to the scratch folder</p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p>regions.qmregion.dftpackage.polarization</p></td>
+<tr class="row-even"><td><p>regions.qmregion.dftpackage.polarization</p></td>
 <td><p>false</p></td>
 <td><p>Calculate polarisation</p></td>
 <td><p>bool</p></td>
 </tr>
-<tr class="row-even"><td><p>regions.qmregion.dftpackage.dipole_spacing</p></td>
+<tr class="row-odd"><td><p>regions.qmregion.dftpackage.dipole_spacing</p></td>
 <td><p>0.1</p></td>
 <td><p>Spacing for splitting multipoles into charges</p></td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-odd"><td><p>regions.qmregion.dftpackage.temporary_file</p></td>
+<tr class="row-even"><td><p>regions.qmregion.dftpackage.temporary_file</p></td>
 <td><p>temp</p></td>
 <td><p>Filename for temporary files without extension</p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p>regions.qmregion.dftpackage.convergence_tightness</p></td>
+<tr class="row-odd"><td><p>regions.qmregion.dftpackage.convergence_tightness</p></td>
 <td><p>tight</p></td>
 <td><p>How accurate the dft self-consistency has to be</p></td>
 <td><div class="line-block">
@@ -1088,7 +1106,7 @@ The following table contains the defaults input options for the calculator, The 
 </div>
 </td>
 </tr>
-<tr class="row-odd"><td><p>regions.qmregion.dftpackage.cleanup</p></td>
+<tr class="row-even"><td><p>regions.qmregion.dftpackage.cleanup</p></td>
 <td></td>
 <td><div class="line-block">
 <div class="line">files to remove after the calculation. Specify the fileextensions</div>
@@ -1097,7 +1115,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p>regions.qmregion.dftpackage.initial_guess</p></td>
+<tr class="row-odd"><td><p>regions.qmregion.dftpackage.initial_guess</p></td>
 <td><p>atom</p></td>
 <td><div class="line-block">
 <div class="line">Method to use to make initial guess, independent(electrons)</div>
@@ -1117,7 +1135,7 @@ The following table contains the defaults input options for the calculator, The 
 </div>
 </td>
 </tr>
-<tr class="row-odd"><td><p>regions.qmregion.dftpackage.dimer_guess_orbA</p></td>
+<tr class="row-even"><td><p>regions.qmregion.dftpackage.dimer_guess_orbA</p></td>
 <td></td>
 <td><div class="line-block">
 <div class="line">Converged .orb file of monomer A, read only for initial_guess=dimer_guess.</div>
@@ -1127,7 +1145,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p>regions.qmregion.dftpackage.dimer_guess_orbB</p></td>
+<tr class="row-odd"><td><p>regions.qmregion.dftpackage.dimer_guess_orbB</p></td>
 <td></td>
 <td><div class="line-block">
 <div class="line">As dimer_guess_orbA, for monomer B, matching the remaining</div>
@@ -1136,7 +1154,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p>regions.qmregion.dftpackage.orca</p></td>
+<tr class="row-even"><td><p>regions.qmregion.dftpackage.orca</p></td>
 <td></td>
 <td><div class="line-block">
 <div class="line">orca specific keywords can be added here, where the xml</div>
@@ -1146,12 +1164,12 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p>regions.qmregion.dftpackage.xtpdft.dft_in_dft.activeatoms</p></td>
+<tr class="row-odd"><td><p>regions.qmregion.dftpackage.xtpdft.dft_in_dft.activeatoms</p></td>
 <td></td>
 <td><p>Indices of atoms in active region</p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p>regions.qmregion.dftpackage.xtpdft.dft_in_dft.threshold</p></td>
+<tr class="row-even"><td><p>regions.qmregion.dftpackage.xtpdft.dft_in_dft.threshold</p></td>
 <td><p>0.4</p></td>
 <td><div class="line-block">
 <div class="line">Mulliken population above which orbital is considered</div>
@@ -1160,22 +1178,22 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p>regions.qmregion.dftpackage.xtpdft.dft_in_dft.levelshift</p></td>
+<tr class="row-odd"><td><p>regions.qmregion.dftpackage.xtpdft.dft_in_dft.levelshift</p></td>
 <td><p>10000.0</p></td>
 <td><p>Levelshift energy for the projection operator</p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p>regions.qmregion.dftpackage.xtpdft.dft_in_dft.truncate_basis</p></td>
+<tr class="row-even"><td><p>regions.qmregion.dftpackage.xtpdft.dft_in_dft.truncate_basis</p></td>
 <td><p>false</p></td>
 <td><p>Truncate the basis-set to active atoms only</p></td>
 <td><p>bool</p></td>
 </tr>
-<tr class="row-even"><td><p>regions.qmregion.dftpackage.xtpdft.dft_in_dft.truncation_threshold</p></td>
+<tr class="row-odd"><td><p>regions.qmregion.dftpackage.xtpdft.dft_in_dft.truncation_threshold</p></td>
 <td><p>1e-4</p></td>
 <td><p>Threshold to convert an inactive atom to a border atom</p></td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-odd"><td><p>regions.qmregion.dftpackage.xtpdft.dft_in_dft.grow</p></td>
+<tr class="row-even"><td><p>regions.qmregion.dftpackage.xtpdft.dft_in_dft.grow</p></td>
 <td><p>false</p></td>
 <td><div class="line-block">
 <div class="line">Grow the active region from activeatoms: add neighbouring</div>
@@ -1190,7 +1208,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>bool</p></td>
 </tr>
-<tr class="row-even"><td><p>regions.qmregion.dftpackage.xtpdft.dft_in_dft.grow_window</p></td>
+<tr class="row-odd"><td><p>regions.qmregion.dftpackage.xtpdft.dft_in_dft.grow_window</p></td>
 <td><p>0.1</p></td>
 <td><div class="line-block">
 <div class="line">Frontier orbitals for grow: levels within this energy</div>
@@ -1199,7 +1217,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-odd"><td><p>regions.qmregion.dftpackage.xtpdft.dft_in_dft.grow_threshold</p></td>
+<tr class="row-even"><td><p>regions.qmregion.dftpackage.xtpdft.dft_in_dft.grow_threshold</p></td>
 <td><p>0.0025</p></td>
 <td><div class="line-block">
 <div class="line">Per-atom Mulliken population of a frontier orbital above</div>
@@ -1208,12 +1226,12 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-even"><td><p>regions.qmregion.dftpackage.xtpdft.screening_eps</p></td>
+<tr class="row-odd"><td><p>regions.qmregion.dftpackage.xtpdft.screening_eps</p></td>
 <td><p>1e-9</p></td>
 <td><p>screening eps</p></td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-odd"><td><p>regions.qmregion.dftpackage.xtpdft.overlap_tolerance</p></td>
+<tr class="row-even"><td><p>regions.qmregion.dftpackage.xtpdft.overlap_tolerance</p></td>
 <td><p>1e-8</p></td>
 <td><div class="line-block">
 <div class="line">Eigenvalues of the AO overlap matrix below this value</div>
@@ -1225,7 +1243,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-even"><td><p>regions.qmregion.dftpackage.xtpdft.ri_pair_threshold</p></td>
+<tr class="row-odd"><td><p>regions.qmregion.dftpackage.xtpdft.ri_pair_threshold</p></td>
 <td><p>1e-10</p></td>
 <td><div class="line-block">
 <div class="line">RI only: basis-function shell pairs whose three-centre</div>
@@ -1237,12 +1255,12 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-odd"><td><p>regions.qmregion.dftpackage.xtpdft.fock_matrix_reset</p></td>
+<tr class="row-even"><td><p>regions.qmregion.dftpackage.xtpdft.fock_matrix_reset</p></td>
 <td><p>5</p></td>
 <td><p>how often the fock matrix is reset</p></td>
 <td><p>int+</p></td>
 </tr>
-<tr class="row-even"><td><p>regions.qmregion.dftpackage.xtpdft.integration_grid</p></td>
+<tr class="row-odd"><td><p>regions.qmregion.dftpackage.xtpdft.integration_grid</p></td>
 <td><p>medium</p></td>
 <td><p>vxc grid quality</p></td>
 <td><div class="line-block">
@@ -1254,12 +1272,12 @@ The following table contains the defaults input options for the calculator, The 
 </div>
 </td>
 </tr>
-<tr class="row-odd"><td><p>regions.qmregion.dftpackage.xtpdft.force_uks_path</p></td>
+<tr class="row-even"><td><p>regions.qmregion.dftpackage.xtpdft.force_uks_path</p></td>
 <td><p>false</p></td>
 <td><p>forcing UKS path</p></td>
 <td><p>bool</p></td>
 </tr>
-<tr class="row-even"><td><p>regions.qmregion.dftpackage.xtpdft.polarizability</p></td>
+<tr class="row-odd"><td><p>regions.qmregion.dftpackage.xtpdft.polarizability</p></td>
 <td><p>false</p></td>
 <td><div class="line-block">
 <div class="line">After the SCF, compute the static dipole polarizability</div>
@@ -1271,7 +1289,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>bool</p></td>
 </tr>
-<tr class="row-odd"><td><p>regions.qmregion.dftpackage.xtpdft.compute_forces</p></td>
+<tr class="row-even"><td><p>regions.qmregion.dftpackage.xtpdft.compute_forces</p></td>
 <td><p>false</p></td>
 <td><div class="line-block">
 <div class="line">Compute analytic ground-state DFT nuclear forces (RI,</div>
@@ -1281,12 +1299,12 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>bool</p></td>
 </tr>
-<tr class="row-even"><td><p>regions.qmregion.dftpackage.xtpdft.cdft.enabled</p></td>
+<tr class="row-odd"><td><p>regions.qmregion.dftpackage.xtpdft.cdft.enabled</p></td>
 <td><p>false</p></td>
 <td><p>Enable a CDFT charge constraint on this calculation</p></td>
 <td><p>bool</p></td>
 </tr>
-<tr class="row-odd"><td><p>regions.qmregion.dftpackage.xtpdft.cdft.indices</p></td>
+<tr class="row-even"><td><p>regions.qmregion.dftpackage.xtpdft.cdft.indices</p></td>
 <td></td>
 <td><div class="line-block">
 <div class="line">Indices (0-based) of the atoms in the constrained fragment,</div>
@@ -1296,7 +1314,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p>regions.qmregion.dftpackage.xtpdft.cdft.charge</p></td>
+<tr class="row-odd"><td><p>regions.qmregion.dftpackage.xtpdft.cdft.charge</p></td>
 <td><p>0.0</p></td>
 <td><div class="line-block">
 <div class="line">Target charge of the fragment relative to the neutral</div>
@@ -1306,7 +1324,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>float</p></td>
 </tr>
-<tr class="row-odd"><td><p>regions.qmregion.dftpackage.xtpdft.cdft.initial_lambda</p></td>
+<tr class="row-even"><td><p>regions.qmregion.dftpackage.xtpdft.cdft.initial_lambda</p></td>
 <td><p>0.0</p></td>
 <td><div class="line-block">
 <div class="line">Initial guess for the Lagrange multiplier lambda, the</div>
@@ -1315,7 +1333,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>float</p></td>
 </tr>
-<tr class="row-even"><td><p>regions.qmregion.dftpackage.xtpdft.cdft.population_tolerance</p></td>
+<tr class="row-odd"><td><p>regions.qmregion.dftpackage.xtpdft.cdft.population_tolerance</p></td>
 <td><p>1e-4</p></td>
 <td><div class="line-block">
 <div class="line">Convergence criterion of the outer loop: maximum deviation</div>
@@ -1324,7 +1342,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-odd"><td><p>regions.qmregion.dftpackage.xtpdft.cdft.max_iterations</p></td>
+<tr class="row-even"><td><p>regions.qmregion.dftpackage.xtpdft.cdft.max_iterations</p></td>
 <td><p>50</p></td>
 <td><div class="line-block">
 <div class="line">Maximum number of outer (bisection) iterations, each a</div>
@@ -1333,7 +1351,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>int+</p></td>
 </tr>
-<tr class="row-even"><td><p>regions.qmregion.dftpackage.xtpdft.cdft.guess_strategy</p></td>
+<tr class="row-odd"><td><p>regions.qmregion.dftpackage.xtpdft.cdft.guess_strategy</p></td>
 <td><p>warmstart</p></td>
 <td><div class="line-block">
 <div class="line">Start guess of the inner SCF for each bisection trial</div>
@@ -1349,12 +1367,12 @@ The following table contains the defaults input options for the calculator, The 
 </div>
 </td>
 </tr>
-<tr class="row-odd"><td><p>regions.qmregion.dftpackage.xtpdft.convergence.energy</p></td>
+<tr class="row-even"><td><p>regions.qmregion.dftpackage.xtpdft.convergence.energy</p></td>
 <td><p>1E-7</p></td>
 <td><p>DeltaE at which calculation is converged</p></td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-even"><td><p>regions.qmregion.dftpackage.xtpdft.convergence.method</p></td>
+<tr class="row-odd"><td><p>regions.qmregion.dftpackage.xtpdft.convergence.method</p></td>
 <td><p>DIIS</p></td>
 <td><p>Main method to use for convergence accelertation</p></td>
 <td><div class="line-block">
@@ -1363,22 +1381,22 @@ The following table contains the defaults input options for the calculator, The 
 </div>
 </td>
 </tr>
-<tr class="row-odd"><td><p>regions.qmregion.dftpackage.xtpdft.convergence.DIIS_start</p></td>
+<tr class="row-even"><td><p>regions.qmregion.dftpackage.xtpdft.convergence.DIIS_start</p></td>
 <td><p>0.002</p></td>
 <td><p>DIIS error at which DIIS takes over</p></td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-even"><td><p>regions.qmregion.dftpackage.xtpdft.convergence.ADIIS_start</p></td>
+<tr class="row-odd"><td><p>regions.qmregion.dftpackage.xtpdft.convergence.ADIIS_start</p></td>
 <td><p>0.8</p></td>
 <td><p>DIIS error at which ADIIS takes over</p></td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-odd"><td><p>regions.qmregion.dftpackage.xtpdft.convergence.DIIS_length</p></td>
+<tr class="row-even"><td><p>regions.qmregion.dftpackage.xtpdft.convergence.DIIS_length</p></td>
 <td><p>20</p></td>
 <td><p>old hamiltonians to keep in history</p></td>
 <td><p>int+</p></td>
 </tr>
-<tr class="row-even"><td><p>regions.qmregion.dftpackage.xtpdft.convergence.DIIS_maxout</p></td>
+<tr class="row-odd"><td><p>regions.qmregion.dftpackage.xtpdft.convergence.DIIS_maxout</p></td>
 <td><p>false</p></td>
 <td><div class="line-block">
 <div class="line">if true remove the maximum element in the history if DIIS_length</div>
@@ -1387,32 +1405,32 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>bool</p></td>
 </tr>
-<tr class="row-odd"><td><p>regions.qmregion.dftpackage.xtpdft.convergence.levelshift</p></td>
+<tr class="row-even"><td><p>regions.qmregion.dftpackage.xtpdft.convergence.levelshift</p></td>
 <td><p>0.0</p></td>
 <td><p>levelshift to apply to hamiltonian</p></td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-even"><td><p>regions.qmregion.dftpackage.xtpdft.convergence.levelshift_end</p></td>
+<tr class="row-odd"><td><p>regions.qmregion.dftpackage.xtpdft.convergence.levelshift_end</p></td>
 <td><p>0.2</p></td>
 <td><p>DIIS error at levelshifting is disabled</p></td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-odd"><td><p>regions.qmregion.dftpackage.xtpdft.convergence.max_iterations</p></td>
+<tr class="row-even"><td><p>regions.qmregion.dftpackage.xtpdft.convergence.max_iterations</p></td>
 <td><p>100</p></td>
 <td><p>max iterations to use</p></td>
 <td><p>int+</p></td>
 </tr>
-<tr class="row-even"><td><p>regions.qmregion.dftpackage.xtpdft.convergence.error</p></td>
+<tr class="row-odd"><td><p>regions.qmregion.dftpackage.xtpdft.convergence.error</p></td>
 <td><p>1e-7</p></td>
 <td><p>convergence error</p></td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-odd"><td><p>regions.qmregion.dftpackage.xtpdft.convergence.mixing</p></td>
+<tr class="row-even"><td><p>regions.qmregion.dftpackage.xtpdft.convergence.mixing</p></td>
 <td><p>0.7</p></td>
 <td><p>mixing parameter for linear mixing of density matrices</p></td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-even"><td><p>regions.qmregion.dftpackage.xtpdft.convergence.mixing_end</p></td>
+<tr class="row-odd"><td><p>regions.qmregion.dftpackage.xtpdft.convergence.mixing_end</p></td>
 <td><p>0.8</p></td>
 <td><div class="line-block">
 <div class="line">DIIS error below which linear mixing is switched off.</div>
@@ -1423,7 +1441,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-odd"><td><p>regions.qmregion.dftpackage.xtpdft.convergence.mixing_max</p></td>
+<tr class="row-even"><td><p>regions.qmregion.dftpackage.xtpdft.convergence.mixing_max</p></td>
 <td><p>0.98</p></td>
 <td><div class="line-block">
 <div class="line">Upper limit to which the mixing parameter is raised linearly</div>
@@ -1433,7 +1451,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-even"><td><p>regions.qmregion.dftpackage.xtpdft.convergence.energy_reset</p></td>
+<tr class="row-odd"><td><p>regions.qmregion.dftpackage.xtpdft.convergence.energy_reset</p></td>
 <td><p>1.0</p></td>
 <td><div class="line-block">
 <div class="line">If the energy rises by more than this above the lowest</div>
@@ -1444,7 +1462,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-odd"><td><p>regions.qmregion.dftpackage.xtpdft.convergence.second_order</p></td>
+<tr class="row-even"><td><p>regions.qmregion.dftpackage.xtpdft.convergence.second_order</p></td>
 <td><p>auto</p></td>
 <td><div class="line-block">
 <div class="line">Second-order (trust-region augmented Hessian, TRAH) SCF</div>
@@ -1465,7 +1483,7 @@ The following table contains the defaults input options for the calculator, The 
 </div>
 </td>
 </tr>
-<tr class="row-even"><td><p>regions.qmregion.dftpackage.xtpdft.convergence.davidson_max_iter</p></td>
+<tr class="row-odd"><td><p>regions.qmregion.dftpackage.xtpdft.convergence.davidson_max_iter</p></td>
 <td><p>50</p></td>
 <td><div class="line-block">
 <div class="line">Maximum number of micro-iterations (Hessian products)</div>
@@ -1474,17 +1492,17 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>int+</p></td>
 </tr>
-<tr class="row-odd"><td><p>regions.qmregion.localize.max_iterations</p></td>
+<tr class="row-even"><td><p>regions.qmregion.localize.max_iterations</p></td>
 <td><p>10000</p></td>
 <td><p>Maximum number of iterations for PM Localization</p></td>
 <td><p>int+</p></td>
 </tr>
-<tr class="row-even"><td><p>regions.qmregion.localize.convergence_limit</p></td>
+<tr class="row-odd"><td><p>regions.qmregion.localize.convergence_limit</p></td>
 <td><p>1e-5</p></td>
 <td><p>Convergence criteria for PM localization</p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p>regions.qmregion.localize.method</p></td>
+<tr class="row-even"><td><p>regions.qmregion.localize.method</p></td>
 <td><p>unitary-optimizer</p></td>
 <td><p>Method for the localization optimization</p></td>
 <td><div class="line-block">
@@ -1493,12 +1511,12 @@ The following table contains the defaults input options for the calculator, The 
 </div>
 </td>
 </tr>
-<tr class="row-even"><td><p>regions.qmregion.statetracker.oscillatorstrength</p></td>
+<tr class="row-odd"><td><p>regions.qmregion.statetracker.oscillatorstrength</p></td>
 <td><p>OPTIONAL</p></td>
 <td><p>picks first state above a threshold</p></td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-odd"><td><p>regions.qmregion.statetracker.localisation.fragment</p></td>
+<tr class="row-even"><td><p>regions.qmregion.statetracker.localisation.fragment</p></td>
 <td><p>REQUIRED</p></td>
 <td><div class="line-block">
 <div class="line">Fragment definiton using atomids, can be a combination</div>
@@ -1507,12 +1525,12 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p>regions.qmregion.statetracker.localisation.threshold</p></td>
+<tr class="row-odd"><td><p>regions.qmregion.statetracker.localisation.threshold</p></td>
 <td><p>0.1</p></td>
 <td><p>Threshold above which a state is considered localized</p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p>regions.qmregion.statetracker.chargetransfer.fragment</p></td>
+<tr class="row-even"><td><p>regions.qmregion.statetracker.chargetransfer.fragment</p></td>
 <td><p>REQUIRED</p></td>
 <td><div class="line-block">
 <div class="line">Fragment definiton using atomids, can be a combination</div>
@@ -1521,12 +1539,12 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p>regions.qmregion.statetracker.chargetransfer.threshold</p></td>
+<tr class="row-odd"><td><p>regions.qmregion.statetracker.chargetransfer.threshold</p></td>
 <td><p>0.8</p></td>
 <td><p>Threshold above which a state is considered a CT state</p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p>regions.qmregion.statetracker.density</p></td>
+<tr class="row-even"><td><p>regions.qmregion.statetracker.density</p></td>
 <td><p>OPTIONAL</p></td>
 <td><div class="line-block">
 <div class="line">Tracks state by comparing the density to an earlier state,</div>
@@ -1536,12 +1554,87 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-even"><td><p>regions.qmregion.statetracker.overlap</p></td>
+<tr class="row-odd"><td><p>regions.qmregion.statetracker.overlap</p></td>
 <td><p>OPTIONAL</p></td>
 <td><div class="line-block">
 <div class="line">Tracks state by calculating the overlap with an earlier</div>
 <div class="line">state, you have to specify a minimum threshold, which</div>
 <div class="line">can be zero</div>
+</div>
+</td>
+<td><p>float+</p></td>
+</tr>
+<tr class="row-even"><td><p>regions.qmregion.compute_forces</p></td>
+<td><p>false</p></td>
+<td><div class="line-block">
+<div class="line">after the inter-region loop has converged, compute the</div>
+<div class="line">analytic forces on the QM atoms of the tracked state (DFT</div>
+<div class="line">ground state, charged e/h states, BSE singlets/triplets</div>
+<div class="line">and perturbative QP levels with GW-BSE; closed-shell references)</div>
+<div class="line">with the environment at its converged moments, and write</div>
+<div class="line">them to the job output (Hartree/Bohr). For the iterative</div>
+<div class="line">scheme these are the derivatives of the QM/MM energy when</div>
+<div class="line">the environment is converged against the density the energy</div>
+<div class="line">responds to: the ground-state density, or for excited</div>
+<div class="line">states the relaxed density (relaxed_density auto or true).</div>
+<div class="line">xtp DFT package with an auxiliary basis; with environment_screening</div>
+<div class="line">the forces of the ground-state QM/MM energy plus the screened</div>
+<div class="line">excitation energy; not with DFT-in-DFT</div>
+</div>
+</td>
+<td><p>bool</p></td>
+</tr>
+<tr class="row-odd"><td><p>regions.qmregion.geometry</p></td>
+<td><p>OPTIONAL</p></td>
+<td><div class="line-block">
+<div class="line">xyz file (Angstrom) with the coordinates of the QM atoms</div>
+<div class="line">in the frame of this job, e.g. the geometry block of a</div>
+<div class="line">previous compute_forces output, used instead of the segment</div>
+<div class="line">mapping (which fits each fragment onto its MD frame).</div>
+<div class="line">Same atoms in the same order as the mapped region; the</div>
+<div class="line">region partition and the Ewald background stay as set</div>
+<div class="line">up from the topology. For geometry optimizations</div>
+</div>
+</td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>regions.qmregion.guess</p></td>
+<td><p>OPTIONAL</p></td>
+<td><div class="line-block">
+<div class="line">orb file whose MOs start the first SCF (orthogonalized</div>
+<div class="line">in the current geometry), e.g. qmregion_final.orb written</div>
+<div class="line">by a previous compute_forces job</div>
+</div>
+</td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>regions.qmregion.environment_polarization</p></td>
+<td><p>state</p></td>
+<td><div class="line-block">
+<div class="line">density the polar regions are converged against for an</div>
+<div class="line">excited state or QP level: state (the state density; relaxed</div>
+<div class="line">with relaxed_density) or ground (the ground-state density,</div>
+<div class="line">the excitation energy on top of the ground-state QM/MM</div>
+<div class="line">energy; compute_forces includes the response of the environment</div>
+<div class="line">through the ground state; Thole and charge-response segments)</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">state</div>
+<div class="line">ground</div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><p>regions.qmregion.polarization_mixing</p></td>
+<td><p>0.0</p></td>
+<td><div class="line-block">
+<div class="line">damping of the inter-region loop: the polar regions are</div>
+<div class="line">polarized by (1 - polarization_mixing) times the density</div>
+<div class="line">of the current QM run plus polarization_mixing times the</div>
+<div class="line">density they saw before. Use 0.3-0.5 when the QM and polar</div>
+<div class="line">energies oscillate with opposite signs from iteration</div>
+<div class="line">to iteration (e.g. relaxed_density with evGW); the converged</div>
+<div class="line">result is the same as without mixing</div>
 </div>
 </td>
 <td><p>float+</p></td>
@@ -1559,7 +1652,8 @@ The following table contains the defaults input options for the calculator, The 
 <div class="line">no ECP, no DFT-in-DFT, no QSGW, bse.use_Hqp_offdiag false</div>
 <div class="line">– and the unrelaxed one otherwise (logged); true: the</div>
 <div class="line">relaxed one or an error; false: the unrelaxed one. Not</div>
-<div class="line">used with environment_screening (true is an error there)</div>
+<div class="line">used with environment_screening or environment_polarization</div>
+<div class="line">ground (true is an error there)</div>
 </div>
 </td>
 <td><div class="line-block">
@@ -1830,7 +1924,18 @@ The following table contains the defaults input options for the calculator, The 
 </div>
 </td>
 </tr>
-<tr class="row-odd"><td><p>regions.staticregion.id</p></td>
+<tr class="row-odd"><td><p>regions.polarregion.guess</p></td>
+<td><p>OPTIONAL</p></td>
+<td><div class="line-block">
+<div class="line">checkpoint (hdf5) of an earlier qmmm job of the same setup,</div>
+<div class="line">e.g. the previous step of a geometry optimization: its</div>
+<div class="line">induced moments of this region start the first solve (ignored</div>
+<div class="line">with a warning if the segments differ)</div>
+</div>
+</td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>regions.staticregion.id</p></td>
 <td><p>REQUIRED</p></td>
 <td><div class="line-block">
 <div class="line">id of the region, first region has to have id 0, ids must</div>
@@ -1839,7 +1944,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>int</p></td>
 </tr>
-<tr class="row-even"><td><p>regions.staticregion.segments</p></td>
+<tr class="row-odd"><td><p>regions.staticregion.segments</p></td>
 <td><p>OPTIONAL</p></td>
 <td><div class="line-block">
 <div class="line">List of segments to include in the region separated by</div>
@@ -1850,12 +1955,12 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p>regions.staticregion.cutoff.radius</p></td>
+<tr class="row-even"><td><p>regions.staticregion.cutoff.radius</p></td>
 <td><p>REQUIRED</p></td>
 <td><p>radius</p></td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-even"><td><p>regions.staticregion.cutoff.geometry</p></td>
+<tr class="row-odd"><td><p>regions.staticregion.cutoff.geometry</p></td>
 <td><p>n</p></td>
 <td><div class="line-block">
 <div class="line">geometry that should be used for mapping all the segments</div>
@@ -1864,7 +1969,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p>regions.staticregion.cutoff.region</p></td>
+<tr class="row-even"><td><p>regions.staticregion.cutoff.region</p></td>
 <td><p>REQUIRED</p></td>
 <td><div class="line-block">
 <div class="line">Id of the region the cutoff should refer to, can be the</div>
@@ -1873,7 +1978,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>int+</p></td>
 </tr>
-<tr class="row-even"><td><p>regions.staticregion.cutoff.explicit_segs</p></td>
+<tr class="row-odd"><td><p>regions.staticregion.cutoff.explicit_segs</p></td>
 <td><p>false</p></td>
 <td><div class="line-block">
 <div class="line">specifies if cutoff with respect to other region should</div>
@@ -1883,7 +1988,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>bool</p></td>
 </tr>
-<tr class="row-odd"><td><p>regions.ewaldregion.id</p></td>
+<tr class="row-even"><td><p>regions.ewaldregion.id</p></td>
 <td><p>REQUIRED</p></td>
 <td><div class="line-block">
 <div class="line">id of the region, first region has to have id 0, ids must</div>
@@ -1892,7 +1997,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>int</p></td>
 </tr>
-<tr class="row-even"><td><p>regions.ewaldregion.checkpoint</p></td>
+<tr class="row-odd"><td><p>regions.ewaldregion.checkpoint</p></td>
 <td><p>ewaldbackground.hdf5</p></td>
 <td><p>checkpoint file written by the ewaldbackground calculator</p></td>
 <td></td>

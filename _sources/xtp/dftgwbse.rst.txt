@@ -42,7 +42,9 @@ The following table contains the defaults input options for the calculator, The 
      - 
    * - dftpackage.externalfield
      - OPTIONAL
-     - Field given in x y z components
+     - | Homogeneous field F in x y z components: adds -F.(r-R_com)
+       | for the electrons and Z_A F.(R_A-R_com) for the nuclei,
+       | so dE/dF is the dipole
      - 
    * - dftpackage.executable
      - OPTIONAL
@@ -343,7 +345,8 @@ The following table contains the defaults input options for the calculator, The 
        | and stored in the orb file (with the response of the QP
        | corrections, see excited_state_forces_qp_response; needs
        | dftpackage.xtpdft.compute_forces true and libint2 with
-       | derivative integrals)
+       | derivative integrals; with mpsfile, closed shell only,
+       | the frozen external multipoles are included)
      - 
    * - qp_gradients
      - OPTIONAL
@@ -360,8 +363,9 @@ The following table contains the defaults input options for the calculator, The 
        | are stored as qp_gradients_beta, qp_gradient_levels_beta
        | . Perturbative QP energies, G0W0 or evGW with sigma_integrator
        | ppm or exact (otherwise, or with excited_state_forces_qp_response
-       | false, the gradients are those of the KS energies); no
-       | embedding. Degenerate levels get the gradient of their
+       | false, the gradients are those of the KS energies); with
+       | mpsfile the frozen external multipoles are included (closed
+       | shell only). Degenerate levels get the gradient of their
        | mean energy.
      - 
    * - relaxed_density
@@ -397,7 +401,11 @@ The following table contains the defaults input options for the calculator, The 
      - bool
    * - mpsfile
      - OPTIONAL
-     - MPS file to read from with external multipoles for embedding
+     - | MPS file to read from with external multipoles for embedding.
+       | The ground-state and excited-state forces and the QP gradients
+       | then include the interaction with these sites (frozen
+       | moments; closed shell only), and the forces on the sites
+       | are stored in the orb file (site_forces, excited_state_site_forces)
      - 
    * - guess
      - OPTIONAL
@@ -794,6 +802,15 @@ The following table contains the defaults input options for the calculator, The 
        | follow the QP density (false: bare v, the environment
        | keeps the response to the DFT density). No effect without
        | environment screening or with qsgw_hartree_update=false
+     - bool
+   * - gwbse.gw.reaction_shift_in_g
+     - true
+     - | Environment screening with G0W0: the poles of G in Sigma_c
+       | are placed at the starting energies plus the static Sigma_reac
+       | shifts (W unchanged), so the QP energies follow Sigma_reac
+       | fully instead of Z Sigma_reac, as they do in evGW. No
+       | effect without environment screening or with evGW/QSGW;
+       | false restores the earlier G0W0 behaviour
      - bool
    * - gwbse.gw.out_of_window_shift
      - max
