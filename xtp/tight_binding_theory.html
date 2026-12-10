@@ -1,0 +1,551 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>11. Tight-binding Theory &mdash; VOTCA 2026-dev documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=73cce014" />
+
+  
+      <script src="../_static/documentation_options.js?v=4019ed8d"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+      <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="12. Tight-binding Hamiltonians and quantum dynamics" href="tight_binding.html" />
+    <link rel="prev" title="10. Transport Simulations" href="transport_simulations.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../_static/customLogo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../INSTALL.html">Installation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Manuals</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../csg/index.html">CSG Manual</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="XTP-MANUAL.html">XTP Manual</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="xtp_introduction.html">1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="elstruc_theory.html">2. Electronic Structure Theories</a></li>
+<li class="toctree-l2"><a class="reference internal" href="projection_embedding.html">3. Projection-Based Embedding (DFT-in-DFT)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="implementation_notes.html">4. Implementation Notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gwbse_numerics.html">5. GW-BSE in Practice: Methods, Numerics and Settings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="excited_state_gradients.html">6. Excited-State Gradients and Geometry Optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vibronic_spectra.html">7. Vibronic Spectra</a></li>
+<li class="toctree-l2"><a class="reference internal" href="transfer_theory.html">8. Charge and Energy Transfer Theory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="transport_theory.html">9. Charge and Energy Transport Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="transport_simulations.html">10. Transport Simulations</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">11. Tight-binding Theory</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#model-hamiltonian">11.1. Model Hamiltonian</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#pair-blocks-from-projection">11.1.1. Pair blocks from projection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#the-system-hamiltonian">11.1.2. The system Hamiltonian</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#charge-transfer-states">11.1.3. Charge-transfer states</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#triplet-pairs">11.1.4. Triplet pairs</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#coupling-to-nuclear-motion">11.2. Coupling to nuclear motion</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#correlation-functions">11.2.1. Correlation functions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#site-energy-baths">11.2.2. Site-energy baths</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#coupling-fluctuations">11.2.3. Coupling fluctuations</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#equations-of-motion">11.3. Equations of motion</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#coherent-evolution">11.3.1. Coherent evolution</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#stochastic-schrodinger-equation">11.3.2. Stochastic Schrödinger equation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#redfield-equation">11.3.3. Redfield equation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#secular-approximation-davies">11.3.4. Secular approximation (Davies)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#validity-of-the-master-equations">11.3.5. Validity of the master equations</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#observables">11.4. Observables</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#populations">11.4.1. Populations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#spread-diffusion-and-mobility">11.4.2. Spread, diffusion and mobility</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="tight_binding.html">12. Tight-binding Hamiltonians and quantum dynamics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ewald_embedding.html">13. Polarizable Ewald Embedding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="polarizable_environment.html">14. Polarizable Environments: Thole and Charge-Response Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="embedded_gwbse.html">15. Embedded GW-BSE: Screening by a Polarizable Environment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pyxtp.html">16. XTP ASE Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="workflows_and_calculators.html">17. Workflow and Calculator Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference.html">18. Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bibliography.html">19. Bibliography</a></li>
+<li class="toctree-l2"><a class="reference internal" href="XTP-MANUAL.html#citations">Citations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="XTP-MANUAL.html#development">Development</a></li>
+<li class="toctree-l2"><a class="reference internal" href="XTP-MANUAL.html#copyright">Copyright</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../xtp-tutorials/XTP-TUTORIAL.html">XTP Tutorials</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../DEVELOPERS_GUIDE.html">Developer and Contributor Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../VOTCA_LANGUAGE_GUIDE.html">VOTCA Internal Contributor Language Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Architecture.html">The architecture of VOTCA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Architecture.html">Architecture of votca-xtp</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../CODE_OF_CONDUCT.html">Code of Conduct</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../websiteAndDocumentation.html">Website and Documentation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Community</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference external" href="https://github.com/votca">GitHub</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://twitter.com/votca_software">Twitter</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://groups.google.com/g/votca">Forum</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">VOTCA</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="XTP-MANUAL.html">XTP Manual</a></li>
+      <li class="breadcrumb-item active"><span class="section-number">11. </span>Tight-binding Theory</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/xtp/tight_binding_theory.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="tight-binding-theory">
+<span id="id1"></span><h1><span class="section-number">11. </span>Tight-binding Theory<a class="headerlink" href="#tight-binding-theory" title="Link to this heading">¶</a></h1>
+<p>This section describes the model behind <code class="docutils literal notranslate"><span class="pre">xtp_tightbinding</span></code>: how a
+tight-binding Hamiltonian of a molecular system is built from pair
+calculations, how the nuclear motion enters as a bath, and the equations of
+motion used for the dynamics. The practical use of the tool is described in
+<a class="reference internal" href="tight_binding.html"><span class="doc">Tight-binding Hamiltonians and quantum dynamics</span></a>.</p>
+<p>The starting point is the diabatic picture of <a class="reference internal" href="transfer_theory.html"><span class="doc">Charge and Energy Transfer Theory</span></a>:
+electronic excitations (a hole, an electron, an exciton) are expanded in
+states localised on single molecules, approximated by the states of the
+isolated molecules, and coupled by matrix elements computed for pairs. The
+rate models of <a class="reference internal" href="transport_theory.html"><span class="doc">Charge and Energy Transport Model</span></a> treat these couplings in second order
+(Marcus rates). Here the electronic problem is solved without that
+approximation; the nuclear motion is the perturbation instead.</p>
+<section id="model-hamiltonian">
+<h2><span class="section-number">11.1. </span>Model Hamiltonian<a class="headerlink" href="#model-hamiltonian" title="Link to this heading">¶</a></h2>
+<section id="pair-blocks-from-projection">
+<h3><span class="section-number">11.1.1. </span>Pair blocks from projection<a class="headerlink" href="#pair-blocks-from-projection" title="Link to this heading">¶</a></h3>
+<p>For a pair of molecules <span class="math notranslate nohighlight">\(A, B\)</span>, the states of the isolated molecules
+are projected onto the states of the dimer <a class="reference internal" href="bibliography.html#baumeier-2010" id="id2"><span>[Baumeier:2010]</span></a>. For holes and
+electrons the monomer orbitals <span class="math notranslate nohighlight">\(\phi_i\)</span> (frontier orbitals of
+<span class="math notranslate nohighlight">\(A\)</span> and <span class="math notranslate nohighlight">\(B\)</span>, expressed in the basis of the dimer) are projected
+onto the dimer orbitals <span class="math notranslate nohighlight">\(\psi_k\)</span> with energies <span class="math notranslate nohighlight">\(\varepsilon_k\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[H_{ij} = \sum_k \langle\phi_i|\psi_k\rangle\, \varepsilon_k\,
+         \langle\psi_k|\phi_j\rangle, \qquad
+S_{ij} = \sum_k \langle\phi_i|\psi_k\rangle \langle\psi_k|\phi_j\rangle .\]</div>
+<p>The blocks <span class="math notranslate nohighlight">\(H_{AA}, H_{BB}, H_{AB}\)</span> and <span class="math notranslate nohighlight">\(S_{AB}\)</span> are the
+dimer Hamiltonian in the space of the monomer orbitals, and <span class="math notranslate nohighlight">\(S\)</span> is the
+overlap of the projected orbitals. For excitons the same construction is
+made with two-particle states <a class="reference internal" href="bibliography.html#wehner-2017" id="id3"><span>[Wehner:2017]</span></a>: Frenkel excitons (FE), the
+BSE eigenstates of the monomers, and charge-transfer (CT) states, products
+of a hole in an occupied orbital of one molecule and an electron in an
+unoccupied orbital of the other, projected onto the BSE eigenstates of the
+dimer. The result is, per pair, the matrix of the dimer Hamiltonian in the
+basis FE(<span class="math notranslate nohighlight">\(A\)</span>), FE(<span class="math notranslate nohighlight">\(B\)</span>), CT(<span class="math notranslate nohighlight">\(AB\)</span>), CT(<span class="math notranslate nohighlight">\(BA\)</span>), with
+its overlap.</p>
+</section>
+<section id="the-system-hamiltonian">
+<h3><span class="section-number">11.1.2. </span>The system Hamiltonian<a class="headerlink" href="#the-system-hamiltonian" title="Link to this heading">¶</a></h3>
+<p>The basis of the whole system consists of the states <span class="math notranslate nohighlight">\(|i\rangle\)</span> of
+all molecules (frontier orbitals, or FE states) and, where kept, the CT and
+triplet-pair states of the pairs. The diagonal elements are site energies
+(by default the energies of the isolated molecules; environment effects
+are added through energy files), the off-diagonal blocks are those of the
+pairs. Pairs that were not computed have no coupling. The basis is
+non-orthogonal, and the stationary states solve</p>
+<div class="math notranslate nohighlight">
+\[H c = E\, S c .\]</div>
+<p>The dynamics uses the Löwdin-orthogonalised basis <a class="reference internal" href="bibliography.html#lowdin-1950" id="id4"><span>[Lowdin:1950]</span></a>,</p>
+<div class="math notranslate nohighlight">
+\[\tilde H = S^{-1/2} H S^{-1/2}, \qquad
+\tilde c = S^{1/2} c ,\]</div>
+<p>which keeps the states as close as possible to the localised ones. The
+transformation is made for the whole system and not pair by pair. To first
+order in <span class="math notranslate nohighlight">\(\Delta = S - 1\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[\tilde H \approx H - \tfrac12 (\Delta H + H \Delta), \qquad
+\tilde H_{ab} \approx H_{ab} - \tfrac12 (H_{aa} + H_{bb})\, S_{ab}
+- \tfrac12 \sum_{c \ne a,b} (S_{ac} H_{cb} + H_{ac} S_{cb}) ,\]</div>
+<p>so that a molecule with several neighbours gets, besides the pairwise
+effective couplings <span class="math notranslate nohighlight">\(H_{ab} - \tfrac12(H_{aa}+H_{bb}) S_{ab}\)</span>,
+couplings to second neighbours and shifts of its site energy through the
+overlaps with all of them.</p>
+</section>
+<section id="charge-transfer-states">
+<h3><span class="section-number">11.1.3. </span>Charge-transfer states<a class="headerlink" href="#charge-transfer-states" title="Link to this heading">¶</a></h3>
+<p>CT states lie usually well above the FE states, but mediate couplings
+between them (superexchange). For a pair whose CT states are far from the FE
+states they are eliminated: with the kept states <span class="math notranslate nohighlight">\(P\)</span> (FE, and the
+triplet pair, below) and the CT states <span class="math notranslate nohighlight">\(Q\)</span> of a pair, after Löwdin
+orthogonalisation of the pair basis, quasi-degenerate perturbation theory
+in its symmetric (van Vleck) form <a class="reference internal" href="bibliography.html#vanvleck-1929" id="id5"><span>[VanVleck:1929]</span></a> gives</p>
+<div class="math notranslate nohighlight">
+\[H^\mathrm{eff}_{pq} = H_{pq} + \frac12 \sum_{k,l \in Q} V_{pk}
+\left[ (E_p - H_{QQ})^{-1} + (E_q - H_{QQ})^{-1} \right]_{kl} V_{lq},
+\qquad V = H_{PQ},\; E_p = H_{pp} .\]</div>
+<p>It contains the second-order shifts of the site energies (<span class="math notranslate nohighlight">\(p = q\)</span>),
+the effective coupling between the FE states of the two molecules, and
+couplings between different FE states of the same molecule through the CT
+states. The expansion parameter is</p>
+<div class="math notranslate nohighlight">
+\[\xi = \max_{p \in P,\, k \in Q} \frac{|V_{pk}|}{|E_p - H_{kk}|} ;\]</div>
+<p>pairs with <span class="math notranslate nohighlight">\(\xi \ge 0.3\)</span> keep their CT states as basis states. The
+CT states also carry transition dipoles; in first order (in the
+orthogonalised pair basis) the folded CT admixture adds <span class="math notranslate nohighlight">\(\sum_k \mu_k (E_p - H_{QQ})^{-1}_{kl} V_{lp}\)</span> to the
+dipole of state <span class="math notranslate nohighlight">\(p\)</span>.</p>
+</section>
+<section id="triplet-pairs">
+<h3><span class="section-number">11.1.4. </span>Triplet pairs<a class="headerlink" href="#triplet-pairs" title="Link to this heading">¶</a></h3>
+<p>In singlet fission a singlet exciton converts into a pair of triplets on
+two molecules, coupled to an overall singlet,</p>
+<div class="math notranslate nohighlight">
+\[|{}^1(T_A T_B)\rangle = \tfrac{1}{\sqrt3}\left( |T_A^{+} T_B^{-}\rangle
++ |T_A^{-} T_B^{+}\rangle - |T_A^{0} T_B^{0}\rangle \right) .\]</div>
+<p>Its energy is approximated by <span class="math notranslate nohighlight">\(E_{T_1}(A) + E_{T_1}(B)\)</span> (no binding
+between the triplets). The direct coupling to the FE states is a
+two-electron term and small; the dominant path runs through the CT states.
+With the triplet amplitudes <span class="math notranslate nohighlight">\(X^{A}_{ia}\)</span> of molecule <span class="math notranslate nohighlight">\(A\)</span>
+(occupied <span class="math notranslate nohighlight">\(i\)</span>, unoccupied <span class="math notranslate nohighlight">\(a\)</span>, in the orbital window of the CT
+states) and the one-particle couplings <span class="math notranslate nohighlight">\(F_{aj}\)</span> between an unoccupied
+orbital of <span class="math notranslate nohighlight">\(A\)</span> and an occupied orbital of <span class="math notranslate nohighlight">\(B\)</span> (from the
+quasiparticle Hamiltonian of the dimer, Löwdin-orthogonalised over the
+monomer orbitals), the coupling to the CT state with the hole in orbital
+<span class="math notranslate nohighlight">\(i\)</span> of <span class="math notranslate nohighlight">\(A\)</span> and the electron in orbital <span class="math notranslate nohighlight">\(b\)</span> of <span class="math notranslate nohighlight">\(B\)</span> is</p>
+<div class="math notranslate nohighlight">
+\[\langle \mathrm{CT}_{A^+B^-}(i,b) | H | {}^1(T_A T_B) \rangle
+= \sqrt{\tfrac32}\, \left( X^{A} F X^{B} \right)_{ib} ,\]</div>
+<p>and the same with <span class="math notranslate nohighlight">\(A\)</span> and <span class="math notranslate nohighlight">\(B\)</span> exchanged; the factor follows
+from the spin coupling of the CT singlet and the triplet pair.</p>
+<p>Separated triplet pairs <span class="math notranslate nohighlight">\(|{}^1(T_i T_k)\rangle\)</span> of molecules that are
+not neighbours are reached by triplet hops. A hop of the triplet on
+molecule <span class="math notranslate nohighlight">\(j\)</span> to molecule <span class="math notranslate nohighlight">\(k\)</span> conserves the spin projection of
+each triplet, so every component of the singlet-coupled pair hops with the
+same <span class="math notranslate nohighlight">\(T_1\)</span>-<span class="math notranslate nohighlight">\(T_1\)</span> coupling <span class="math notranslate nohighlight">\(J_T(j,k)\)</span>, and</p>
+<div class="math notranslate nohighlight">
+\[\langle {}^1(T_i T_k) | H | {}^1(T_i T_j) \rangle = J_T(j,k) .\]</div>
+</section>
+</section>
+<section id="coupling-to-nuclear-motion">
+<h2><span class="section-number">11.2. </span>Coupling to nuclear motion<a class="headerlink" href="#coupling-to-nuclear-motion" title="Link to this heading">¶</a></h2>
+<p>The nuclear motion modulates site energies and couplings. It is described
+by a system-bath Hamiltonian</p>
+<div class="math notranslate nohighlight">
+\[H = \tilde H + \sum_\beta A_\beta \otimes B_\beta + H_\mathrm{bath} ,\]</div>
+<p>with system operators <span class="math notranslate nohighlight">\(A_\beta\)</span> and independent bath operators
+<span class="math notranslate nohighlight">\(B_\beta\)</span> of zero mean and correlation functions
+<span class="math notranslate nohighlight">\(C_\beta(t) = \langle B_\beta(t) B_\beta(0) \rangle\)</span>.</p>
+<section id="correlation-functions">
+<h3><span class="section-number">11.2.1. </span>Correlation functions<a class="headerlink" href="#correlation-functions" title="Link to this heading">¶</a></h3>
+<p>All baths have the correlation of an Ornstein-Uhlenbeck (OU) process: a
+Gaussian fluctuation of variance <span class="math notranslate nohighlight">\(\sigma^2\)</span> that decays exponentially
+with correlation time <span class="math notranslate nohighlight">\(\tau\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[C^\mathrm{cl}(t) = \sigma^2 e^{-|t|/\tau}, \qquad
+C^\mathrm{cl}(\omega) = \int \mathrm{d}t\, e^{i\omega t} C^\mathrm{cl}(t)
+= \frac{2\sigma^2\tau}{1 + \omega^2\tau^2} .\]</div>
+<p>This classical spectrum is symmetric in <span class="math notranslate nohighlight">\(\omega\)</span>. A quantum bath at
+temperature <span class="math notranslate nohighlight">\(T\)</span> emits and absorbs energy in the ratio
+<span class="math notranslate nohighlight">\(C(-\omega) = e^{-\beta\hbar\omega} C(\omega)\)</span> (detailed balance),
+which is imposed by</p>
+<div class="math notranslate nohighlight">
+\[C(\omega) = C^\mathrm{cl}(\omega)\,
+\frac{\beta\hbar\omega}{1 - e^{-\beta\hbar\omega}} ,\]</div>
+<p>with <span class="math notranslate nohighlight">\(\omega &gt; 0\)</span> an energy loss of the system. This is exactly the
+spectrum of an overdamped Brownian oscillator (Drude-Lorentz spectral
+density),</p>
+<div class="math notranslate nohighlight">
+\[C(\omega) = 2\hbar\, J(\omega)\, [1 + n(\omega)], \qquad
+J(\omega) = \frac{2\lambda\, \omega\gamma}{\omega^2 + \gamma^2}, \qquad
+\lambda = \frac{\sigma^2}{2kT},\; \gamma = \frac1\tau ,\]</div>
+<p>with the Bose occupation <span class="math notranslate nohighlight">\(n(\omega)\)</span>: the fluctuation <span class="math notranslate nohighlight">\(\sigma\)</span>
+at temperature <span class="math notranslate nohighlight">\(T\)</span> corresponds to a reorganisation energy
+<span class="math notranslate nohighlight">\(\lambda = \sigma^2/2kT\)</span>. For holes the energy of the carrier in a
+level <span class="math notranslate nohighlight">\(\varepsilon\)</span> is <span class="math notranslate nohighlight">\(-\varepsilon\)</span>, and detailed balance
+refers to these carrier energies.</p>
+<p>The parameter <span class="math notranslate nohighlight">\(\kappa = \sigma\tau/\hbar\)</span> separates two regimes
+<a class="reference internal" href="bibliography.html#kubo-1954" id="id6"><span>[Kubo:1954]</span></a>. For <span class="math notranslate nohighlight">\(\kappa \ll 1\)</span> (fast modulation) the fluctuation is
+averaged during an electronic period: a level is broadened into a
+Lorentzian of half width <span class="math notranslate nohighlight">\(\sigma^2\tau/\hbar\)</span>, and the bath acts in a
+Markovian way. For <span class="math notranslate nohighlight">\(\kappa \gg 1\)</span> (slow modulation) it acts as a
+slowly varying, nearly static disorder of width <span class="math notranslate nohighlight">\(\sigma\)</span>.</p>
+</section>
+<section id="site-energy-baths">
+<h3><span class="section-number">11.2.2. </span>Site-energy baths<a class="headerlink" href="#site-energy-baths" title="Link to this heading">¶</a></h3>
+<p>Fluctuations of the site energies are diagonal in the (orthogonalised)
+basis, <span class="math notranslate nohighlight">\(A_\beta = \sum_k a_{\beta k} |k\rangle\langle k|\)</span>. Two choices
+of the amplitudes are implemented:</p>
+<ul class="simple">
+<li><p>one bath per basis state, <span class="math notranslate nohighlight">\(A_k = |k\rangle\langle k|\)</span>; a triplet
+pair has <span class="math notranslate nohighlight">\(a = \sqrt2\)</span> (the energies of two triplets fluctuate,
+variance <span class="math notranslate nohighlight">\(2\sigma^2\)</span>);</p></li>
+<li><p>one bath per molecule, shared by all its states, a CT state with
+<span class="math notranslate nohighlight">\(1/\sqrt2\)</span> on both molecules (variance <span class="math notranslate nohighlight">\(\sigma^2\)</span>, correlated
+with both), a triplet pair with 1 on both.</p></li>
+</ul>
+<p>With per-bath parameters each <span class="math notranslate nohighlight">\(\beta\)</span> has its own <span class="math notranslate nohighlight">\(\sigma_\beta\)</span>
+and <span class="math notranslate nohighlight">\(\tau_\beta\)</span>.</p>
+</section>
+<section id="coupling-fluctuations">
+<h3><span class="section-number">11.2.3. </span>Coupling fluctuations<a class="headerlink" href="#coupling-fluctuations" title="Link to this heading">¶</a></h3>
+<p>Intermolecular motion changes the couplings and overlaps of a pair
+together. One coordinate <span class="math notranslate nohighlight">\(x_p\)</span> per pair scales all of them,
+<span class="math notranslate nohighlight">\(H_p \to (1 + s x_p) H_p\)</span>, <span class="math notranslate nohighlight">\(S_p \to (1 + s x_p) S_p\)</span>. To first
+order in the overlap the change of <span class="math notranslate nohighlight">\(\tilde H\)</span> is</p>
+<div class="math notranslate nohighlight">
+\[\delta\tilde H = s\, x_p\, S^{-1/2} K_p S^{-1/2}, \qquad
+(K_p)_{ab} = (H_p)_{ab} - \tfrac12 (H_{aa} + H_{bb})\, (S_p)_{ab} ,\]</div>
+<p>i.e. the effective couplings of the pair fluctuate in proportion; for an
+isolated pair this scales the orthogonalised coupling exactly. Here
+<span class="math notranslate nohighlight">\(H_p, S_p\)</span> are all off-diagonal elements the pair contributes (its
+FE-FE, FE-CT, CT-CT and CT-TT elements, folded couplings and triplet hops).
+These operators are not diagonal in the basis. Slow fluctuations of the
+couplings by a sizeable fraction of their value localise the electronic
+states transiently, which limits transport in many organic crystals
+<a class="reference internal" href="bibliography.html#troisi-2006" id="id7"><span>[Troisi:2006]</span></a>, <a class="reference internal" href="bibliography.html#fratini-2016" id="id8"><span>[Fratini:2016]</span></a>.</p>
+</section>
+</section>
+<section id="equations-of-motion">
+<h2><span class="section-number">11.3. </span>Equations of motion<a class="headerlink" href="#equations-of-motion" title="Link to this heading">¶</a></h2>
+<p>All propagators work with the density matrix <span class="math notranslate nohighlight">\(\tilde\rho\)</span> in the
+orthogonalised basis.</p>
+<section id="coherent-evolution">
+<h3><span class="section-number">11.3.1. </span>Coherent evolution<a class="headerlink" href="#coherent-evolution" title="Link to this heading">¶</a></h3>
+<p>Without bath,
+<span class="math notranslate nohighlight">\(\tilde\rho(t) = e^{-i\tilde Ht/\hbar}\, \tilde\rho(0)\,
+e^{i\tilde Ht/\hbar}\)</span>, evaluated in the eigenbasis of <span class="math notranslate nohighlight">\(\tilde H\)</span>.</p>
+</section>
+<section id="stochastic-schrodinger-equation">
+<h3><span class="section-number">11.3.2. </span>Stochastic Schrödinger equation<a class="headerlink" href="#stochastic-schrodinger-equation" title="Link to this heading">¶</a></h3>
+<p>The bath is replaced by classical fluctuations: each realisation <span class="math notranslate nohighlight">\(r\)</span>
+of the OU processes <span class="math notranslate nohighlight">\(x^{(r)}_\beta(t)\)</span> gives a Hamiltonian
+<span class="math notranslate nohighlight">\(\tilde H + \sum_\beta x^{(r)}_\beta(t) A_\beta\)</span> and a pure state</p>
+<div class="math notranslate nohighlight">
+\[i\hbar\, \partial_t |\psi^{(r)}\rangle
+= \Big[\tilde H + \sum_\beta x^{(r)}_\beta(t) A_\beta\Big]
+|\psi^{(r)}\rangle, \qquad
+\tilde\rho(t) = \frac1N \sum_r |\psi^{(r)}(t)\rangle\langle\psi^{(r)}(t)| .\]</div>
+<p>The OU processes are sampled exactly on the time grid,
+<span class="math notranslate nohighlight">\(x_{n+1} = x_n e^{-\Delta t/\tau}
++ \sigma \sqrt{1 - e^{-2\Delta t/\tau}}\, \eta_n\)</span> with standard normal
+<span class="math notranslate nohighlight">\(\eta_n\)</span>, and held constant over a step, over which the state is
+propagated exactly; this requires <span class="math notranslate nohighlight">\(\Delta t \ll \tau\)</span>. The method
+holds for any strength and speed of the fluctuations and includes coupling
+fluctuations, but classical noise carries no detailed balance: it drives the
+populations towards equal weights, the infinite-temperature limit. For
+white noise (<span class="math notranslate nohighlight">\(\tau \to 0\)</span> at fixed <span class="math notranslate nohighlight">\(\sigma^2\tau\)</span>) on
+independent sites it becomes the Haken-Strobl-Reineker model
+<a class="reference internal" href="bibliography.html#haken-1973" id="id9"><span>[Haken:1973]</span></a>, in which the coherence between two sites decays with rate
+<span class="math notranslate nohighlight">\(2\sigma^2\tau/\hbar^2\)</span>; for static noise (<span class="math notranslate nohighlight">\(\tau \to \infty\)</span>)
+it is the average over static disorder.</p>
+</section>
+<section id="redfield-equation">
+<h3><span class="section-number">11.3.3. </span>Redfield equation<a class="headerlink" href="#redfield-equation" title="Link to this heading">¶</a></h3>
+<p>For weak system-bath coupling, second-order perturbation theory in
+<span class="math notranslate nohighlight">\(A_\beta \otimes B_\beta\)</span> and a bath much faster than the system
+dynamics (Born-Markov approximation) give the Redfield equation
+<a class="reference internal" href="bibliography.html#redfield-1957" id="id10"><span>[Redfield:1957]</span></a>, <a class="reference internal" href="bibliography.html#breuer-2002" id="id11"><span>[Breuer:2002]</span></a>, <a class="reference internal" href="bibliography.html#may-2011" id="id12"><span>[May:2011]</span></a>,</p>
+<div class="math notranslate nohighlight">
+\[\partial_t \tilde\rho = -\frac{i}{\hbar} [\tilde H, \tilde\rho]
++ \sum_\beta \left( \Lambda_\beta \tilde\rho A_\beta
+- A_\beta \Lambda_\beta \tilde\rho + \mathrm{h.c.} \right),
+\qquad
+\Lambda_\beta = \sum_{a,b} \frac{C_\beta(\omega_{ba})}{2\hbar^2}\,
+(A_\beta)_{ab}\, |a\rangle\langle b| ,\]</div>
+<p>with eigenstates <span class="math notranslate nohighlight">\(|a\rangle\)</span> of <span class="math notranslate nohighlight">\(\tilde H\)</span>,
+<span class="math notranslate nohighlight">\(\hbar\omega_{ba} = E_b - E_a\)</span> and the imaginary part of the bath
+response (Lamb shift) neglected. The populations of the eigenstates change
+with the rates</p>
+<div class="math notranslate nohighlight">
+\[k_{b\to a} = \frac{1}{\hbar^2} \sum_\beta |(A_\beta)_{ab}|^2\,
+C_\beta(\omega_{ba}) ,\]</div>
+<p>which obey detailed balance, <span class="math notranslate nohighlight">\(k_{a\to b}/k_{b\to a} =
+e^{-\beta(E_b - E_a)}\)</span>, so that the populations relax towards the thermal
+state; coherences dephase with <span class="math notranslate nohighlight">\(C(0)\)</span>. The equation also couples
+populations to coherences and keeps the coherences between eigenstates
+that a local excitation consists of: an excitation that starts on one
+molecule spreads with the coherent dynamics and then diffuses. The
+stationary state agrees with the Gibbs state to second order in the bath
+coupling. Positivity of <span class="math notranslate nohighlight">\(\tilde\rho\)</span> is not guaranteed; small
+negative eigenvalues signal that the bath is too strong for second order.</p>
+<p>For baths diagonal in the basis the dissipator is evaluated without
+building the superoperator: with <span class="math notranslate nohighlight">\(D_k = \mathrm{diag}(U_{k\cdot})\)</span>
+and the eigenvectors <span class="math notranslate nohighlight">\(U\)</span>, each bath is
+<span class="math notranslate nohighlight">\(\Lambda_\beta = \sum_k a_{\beta k}\, U D_k G_\beta D_k U^T\)</span>,
+<span class="math notranslate nohighlight">\((G_\beta)_{ab} = C_\beta(\omega_{ba})/2\hbar^2\)</span>, and both
+<span class="math notranslate nohighlight">\(\sum_\beta A_\beta\Lambda_\beta\)</span> and
+<span class="math notranslate nohighlight">\(\sum_\beta \Lambda_\beta \tilde\rho A_\beta\)</span> reduce to a few matrix
+products, <span class="math notranslate nohighlight">\(O(N^3)\)</span> per evaluation for <span class="math notranslate nohighlight">\(N\)</span> basis states. Baths
+with the same correlation time share <span class="math notranslate nohighlight">\(G\)</span>.</p>
+</section>
+<section id="secular-approximation-davies">
+<h3><span class="section-number">11.3.4. </span>Secular approximation (Davies)<a class="headerlink" href="#secular-approximation-davies" title="Link to this heading">¶</a></h3>
+<p>If the level spacings are large compared with all rates, terms that
+oscillate with <span class="math notranslate nohighlight">\(\omega_{ab} - \omega_{cd} \ne 0\)</span> average out and the
+populations decouple from the coherences (secular approximation; Davies
+generator <a class="reference internal" href="bibliography.html#davies-1974" id="id13"><span>[Davies:1974]</span></a>). The result is a Pauli master equation with the
+rates <span class="math notranslate nohighlight">\(k_{b\to a}\)</span> for the populations and independent decay of the
+coherences; it keeps <span class="math notranslate nohighlight">\(\tilde\rho\)</span> positive and has the Gibbs state as
+stationary state. Levels closer than a threshold are treated together.</p>
+<p>The condition fails for extended systems: <span class="math notranslate nohighlight">\(N\)</span> levels in a band of
+width <span class="math notranslate nohighlight">\(W\)</span> are spaced by about <span class="math notranslate nohighlight">\(W/N\)</span>, soon below
+<span class="math notranslate nohighlight">\(\hbar \times\)</span> the dephasing rate. The secular equation then removes
+the coherences between eigenstates within the dephasing time, and an
+excitation that starts on one molecule,
+<span class="math notranslate nohighlight">\(\tilde\rho = |k\rangle\langle k|\)</span>, becomes
+<span class="math notranslate nohighlight">\(\sum_a |\langle a|k\rangle|^2\, |a\rangle\langle a|\)</span>, spread over the
+full extent of the eigenstates, faster than any coherent motion allows.
+The ratio <span class="math notranslate nohighlight">\(\hbar\Gamma_a / \Delta E_a\)</span> of the total rate of
+eigenstate <span class="math notranslate nohighlight">\(a\)</span> to its distance from the nearest other level measures
+the violation.</p>
+</section>
+<section id="validity-of-the-master-equations">
+<h3><span class="section-number">11.3.5. </span>Validity of the master equations<a class="headerlink" href="#validity-of-the-master-equations" title="Link to this heading">¶</a></h3>
+<p>Both master equations require</p>
+<ul class="simple">
+<li><p>a fast bath, <span class="math notranslate nohighlight">\(\kappa = \sigma\tau/\hbar &lt; 1\)</span>: the fluctuations are
+averaged on the time scale of the system dynamics (Markov);</p></li>
+<li><p>weak coupling, <span class="math notranslate nohighlight">\(\lambda = \sigma^2/2kT\)</span> small against the
+electronic couplings: the eigenstates of <span class="math notranslate nohighlight">\(\tilde H\)</span> are only
+weakly perturbed by the bath (Born).</p></li>
+</ul>
+<p>They describe one-quantum (one-phonon) processes of the bath: an energy
+<span class="math notranslate nohighlight">\(\hbar\omega\)</span> exchanged with the bath must lie in its spectrum. For
+the OU spectrum relaxation over gaps much larger than <span class="math notranslate nohighlight">\(\hbar/\tau\)</span>
+is suppressed, and dressing of the states by the bath (polaron band
+narrowing) is not included. For strong coupling to the nuclei
+(<span class="math notranslate nohighlight">\(\lambda\)</span> larger than the couplings) the excitations localise and
+move by thermally activated hops, described by Marcus rates
+(<a class="reference internal" href="transport_theory.html"><span class="doc">Charge and Energy Transport Model</span></a>).</p>
+</section>
+</section>
+<section id="observables">
+<h2><span class="section-number">11.4. </span>Observables<a class="headerlink" href="#observables" title="Link to this heading">¶</a></h2>
+<section id="populations">
+<h3><span class="section-number">11.4.1. </span>Populations<a class="headerlink" href="#populations" title="Link to this heading">¶</a></h3>
+<p>The weight of basis state <span class="math notranslate nohighlight">\(i\)</span> in a (non-orthogonal) state <span class="math notranslate nohighlight">\(c\)</span>
+is the Mulliken weight <a class="reference internal" href="bibliography.html#mulliken-1955" id="id14"><span>[Mulliken:1955]</span></a> <span class="math notranslate nohighlight">\(w_i = \mathrm{Re}\,
+[c_i^* (S c)_i]\)</span>, for a density matrix in the orthogonalised basis
+<span class="math notranslate nohighlight">\(w_i = \mathrm{Re}\,[S^{1/2} \tilde\rho\, S^{-1/2}]_{ii}\)</span>; the
+weights add up to one. The population of a molecule is the sum of the
+weights of its states plus half the weights of the CT and triplet-pair
+states it takes part in. The inverse participation ratio
+<span class="math notranslate nohighlight">\(1/\sum_i w_i^2\)</span> counts the basis states a state extends over, the
+purity <span class="math notranslate nohighlight">\(\mathrm{Tr}\,\tilde\rho^2\)</span> (between <span class="math notranslate nohighlight">\(1/N\)</span> and 1) and
+the von Neumann entropy <span class="math notranslate nohighlight">\(-\mathrm{Tr}\,\tilde\rho\ln\tilde\rho\)</span>
+measure the loss of coherence.</p>
+</section>
+<section id="spread-diffusion-and-mobility">
+<h3><span class="section-number">11.4.2. </span>Spread, diffusion and mobility<a class="headerlink" href="#spread-diffusion-and-mobility" title="Link to this heading">¶</a></h3>
+<p>With molecular positions <span class="math notranslate nohighlight">\(\mathbf r_f\)</span> and populations <span class="math notranslate nohighlight">\(P_f\)</span>,
+the spread of the excitation is described by the covariance</p>
+<div class="math notranslate nohighlight">
+\[T = \sum_f P_f\, \mathbf r_f \mathbf r_f^T - \mathbf m \mathbf m^T,
+\qquad \mathbf m = \sum_f P_f \mathbf r_f ,\]</div>
+<p>with <span class="math notranslate nohighlight">\(\mathrm{Tr}\,T = \langle r^2\rangle - \langle r\rangle^2\)</span> and
+<span class="math notranslate nohighlight">\(\langle \Delta x^2\rangle = u^T T u\)</span> along a unit vector <span class="math notranslate nohighlight">\(u\)</span>.
+For the stochastic propagation <span class="math notranslate nohighlight">\(P_f\)</span> is the average over the
+realisations; the mean spread of the single wave packets is smaller by the
+variance of their centres.</p>
+<p>The time dependence of the spread characterises the transport. With the
+local exponent and the time-dependent diffusivity,</p>
+<div class="math notranslate nohighlight">
+\[\alpha(t) = \frac{\mathrm d \ln \langle \Delta x^2\rangle}
+{\mathrm d \ln t}, \qquad
+D(t) = \frac12 \frac{\mathrm d \langle \Delta x^2\rangle}{\mathrm d t}
+= \int_0^t \langle v(t') v(0)\rangle\, \mathrm dt' ,\]</div>
+<p>coherent motion gives <span class="math notranslate nohighlight">\(\alpha = 2\)</span> and <span class="math notranslate nohighlight">\(D(t)\)</span> growing linearly
+(ballistic), diffusion <span class="math notranslate nohighlight">\(\alpha = 1\)</span> and constant <span class="math notranslate nohighlight">\(D\)</span>, trapping
+in disorder or a carrier relaxing towards the bottom of its band
+<span class="math notranslate nohighlight">\(\alpha &lt; 1\)</span> and decreasing <span class="math notranslate nohighlight">\(D(t)\)</span>, localisation
+<span class="math notranslate nohighlight">\(\alpha \to 0\)</span>. Transient localisation by slow coupling fluctuations
+shows as a slowdown on the time scale of the fluctuations before diffusion
+sets in. <span class="math notranslate nohighlight">\(D(t)\)</span> is the integral of the velocity autocorrelation; its
+Fourier transform gives the frequency-dependent mobility probed by THz
+experiments. Where <span class="math notranslate nohighlight">\(D(t)\)</span> reaches a plateau, before the excitation
+reaches the boundaries of the system,</p>
+<div class="math notranslate nohighlight">
+\[\langle \Delta x^2 \rangle \simeq 2 D_x t, \qquad
+\mu_x = \frac{e D_x}{kT}\]</div>
+<p>(Einstein relation, for a single carrier near equilibrium). Without a
+plateau the diffusion coefficient depends on time, and the regime, not a
+single number, is the result.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="transport_simulations.html" class="btn btn-neutral float-left" title="10. Transport Simulations" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="tight_binding.html" class="btn btn-neutral float-right" title="12. Tight-binding Hamiltonians and quantum dynamics" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2009-2026, VOTCA Development Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

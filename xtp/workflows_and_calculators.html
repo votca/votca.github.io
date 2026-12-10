@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>15. Workflow and Calculator Structure &mdash; VOTCA 2026-dev documentation</title>
+  <title>17. Workflow and Calculator Structure &mdash; VOTCA 2026-dev documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=73cce014" />
@@ -19,8 +19,8 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="15.1. xtp_map" href="xtp_map_overview.html" />
-    <link rel="prev" title="14. XTP ASE Interface" href="pyxtp.html" /> 
+    <link rel="next" title="17.1. xtp_map" href="xtp_map_overview.html" />
+    <link rel="prev" title="16. XTP ASE Interface" href="pyxtp.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -60,19 +60,21 @@
 <li class="toctree-l2"><a class="reference internal" href="transfer_theory.html">8. Charge and Energy Transfer Theory</a></li>
 <li class="toctree-l2"><a class="reference internal" href="transport_theory.html">9. Charge and Energy Transport Model</a></li>
 <li class="toctree-l2"><a class="reference internal" href="transport_simulations.html">10. Transport Simulations</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ewald_embedding.html">11. Polarizable Ewald Embedding</a></li>
-<li class="toctree-l2"><a class="reference internal" href="polarizable_environment.html">12. Polarizable Environments: Thole and Charge-Response Models</a></li>
-<li class="toctree-l2"><a class="reference internal" href="embedded_gwbse.html">13. Embedded GW-BSE: Screening by a Polarizable Environment</a></li>
-<li class="toctree-l2"><a class="reference internal" href="pyxtp.html">14. XTP ASE Interface</a></li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">15. Workflow and Calculator Structure</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="xtp_map_overview.html">15.1. xtp_map</a></li>
-<li class="toctree-l3"><a class="reference internal" href="xtp_parallel_overview.html">15.2. xtp_parallel</a></li>
-<li class="toctree-l3"><a class="reference internal" href="xtp_run_overview.html">15.3. xtp_run</a></li>
-<li class="toctree-l3"><a class="reference internal" href="xtp_tools_overview.html">15.4. xtp_tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tight_binding_theory.html">11. Tight-binding Theory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tight_binding.html">12. Tight-binding Hamiltonians and quantum dynamics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ewald_embedding.html">13. Polarizable Ewald Embedding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="polarizable_environment.html">14. Polarizable Environments: Thole and Charge-Response Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="embedded_gwbse.html">15. Embedded GW-BSE: Screening by a Polarizable Environment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pyxtp.html">16. XTP ASE Interface</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">17. Workflow and Calculator Structure</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="xtp_map_overview.html">17.1. xtp_map</a></li>
+<li class="toctree-l3"><a class="reference internal" href="xtp_parallel_overview.html">17.2. xtp_parallel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="xtp_run_overview.html">17.3. xtp_run</a></li>
+<li class="toctree-l3"><a class="reference internal" href="xtp_tools_overview.html">17.4. xtp_tools</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="reference.html">16. Reference</a></li>
-<li class="toctree-l2"><a class="reference internal" href="bibliography.html">17. Bibliography</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference.html">18. Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bibliography.html">19. Bibliography</a></li>
 <li class="toctree-l2"><a class="reference internal" href="XTP-MANUAL.html#citations">Citations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="XTP-MANUAL.html#development">Development</a></li>
 <li class="toctree-l2"><a class="reference internal" href="XTP-MANUAL.html#copyright">Copyright</a></li>
@@ -114,7 +116,7 @@
   <ul class="wy-breadcrumbs">
       <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="XTP-MANUAL.html">XTP Manual</a></li>
-      <li class="breadcrumb-item active"><span class="section-number">15. </span>Workflow and Calculator Structure</li>
+      <li class="breadcrumb-item active"><span class="section-number">17. </span>Workflow and Calculator Structure</li>
       <li class="wy-breadcrumbs-aside">
             <a href="../_sources/xtp/workflows_and_calculators.rst.txt" rel="nofollow"> View page source</a>
       </li>
@@ -125,7 +127,7 @@
            <div itemprop="articleBody">
              
   <section id="workflow-and-calculator-structure">
-<h1><span class="section-number">15. </span>Workflow and Calculator Structure<a class="headerlink" href="#workflow-and-calculator-structure" title="Link to this heading">¶</a></h1>
+<h1><span class="section-number">17. </span>Workflow and Calculator Structure<a class="headerlink" href="#workflow-and-calculator-structure" title="Link to this heading">¶</a></h1>
 <p>A typical workflow for a morphology from molecular dynamics (see the
 tutorials <code class="docutils literal notranslate"><span class="pre">MAPPING</span></code> and <code class="docutils literal notranslate"><span class="pre">CHARGE_TRANSPORT</span></code>) is</p>
 <ol class="arabic">
@@ -166,83 +168,83 @@ work on the same job file, each taking <code class="docutils literal notranslate
 reads the results back into the state file.</p>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="xtp_map_overview.html">15.1. xtp_map</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="xtp_map_overview.html#help">15.1.1. help</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="xtp_map_overview.html#name">15.1.1.1. NAME</a></li>
-<li class="toctree-l3"><a class="reference internal" href="xtp_map_overview.html#synopsis">15.1.1.2. SYNOPSIS</a></li>
-<li class="toctree-l3"><a class="reference internal" href="xtp_map_overview.html#description">15.1.1.3. DESCRIPTION</a></li>
-<li class="toctree-l3"><a class="reference internal" href="xtp_map_overview.html#options">15.1.1.4. OPTIONS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="xtp_map_overview.html">17.1. xtp_map</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="xtp_map_overview.html#help">17.1.1. help</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="xtp_map_overview.html#name">17.1.1.1. NAME</a></li>
+<li class="toctree-l3"><a class="reference internal" href="xtp_map_overview.html#synopsis">17.1.1.2. SYNOPSIS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="xtp_map_overview.html#description">17.1.1.3. DESCRIPTION</a></li>
+<li class="toctree-l3"><a class="reference internal" href="xtp_map_overview.html#options">17.1.1.4. OPTIONS</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="xtp_parallel_overview.html">15.2. xtp_parallel</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="xtp_parallel_overview.html#help">15.2.1. help</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="xtp_parallel_overview.html#name">15.2.1.1. NAME</a></li>
-<li class="toctree-l3"><a class="reference internal" href="xtp_parallel_overview.html#synopsis">15.2.1.2. SYNOPSIS</a></li>
-<li class="toctree-l3"><a class="reference internal" href="xtp_parallel_overview.html#description">15.2.1.3. DESCRIPTION</a></li>
-<li class="toctree-l3"><a class="reference internal" href="xtp_parallel_overview.html#options">15.2.1.4. OPTIONS</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="eqm.html">15.2.1.4.1. eqm</a></li>
-<li class="toctree-l4"><a class="reference internal" href="iexcitoncl.html">15.2.1.4.2. iexcitoncl</a></li>
-<li class="toctree-l4"><a class="reference internal" href="ipodcoupling.html">15.2.1.4.3. ipodcoupling</a></li>
-<li class="toctree-l4"><a class="reference internal" href="iqm.html">15.2.1.4.4. iqm</a></li>
-<li class="toctree-l4"><a class="reference internal" href="qmmm.html">15.2.1.4.5. qmmm</a></li>
-</ul>
-</li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="xtp_run_overview.html">15.3. xtp_run</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="xtp_run_overview.html#help">15.3.1. help</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="xtp_run_overview.html#name">15.3.1.1. NAME</a></li>
-<li class="toctree-l3"><a class="reference internal" href="xtp_run_overview.html#synopsis">15.3.1.2. SYNOPSIS</a></li>
-<li class="toctree-l3"><a class="reference internal" href="xtp_run_overview.html#description">15.3.1.3. DESCRIPTION</a></li>
-<li class="toctree-l3"><a class="reference internal" href="xtp_run_overview.html#options">15.3.1.4. OPTIONS</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="eanalyze.html">15.3.1.4.1. eanalyze</a></li>
-<li class="toctree-l4"><a class="reference internal" href="einternal.html">15.3.1.4.2. einternal</a></li>
-<li class="toctree-l4"><a class="reference internal" href="ewaldbackground.html">15.3.1.4.3. ewaldbackground</a></li>
-<li class="toctree-l4"><a class="reference internal" href="grw.html">15.3.1.4.4. grw</a></li>
-<li class="toctree-l4"><a class="reference internal" href="ianalyze.html">15.3.1.4.5. ianalyze</a></li>
-<li class="toctree-l4"><a class="reference internal" href="kmclifetime.html">15.3.1.4.6. kmclifetime</a></li>
-<li class="toctree-l4"><a class="reference internal" href="kmcmultiple.html">15.3.1.4.7. kmcmultiple</a></li>
-<li class="toctree-l4"><a class="reference internal" href="kmctof.html">15.3.1.4.8. kmctof</a></li>
-<li class="toctree-l4"><a class="reference internal" href="mapchecker.html">15.3.1.4.9. mapchecker</a></li>
-<li class="toctree-l4"><a class="reference internal" href="neighborlist.html">15.3.1.4.10. neighborlist</a></li>
-<li class="toctree-l4"><a class="reference internal" href="vaverage.html">15.3.1.4.11. vaverage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="xtp_parallel_overview.html">17.2. xtp_parallel</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="xtp_parallel_overview.html#help">17.2.1. help</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="xtp_parallel_overview.html#name">17.2.1.1. NAME</a></li>
+<li class="toctree-l3"><a class="reference internal" href="xtp_parallel_overview.html#synopsis">17.2.1.2. SYNOPSIS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="xtp_parallel_overview.html#description">17.2.1.3. DESCRIPTION</a></li>
+<li class="toctree-l3"><a class="reference internal" href="xtp_parallel_overview.html#options">17.2.1.4. OPTIONS</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="eqm.html">17.2.1.4.1. eqm</a></li>
+<li class="toctree-l4"><a class="reference internal" href="iexcitoncl.html">17.2.1.4.2. iexcitoncl</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ipodcoupling.html">17.2.1.4.3. ipodcoupling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="iqm.html">17.2.1.4.4. iqm</a></li>
+<li class="toctree-l4"><a class="reference internal" href="qmmm.html">17.2.1.4.5. qmmm</a></li>
 </ul>
 </li>
 </ul>
 </li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="xtp_tools_overview.html">15.4. xtp_tools</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="xtp_tools_overview.html#help">15.4.1. help</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="xtp_tools_overview.html#name">15.4.1.1. NAME</a></li>
-<li class="toctree-l3"><a class="reference internal" href="xtp_tools_overview.html#synopsis">15.4.1.2. SYNOPSIS</a></li>
-<li class="toctree-l3"><a class="reference internal" href="xtp_tools_overview.html#description">15.4.1.3. DESCRIPTION</a></li>
-<li class="toctree-l3"><a class="reference internal" href="xtp_tools_overview.html#options">15.4.1.4. OPTIONS</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="apdft.html">15.4.1.4.1. apdft</a></li>
-<li class="toctree-l4"><a class="reference internal" href="coupling.html">15.4.1.4.2. coupling</a></li>
-<li class="toctree-l4"><a class="reference internal" href="crfit.html">15.4.1.4.3. crfit</a></li>
-<li class="toctree-l4"><a class="reference internal" href="densityanalysis.html">15.4.1.4.4. densityanalysis</a></li>
-<li class="toctree-l4"><a class="reference internal" href="dftgwbse.html">15.4.1.4.5. dftgwbse</a></li>
-<li class="toctree-l4"><a class="reference internal" href="diabatization.html">15.4.1.4.6. diabatization</a></li>
-<li class="toctree-l4"><a class="reference internal" href="excitoncoupling.html">15.4.1.4.7. excitoncoupling</a></li>
-<li class="toctree-l4"><a class="reference internal" href="excitondipoles.html">15.4.1.4.8. excitondipoles</a></li>
-<li class="toctree-l4"><a class="reference internal" href="gencube.html">15.4.1.4.9. gencube</a></li>
-<li class="toctree-l4"><a class="reference internal" href="latticegen.html">15.4.1.4.10. latticegen</a></li>
-<li class="toctree-l4"><a class="reference internal" href="log2mps.html">15.4.1.4.11. log2mps</a></li>
-<li class="toctree-l4"><a class="reference internal" href="mol2orb.html">15.4.1.4.12. mol2orb</a></li>
-<li class="toctree-l4"><a class="reference internal" href="molpol.html">15.4.1.4.13. molpol</a></li>
-<li class="toctree-l4"><a class="reference internal" href="networkfit.html">15.4.1.4.14. networkfit</a></li>
-<li class="toctree-l4"><a class="reference internal" href="networkgen.html">15.4.1.4.15. networkgen</a></li>
-<li class="toctree-l4"><a class="reference internal" href="orb2diabat.html">15.4.1.4.16. orb2diabat</a></li>
-<li class="toctree-l4"><a class="reference internal" href="orb2fchk.html">15.4.1.4.17. orb2fchk</a></li>
-<li class="toctree-l4"><a class="reference internal" href="orb2mol.html">15.4.1.4.18. orb2mol</a></li>
-<li class="toctree-l4"><a class="reference internal" href="partialcharges.html">15.4.1.4.19. partialcharges</a></li>
-<li class="toctree-l4"><a class="reference internal" href="podcoupling.html">15.4.1.4.20. podcoupling</a></li>
-<li class="toctree-l4"><a class="reference internal" href="spectrum.html">15.4.1.4.21. spectrum</a></li>
+<li class="toctree-l1"><a class="reference internal" href="xtp_run_overview.html">17.3. xtp_run</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="xtp_run_overview.html#help">17.3.1. help</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="xtp_run_overview.html#name">17.3.1.1. NAME</a></li>
+<li class="toctree-l3"><a class="reference internal" href="xtp_run_overview.html#synopsis">17.3.1.2. SYNOPSIS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="xtp_run_overview.html#description">17.3.1.3. DESCRIPTION</a></li>
+<li class="toctree-l3"><a class="reference internal" href="xtp_run_overview.html#options">17.3.1.4. OPTIONS</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="eanalyze.html">17.3.1.4.1. eanalyze</a></li>
+<li class="toctree-l4"><a class="reference internal" href="einternal.html">17.3.1.4.2. einternal</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ewaldbackground.html">17.3.1.4.3. ewaldbackground</a></li>
+<li class="toctree-l4"><a class="reference internal" href="grw.html">17.3.1.4.4. grw</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ianalyze.html">17.3.1.4.5. ianalyze</a></li>
+<li class="toctree-l4"><a class="reference internal" href="kmclifetime.html">17.3.1.4.6. kmclifetime</a></li>
+<li class="toctree-l4"><a class="reference internal" href="kmcmultiple.html">17.3.1.4.7. kmcmultiple</a></li>
+<li class="toctree-l4"><a class="reference internal" href="kmctof.html">17.3.1.4.8. kmctof</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mapchecker.html">17.3.1.4.9. mapchecker</a></li>
+<li class="toctree-l4"><a class="reference internal" href="neighborlist.html">17.3.1.4.10. neighborlist</a></li>
+<li class="toctree-l4"><a class="reference internal" href="vaverage.html">17.3.1.4.11. vaverage</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="xtp_tools_overview.html">17.4. xtp_tools</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="xtp_tools_overview.html#help">17.4.1. help</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="xtp_tools_overview.html#name">17.4.1.1. NAME</a></li>
+<li class="toctree-l3"><a class="reference internal" href="xtp_tools_overview.html#synopsis">17.4.1.2. SYNOPSIS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="xtp_tools_overview.html#description">17.4.1.3. DESCRIPTION</a></li>
+<li class="toctree-l3"><a class="reference internal" href="xtp_tools_overview.html#options">17.4.1.4. OPTIONS</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="apdft.html">17.4.1.4.1. apdft</a></li>
+<li class="toctree-l4"><a class="reference internal" href="coupling.html">17.4.1.4.2. coupling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="crfit.html">17.4.1.4.3. crfit</a></li>
+<li class="toctree-l4"><a class="reference internal" href="densityanalysis.html">17.4.1.4.4. densityanalysis</a></li>
+<li class="toctree-l4"><a class="reference internal" href="dftgwbse.html">17.4.1.4.5. dftgwbse</a></li>
+<li class="toctree-l4"><a class="reference internal" href="diabatization.html">17.4.1.4.6. diabatization</a></li>
+<li class="toctree-l4"><a class="reference internal" href="excitoncoupling.html">17.4.1.4.7. excitoncoupling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="excitondipoles.html">17.4.1.4.8. excitondipoles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="gencube.html">17.4.1.4.9. gencube</a></li>
+<li class="toctree-l4"><a class="reference internal" href="latticegen.html">17.4.1.4.10. latticegen</a></li>
+<li class="toctree-l4"><a class="reference internal" href="log2mps.html">17.4.1.4.11. log2mps</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mol2orb.html">17.4.1.4.12. mol2orb</a></li>
+<li class="toctree-l4"><a class="reference internal" href="molpol.html">17.4.1.4.13. molpol</a></li>
+<li class="toctree-l4"><a class="reference internal" href="networkfit.html">17.4.1.4.14. networkfit</a></li>
+<li class="toctree-l4"><a class="reference internal" href="networkgen.html">17.4.1.4.15. networkgen</a></li>
+<li class="toctree-l4"><a class="reference internal" href="orb2diabat.html">17.4.1.4.16. orb2diabat</a></li>
+<li class="toctree-l4"><a class="reference internal" href="orb2fchk.html">17.4.1.4.17. orb2fchk</a></li>
+<li class="toctree-l4"><a class="reference internal" href="orb2mol.html">17.4.1.4.18. orb2mol</a></li>
+<li class="toctree-l4"><a class="reference internal" href="partialcharges.html">17.4.1.4.19. partialcharges</a></li>
+<li class="toctree-l4"><a class="reference internal" href="podcoupling.html">17.4.1.4.20. podcoupling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="spectrum.html">17.4.1.4.21. spectrum</a></li>
 </ul>
 </li>
 </ul>
@@ -257,8 +259,8 @@ reads the results back into the state file.</p>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="pyxtp.html" class="btn btn-neutral float-left" title="14. XTP ASE Interface" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="xtp_map_overview.html" class="btn btn-neutral float-right" title="15.1. xtp_map" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="pyxtp.html" class="btn btn-neutral float-left" title="16. XTP ASE Interface" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="xtp_map_overview.html" class="btn btn-neutral float-right" title="17.1. xtp_map" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

@@ -564,6 +564,16 @@ The following table contains the defaults input options for the calculator, The 
      - false
      - Output Tight-Binding Hamiltonian matrix
      - bool
+   * - bsecoupling.output_tb_sf
+     - false
+     - | with output_tb: add the triplet pair TT = T1(A) T1(B)
+       | (singlet-coupled) to the singlet tb_matrices: H_CT_TT
+       | (coupling to the CT states, from the T1 amplitudes in
+       | the CT orbital window and the orthogonalised LUMO-HOMO
+       | couplings between the monomers), S_CT_TT (zero), H_TT_TT
+       | (E_T1(A) + E_T1(B)); details in triplet_pair. Needs the
+       | singlet channel and monomer triplets
+     - bool
    * - bsecoupling.moleculeA.states
      - 5
      - Number of excitons considered

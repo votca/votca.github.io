@@ -104,28 +104,41 @@
 </section>
 <section id="description">
 <h1>DESCRIPTION<a class="headerlink" href="#description" title="Link to this heading">¶</a></h1>
-<blockquote>
-<div><p>[–init-state-idx INIT_STATE_IDX]
-[–init-sigma INIT_SIGMA] [–noise-sigma NOISE_SIGMA]
-[–noise-tau NOISE_TAU]
-[–n-realisations N_REALISATIONS]
-[–thermal-T THERMAL_T] [–noise-couplings]
-[–noise-sigma-coupling NOISE_SIGMA_COUPLING]</p>
-</div></blockquote>
-<p>VOTCA TB Hamiltonian assembler</p>
+<p>Tight-binding Hamiltonians of molecular materials from VOTCA coupling
+calculations (iqm/dftcoupling for holes and electrons, bsecoupling for
+excitons, with charge-transfer and triplet-pair states), their eigenstates and
+optical spectra, and quantum dynamics on them (coherent, stochastic
+Schroedinger equation, Redfield master equation). See the XTP manual, section
+‘Tight-binding Hamiltonians and quantum dynamics’.</p>
 </section>
 <section id="options">
 <h1>OPTIONS<a class="headerlink" href="#options" title="Link to this heading">¶</a></h1>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>options:
 
   -h, --help            show this help message and exit
-  --input INPUT         Path to VOTCA jobs XML file
+  --input INPUT         VOTCA jobs file with the coupling outputs (iqm with
+                        dftcoupling or bsecoupling and output_tb)
   --model {hole,electron,singlet,triplet,transport}
                         Model type. &#39;transport&#39; combines hole+electron
   --n-states N_STATES   Number of lowest eigenstates (default: all)
+  --highest             With --n-states: the highest instead of the lowest
+                        eigenstates (e.g. the top of a hole band)
   --dense               Use dense matrices (default: sparse)
   --explicit-ct         Keep CT states for ALL BSE pairs, never downfold
                         (recommended when optical spectra matter)
+  --sf                  Singlet fission: add the triplet pair state T1(A)T1(B)
+                        of each pair (singlet model; needs bsecoupling with
+                        output_tb_sf). Downfolded pairs get an effective FE-TT
+                        coupling (CT folded in)
+  --tt-separation       With --sf: add the triplet pair states of fragments
+                        that are not a computed pair (separated triplets) and
+                        couple TT states that share a fragment by triplet
+                        hopping (T1-T1 couplings from the triplet channel of
+                        each pair; bsecoupling with spin all and output_tb)
+  --tt-max-hops N       With --tt-separation: only triplet pairs at most N
+                        hops apart in the graph of computed pairs (default:
+
+                        all)
   --qp-energies         Use GW QPpert energies as MO site energies instead of
                         KS eigenvalues (hole/electron/transport only; falls
                         back to KS with warning if unavailable)
@@ -134,10 +147,25 @@
   --dynamics            Run wavepacket dynamics after solving the TB problem
   --t-max T_MAX         Propagation time [fs] (default: 500)
   --dt DT               Output timestep [fs] (default: 1)
-  --init-state {site,gaussian,thermal}
+  --init-state {site,gaussian,thermal,optical,eigen}
                         Initial state type (default: site)
   --init-frag INIT_FRAG
                         Fragment ID for initial excitation (default: first)
+  --polarization {x,y,z,iso}
+                        --init-state optical: pulse polarization; iso is the
+                        isotropic (mixed) average (default: iso)
+  --init-eigen INIT_EIGEN
+                        --init-state eigen: eigenstate index, 0 = lowest
+                        (default: 0)
+  --positions FILE      Fragment positions [Angstrom], lines &#39;&lt;frag&gt; &lt;x&gt; &lt;y&gt;
+                        &lt;z&gt;&#39;: enables the MSD and Gaussian packets in Angstrom
+  --site-energies FILE  Absolute site energies [eV] replacing those of the
+                        XML, lines &#39;&lt;frag&gt; &lt;state&gt; &lt;eV&gt;&#39; (state 1-based), &#39;TT
+                        &lt;fragA&gt; &lt;fragB&gt; &lt;eV&gt;&#39;, or for the transport model &#39;H|E
+                        &lt;frag&gt; &lt;level&gt; &lt;eV&gt;&#39; (MO energies)
+  --site-corrections FILE
+                        Site-energy corrections [eV] added (e.g.
+                        electrostatic/polarization shifts), same format
   --init-state-idx INIT_STATE_IDX
                         State index within fragment (default: 0)
   --init-sigma INIT_SIGMA
@@ -148,19 +176,60 @@
                         Site energy noise amplitude [meV] (0=noiseless,
                         default: 0)
   --noise-tau NOISE_TAU
-                        Noise correlation time [fs] (default: 50)
+                        Noise correlation time [fs] (default: 10; the master
+                        equation needs sigma*tau/hbar &lt; 1)
   --n-realisations N_REALISATIONS
                         Stochastic realisations (default: 200)
-  --thermal-T THERMAL_T
-                        Temperature for thermal initial state [K] (default:
+  --propagation {coherent,sse,master}
+                        coherent: noiseless unitary; sse: stochastic
+                        Schroedinger equation with classical OU noise (pure
+                        dephasing, high-temperature limit, no detailed
+                        balance); master: thermalising Markovian master
+                        equation (relaxation towards the Gibbs state at
+                        --temperature, same noise parameters, see --master-
+                        form). Default: coherent without noise, master with it
+  --master-form {redfield,davies}
+                        master equation: redfield = full Bloch-Redfield (keeps
+                        the coherences between eigenstates; needed for
+                        extended systems, transport); davies = secular form
+                        (positive, Gibbs stationary state; valid only when
+                        level spacings exceed the rates, small systems).
+                        Default: redfield
+  --bath {state,fragment}
+                        Energy fluctuations (master and sse): state =
+                        independent per basis state; fragment = one bath per
+                        fragment, shared by all its states, CT with 1/sqrt(2)
+                        to both fragments, TT with 1 to both (default: state)
+  --bath-ct-scale BATH_CT_SCALE
+                        Factor on the bath amplitudes of CT states (default:
 
-                        300)
-  --noise-couplings     Also apply OU noise to off-diagonal coupling elements.
-                        Physical origin: intermolecular motions modulating J.
-                        More expensive than site-energy-only noise.
-  --noise-sigma-coupling NOISE_SIGMA_COUPLING
-                        Coupling noise amplitude [meV] (default: noise-
-                        sigma/3). Only used when --noise-couplings is set.
+                        1)
+  --bath-tt-scale BATH_TT_SCALE
+                        Factor on the bath amplitudes of TT states (default:
+
+                        1)
+  --fe-energies {monomer,dimer}
+                        Site energies of fragment states: isolated monomers,
+                        or the dimer-projected diagonal averaged over the
+                        pairs (same reference as the CT energies). Default:
+
+                        monomer
+  --temperature TEMPERATURE
+                        Temperature [K] of the master equation and of the
+                        thermal initial state (default: 300)
+  --noise-model FILE    Per-bath site-energy noise and per-pair coupling noise
+                        (meV, fs): lines &#39;site &lt;frag&gt; &lt;state&gt;|* &lt;sigma&gt; &lt;tau&gt;
+                        [hole|electron]&#39;, &#39;ct|tt &lt;sigma&gt; &lt;tau&gt;&#39;, &#39;pair &lt;fA&gt;
+                        &lt;fB&gt;|* rel &lt;f&gt;|abs &lt;sigma&gt; &lt;tau&gt;&#39;. Entries not given
+                        use --noise-sigma, --noise-tau. Coupling noise: SSE
+                        only
+  --noise-coupling-rel F
+                        Coupling fluctuations of every pair, relative to its
+                        effective coupling (one coordinate per pair; same as
+                        &#39;pair * rel F &lt;tau&gt;&#39; in a noise model; SSE only)
+  --noise-coupling-tau FS
+                        Correlation time of the coupling fluctuations [fs]
+                        (default: --noise-tau)
 </pre></div>
 </div>
 </section>
