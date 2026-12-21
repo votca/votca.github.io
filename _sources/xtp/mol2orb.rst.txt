@@ -27,5 +27,15 @@ The following table contains the defaults input options for the calculator, The 
      - aux-def2-tzvp
      - Auxiliary basis set for RI
      - 
+   * - convention
+     - standard
+     - | Sign convention of the f and g functions assumed for the
+       | file, unless it states its own (files from VOTCA): standard
+       | (Molden, PySCF, ...) or orca (orca_2mkl). The MOs read
+       | are checked for orthonormality; if they are orthonormal
+       | only in the other convention, that one is used with a
+       | warning
+     - | standard
+       | orca
 .. note::
    An *xml* file containing the defaults for the `mol2orb` calculator can be created via `-p mol2orb -o FILENAME` command line options `

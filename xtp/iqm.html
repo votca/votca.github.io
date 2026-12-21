@@ -196,8 +196,9 @@ The following table contains the defaults input options for the calculator, The 
 <tr class="row-even"><td><p>gwbse.ranges</p></td>
 <td><p>default</p></td>
 <td><div class="line-block">
-<div class="line">default: all levels in RPA, 1:2*HOMO in QP and all in</div>
-<div class="line">BSE; other options: factor,explicit</div>
+<div class="line">default: all levels in RPA, levels 0 to 3*HOMO+1 (0-based)</div>
+<div class="line">in GW and in BSE; full: all levels in RPA, GW and BSE;</div>
+<div class="line">factor, explicit: see rpamax, qpmin, qpmax, bsemin, bsemax</div>
 </div>
 </td>
 <td><div class="line-block">
@@ -414,15 +415,97 @@ The following table contains the defaults input options for the calculator, The 
 </tr>
 <tr class="row-even"><td><p>gwbse.gw.sigma_integrator</p></td>
 <td><p>ppm</p></td>
-<td><p>self-energy correlation integration method</p></td>
+<td><div class="line-block">
+<div class="line">self-energy correlation integration method: ppm (plasmon-pole</div>
+<div class="line">model), ppmk (multi-pole plasmon-pole model: K poles per</div>
+<div class="line">mode of the plasmon-pole frame plus the coupling between</div>
+<div class="line">modes, from eps at 2K imaginary frequencies), exact (full</div>
+<div class="line">RPA pole sum), prpa (projected RPA: the RPA problem projected</div>
+<div class="line">onto the resolvents at a few imaginary frequencies, built</div>
+<div class="line">from eps(i nu) only; close to exact at a fraction of its</div>
+<div class="line">cost and memory; RKS and UKS), cda (contour deformation)</div>
+</div>
+</td>
 <td><div class="line-block">
 <div class="line">ppm</div>
 <div class="line-block">
+<div class="line">ppmk</div>
 <div class="line">exact</div>
+<div class="line">prpa</div>
 <div class="line">cda</div>
 </div>
 </div>
 </td>
+</tr>
+<tr class="row-odd"><td><p>gwbse.gw.ppmk.poles</p></td>
+<td><p>3</p></td>
+<td><div class="line-block">
+<div class="line">K: poles per mode of the plasmon-pole frame, fitted to</div>
+<div class="line">eps^-1(i nu) at 2K imaginary frequencies (0 and K-1 below,</div>
+<div class="line">K above fit_nu)</div>
+</div>
+</td>
+<td><p>int+</p></td>
+</tr>
+<tr class="row-even"><td><p>gwbse.gw.ppmk.fit_nu</p></td>
+<td><p>1.0</p></td>
+<td><p>middle imaginary frequency</p></td>
+<td><p>float+</p></td>
+</tr>
+<tr class="row-odd"><td><p>gwbse.gw.ppmk.fit_ratio</p></td>
+<td><p>2.0</p></td>
+<td><div class="line-block">
+<div class="line">ratio of neighbouring frequencies: nu_l = fit_nu * fit_ratio^(l</div>
+<div class="line">- K), l = 1..2K-1</div>
+</div>
+</td>
+<td><p>float+</p></td>
+</tr>
+<tr class="row-even"><td><p>gwbse.gw.ppmk.coupling</p></td>
+<td><p>true</p></td>
+<td><div class="line-block">
+<div class="line">include the coupling between the modes (off-diagonal eps^-1</div>
+<div class="line">in the frame, 2K shared poles); without it and with K</div>
+<div class="line">= 1, fit_nu = 0.5 this is the plasmon-pole model</div>
+</div>
+</td>
+<td><p>bool</p></td>
+</tr>
+<tr class="row-odd"><td><p>gwbse.gw.prpa.poles</p></td>
+<td><p>3</p></td>
+<td><div class="line-block">
+<div class="line">K: the projection uses 2K imaginary frequencies (0 and</div>
+<div class="line">K-1 below, K above fit_nu); W is exact at them. 3 is sub-0.1</div>
+<div class="line">meV at the frontier and within a few meV over +-10 eV</div>
+<div class="line">(acenes); 2 is about 1.5x cheaper with 0.1-0.3 meV frontier</div>
+<div class="line">errors</div>
+</div>
+</td>
+<td><p>int+</p></td>
+</tr>
+<tr class="row-even"><td><p>gwbse.gw.prpa.fit_nu</p></td>
+<td><p>1.0</p></td>
+<td><p>middle imaginary frequency</p></td>
+<td><p>float+</p></td>
+</tr>
+<tr class="row-odd"><td><p>gwbse.gw.prpa.fit_ratio</p></td>
+<td><p>2.0</p></td>
+<td><div class="line-block">
+<div class="line">ratio of neighbouring frequencies: nu_l = fit_nu * fit_ratio^(l</div>
+<div class="line">- K), l = 1..2K-1</div>
+</div>
+</td>
+<td><p>float+</p></td>
+</tr>
+<tr class="row-even"><td><p>gwbse.gw.prpa.tol</p></td>
+<td><p>1e-3</p></td>
+<td><div class="line-block">
+<div class="line">truncation of the projection subspace: singular values</div>
+<div class="line">below tol times the largest are dropped (at least 1e-7,</div>
+<div class="line">the resolution of the Gram matrix)</div>
+</div>
+</td>
+<td><p>float+</p></td>
 </tr>
 <tr class="row-odd"><td><p>gwbse.gw.eta</p></td>
 <td><p>1e-3</p></td>
@@ -846,7 +929,8 @@ The following table contains the defaults input options for the calculator, The 
 <td><p>20</p></td>
 <td><div class="line-block">
 <div class="line">pole spectra and imaginary-axis Sigma_c only for levels</div>
-<div class="line">up to this energy above the DFT LUMO; 0 = all QP levels</div>
+<div class="line">up to this energy above the LUMO (DFT, or QSGW for QSGW);</div>
+<div class="line">0 = all QP levels</div>
 </div>
 </td>
 <td><p>float+</p></td>
@@ -1347,7 +1431,26 @@ The following table contains the defaults input options for the calculator, The 
 <td><p>forcing UKS path</p></td>
 <td><p>bool</p></td>
 </tr>
-<tr class="row-odd"><td><p>dftpackage.xtpdft.polarizability</p></td>
+<tr class="row-odd"><td><p>dftpackage.xtpdft.stability</p></td>
+<td><p>check</p></td>
+<td><div class="line-block">
+<div class="line">Internal stability of a converged open-shell UKS solution</div>
+<div class="line">(real orbital rotations): lowest eigenvalues of the orbital</div>
+<div class="line">Hessian. check: log them and warn if the solution is a</div>
+<div class="line">saddle point (a lower UKS solution exists); follow: in</div>
+<div class="line">that case rotate the orbitals along the instability and</div>
+<div class="line">restart the SCF from them (at most 3 times); none: skip.</div>
+<div class="line">Not with CDFT constraints</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">none</div>
+<div class="line">check</div>
+<div class="line">follow</div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><p>dftpackage.xtpdft.polarizability</p></td>
 <td><p>false</p></td>
 <td><div class="line-block">
 <div class="line">After the SCF, compute the static dipole polarizability</div>
@@ -1359,7 +1462,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>bool</p></td>
 </tr>
-<tr class="row-even"><td><p>dftpackage.xtpdft.compute_forces</p></td>
+<tr class="row-odd"><td><p>dftpackage.xtpdft.compute_forces</p></td>
 <td><p>false</p></td>
 <td><div class="line-block">
 <div class="line">Compute analytic ground-state DFT nuclear forces (RI,</div>
@@ -1369,12 +1472,12 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>bool</p></td>
 </tr>
-<tr class="row-odd"><td><p>dftpackage.xtpdft.cdft.enabled</p></td>
+<tr class="row-even"><td><p>dftpackage.xtpdft.cdft.enabled</p></td>
 <td><p>false</p></td>
 <td><p>Enable a CDFT charge constraint on this calculation</p></td>
 <td><p>bool</p></td>
 </tr>
-<tr class="row-even"><td><p>dftpackage.xtpdft.cdft.indices</p></td>
+<tr class="row-odd"><td><p>dftpackage.xtpdft.cdft.indices</p></td>
 <td></td>
 <td><div class="line-block">
 <div class="line">Indices (0-based) of the atoms in the constrained fragment,</div>
@@ -1384,7 +1487,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p>dftpackage.xtpdft.cdft.charge</p></td>
+<tr class="row-even"><td><p>dftpackage.xtpdft.cdft.charge</p></td>
 <td><p>0.0</p></td>
 <td><div class="line-block">
 <div class="line">Target charge of the fragment relative to the neutral</div>
@@ -1394,7 +1497,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>float</p></td>
 </tr>
-<tr class="row-even"><td><p>dftpackage.xtpdft.cdft.initial_lambda</p></td>
+<tr class="row-odd"><td><p>dftpackage.xtpdft.cdft.initial_lambda</p></td>
 <td><p>0.0</p></td>
 <td><div class="line-block">
 <div class="line">Initial guess for the Lagrange multiplier lambda, the</div>
@@ -1403,7 +1506,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>float</p></td>
 </tr>
-<tr class="row-odd"><td><p>dftpackage.xtpdft.cdft.population_tolerance</p></td>
+<tr class="row-even"><td><p>dftpackage.xtpdft.cdft.population_tolerance</p></td>
 <td><p>1e-4</p></td>
 <td><div class="line-block">
 <div class="line">Convergence criterion of the outer loop: maximum deviation</div>
@@ -1412,7 +1515,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-even"><td><p>dftpackage.xtpdft.cdft.max_iterations</p></td>
+<tr class="row-odd"><td><p>dftpackage.xtpdft.cdft.max_iterations</p></td>
 <td><p>50</p></td>
 <td><div class="line-block">
 <div class="line">Maximum number of outer (bisection) iterations, each a</div>
@@ -1421,7 +1524,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>int+</p></td>
 </tr>
-<tr class="row-odd"><td><p>dftpackage.xtpdft.cdft.guess_strategy</p></td>
+<tr class="row-even"><td><p>dftpackage.xtpdft.cdft.guess_strategy</p></td>
 <td><p>warmstart</p></td>
 <td><div class="line-block">
 <div class="line">Start guess of the inner SCF for each bisection trial</div>
@@ -1437,12 +1540,12 @@ The following table contains the defaults input options for the calculator, The 
 </div>
 </td>
 </tr>
-<tr class="row-even"><td><p>dftpackage.xtpdft.convergence.energy</p></td>
+<tr class="row-odd"><td><p>dftpackage.xtpdft.convergence.energy</p></td>
 <td><p>1E-7</p></td>
 <td><p>DeltaE at which calculation is converged</p></td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-odd"><td><p>dftpackage.xtpdft.convergence.method</p></td>
+<tr class="row-even"><td><p>dftpackage.xtpdft.convergence.method</p></td>
 <td><p>DIIS</p></td>
 <td><p>Main method to use for convergence accelertation</p></td>
 <td><div class="line-block">
@@ -1451,22 +1554,22 @@ The following table contains the defaults input options for the calculator, The 
 </div>
 </td>
 </tr>
-<tr class="row-even"><td><p>dftpackage.xtpdft.convergence.DIIS_start</p></td>
+<tr class="row-odd"><td><p>dftpackage.xtpdft.convergence.DIIS_start</p></td>
 <td><p>0.002</p></td>
 <td><p>DIIS error at which DIIS takes over</p></td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-odd"><td><p>dftpackage.xtpdft.convergence.ADIIS_start</p></td>
+<tr class="row-even"><td><p>dftpackage.xtpdft.convergence.ADIIS_start</p></td>
 <td><p>0.8</p></td>
 <td><p>DIIS error at which ADIIS takes over</p></td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-even"><td><p>dftpackage.xtpdft.convergence.DIIS_length</p></td>
+<tr class="row-odd"><td><p>dftpackage.xtpdft.convergence.DIIS_length</p></td>
 <td><p>20</p></td>
 <td><p>old hamiltonians to keep in history</p></td>
 <td><p>int+</p></td>
 </tr>
-<tr class="row-odd"><td><p>dftpackage.xtpdft.convergence.DIIS_maxout</p></td>
+<tr class="row-even"><td><p>dftpackage.xtpdft.convergence.DIIS_maxout</p></td>
 <td><p>false</p></td>
 <td><div class="line-block">
 <div class="line">if true remove the maximum element in the history if DIIS_length</div>
@@ -1475,32 +1578,32 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>bool</p></td>
 </tr>
-<tr class="row-even"><td><p>dftpackage.xtpdft.convergence.levelshift</p></td>
+<tr class="row-odd"><td><p>dftpackage.xtpdft.convergence.levelshift</p></td>
 <td><p>0.0</p></td>
 <td><p>levelshift to apply to hamiltonian</p></td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-odd"><td><p>dftpackage.xtpdft.convergence.levelshift_end</p></td>
+<tr class="row-even"><td><p>dftpackage.xtpdft.convergence.levelshift_end</p></td>
 <td><p>0.2</p></td>
 <td><p>DIIS error at levelshifting is disabled</p></td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-even"><td><p>dftpackage.xtpdft.convergence.max_iterations</p></td>
+<tr class="row-odd"><td><p>dftpackage.xtpdft.convergence.max_iterations</p></td>
 <td><p>100</p></td>
 <td><p>max iterations to use</p></td>
 <td><p>int+</p></td>
 </tr>
-<tr class="row-odd"><td><p>dftpackage.xtpdft.convergence.error</p></td>
+<tr class="row-even"><td><p>dftpackage.xtpdft.convergence.error</p></td>
 <td><p>1e-7</p></td>
 <td><p>convergence error</p></td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-even"><td><p>dftpackage.xtpdft.convergence.mixing</p></td>
+<tr class="row-odd"><td><p>dftpackage.xtpdft.convergence.mixing</p></td>
 <td><p>0.7</p></td>
 <td><p>mixing parameter for linear mixing of density matrices</p></td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-odd"><td><p>dftpackage.xtpdft.convergence.mixing_end</p></td>
+<tr class="row-even"><td><p>dftpackage.xtpdft.convergence.mixing_end</p></td>
 <td><p>0.8</p></td>
 <td><div class="line-block">
 <div class="line">DIIS error below which linear mixing is switched off.</div>
@@ -1511,7 +1614,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-even"><td><p>dftpackage.xtpdft.convergence.mixing_max</p></td>
+<tr class="row-odd"><td><p>dftpackage.xtpdft.convergence.mixing_max</p></td>
 <td><p>0.98</p></td>
 <td><div class="line-block">
 <div class="line">Upper limit to which the mixing parameter is raised linearly</div>
@@ -1521,7 +1624,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-odd"><td><p>dftpackage.xtpdft.convergence.energy_reset</p></td>
+<tr class="row-even"><td><p>dftpackage.xtpdft.convergence.energy_reset</p></td>
 <td><p>1.0</p></td>
 <td><div class="line-block">
 <div class="line">If the energy rises by more than this above the lowest</div>
@@ -1532,7 +1635,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-even"><td><p>dftpackage.xtpdft.convergence.second_order</p></td>
+<tr class="row-odd"><td><p>dftpackage.xtpdft.convergence.second_order</p></td>
 <td><p>auto</p></td>
 <td><div class="line-block">
 <div class="line">Second-order (trust-region augmented Hessian, TRAH) SCF</div>
@@ -1553,7 +1656,7 @@ The following table contains the defaults input options for the calculator, The 
 </div>
 </td>
 </tr>
-<tr class="row-odd"><td><p>dftpackage.xtpdft.convergence.davidson_max_iter</p></td>
+<tr class="row-even"><td><p>dftpackage.xtpdft.convergence.davidson_max_iter</p></td>
 <td><p>50</p></td>
 <td><div class="line-block">
 <div class="line">Maximum number of micro-iterations (Hessian products)</div>
@@ -1562,7 +1665,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>int+</p></td>
 </tr>
-<tr class="row-even"><td><p>readjobfile.singlet</p></td>
+<tr class="row-odd"><td><p>readjobfile.singlet</p></td>
 <td><p>OPTIONAL</p></td>
 <td><div class="line-block">
 <div class="line">List of molecule names with the corresponding state that</div>
@@ -1571,7 +1674,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p>readjobfile.triplet</p></td>
+<tr class="row-even"><td><p>readjobfile.triplet</p></td>
 <td><p>OPTIONAL</p></td>
 <td><div class="line-block">
 <div class="line">List of molecule names with the corresponding state that</div>
@@ -1580,7 +1683,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p>readjobfile.electron</p></td>
+<tr class="row-odd"><td><p>readjobfile.electron</p></td>
 <td><p>OPTIONAL</p></td>
 <td><div class="line-block">
 <div class="line">List of molecule names with the corresponding state that</div>
@@ -1589,7 +1692,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p>readjobfile.hole</p></td>
+<tr class="row-even"><td><p>readjobfile.hole</p></td>
 <td><p>OPTIONAL</p></td>
 <td><div class="line-block">
 <div class="line">List of molecule names with the corresponding state that</div>
@@ -1598,7 +1701,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p>linker_names</p></td>
+<tr class="row-odd"><td><p>linker_names</p></td>
 <td><p>OPTIONAL</p></td>
 <td><div class="line-block">
 <div class="line">Name of molecules that should serve as a transition between</div>
@@ -1608,7 +1711,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p>store</p></td>
+<tr class="row-even"><td><p>store</p></td>
 <td></td>
 <td><p>Which kind of data to keep after each run</p></td>
 <td><div class="line-block">

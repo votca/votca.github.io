@@ -19,5 +19,25 @@ The following table contains the defaults input options for the calculator, The 
      - | Input file name without extension, also used for intermediate
        | files
      - 
+   * - convention
+     - standard
+     - | Sign convention of the f and g functions: standard (Molden,
+       | PySCF, Jmol, ...) or orca (as ORCA's orca_2mkl). Written
+       | to the title of the file, so that VOTCA reads it back
+       | correctly
+     - | standard
+       | orca
+   * - nto
+     - none
+     - | Exciton (e.g. s1, t2, xu3) whose natural transition orbitals
+       | are written to job_name_nto_STATE.molden instead of the
+       | MOs: per spin the hole (occupied) and particle (empty)
+       | NTOs with Ene = weight; none: the MOs (UKS: alpha and
+       | beta)
+     - 
+   * - nto_min_weight
+     - 0.01
+     - NTO pairs with a smaller weight are not written
+     - float+
 .. note::
    An *xml* file containing the defaults for the `orb2mol` calculator can be created via `-p orb2mol -o FILENAME` command line options `

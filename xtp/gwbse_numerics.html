@@ -109,7 +109,9 @@
 <li class="toctree-l3"><a class="reference internal" href="#performance-and-memory">5.9. Performance and memory</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#where-the-time-goes">5.9.1. Where the time goes</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#memory">5.9.2. Memory</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#platforms">5.9.3. Platforms</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#symmetry-labels">5.9.3. Symmetry labels</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#natural-transition-orbitals">5.9.4. Natural transition orbitals</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#platforms">5.9.5. Platforms</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#troubleshooting">5.10. Troubleshooting</a><ul>
@@ -200,78 +202,80 @@ current version.</p>
 <nav class="contents local" id="contents-of-this-chapter">
 <p class="topic-title">Contents of this chapter</p>
 <ul class="simple">
-<li><p><a class="reference internal" href="#overview-of-a-gw-bse-calculation" id="id14">Overview of a GW-BSE calculation</a></p></li>
-<li><p><a class="reference internal" href="#level-windows" id="id15">Level windows</a></p>
+<li><p><a class="reference internal" href="#overview-of-a-gw-bse-calculation" id="id15">Overview of a GW-BSE calculation</a></p></li>
+<li><p><a class="reference internal" href="#level-windows" id="id16">Level windows</a></p>
 <ul>
-<li><p><a class="reference internal" href="#ranges-by-index" id="id16">Ranges by index</a></p></li>
-<li><p><a class="reference internal" href="#energy-caps" id="id17">Energy caps</a></p></li>
-<li><p><a class="reference internal" href="#core-levels" id="id18">Core levels</a></p></li>
-<li><p><a class="reference internal" href="#levels-outside-the-gw-window" id="id19">Levels outside the GW window</a></p></li>
+<li><p><a class="reference internal" href="#ranges-by-index" id="id17">Ranges by index</a></p></li>
+<li><p><a class="reference internal" href="#energy-caps" id="id18">Energy caps</a></p></li>
+<li><p><a class="reference internal" href="#core-levels" id="id19">Core levels</a></p></li>
+<li><p><a class="reference internal" href="#levels-outside-the-gw-window" id="id20">Levels outside the GW window</a></p></li>
 </ul>
 </li>
-<li><p><a class="reference internal" href="#the-correlation-self-energy" id="id20">The correlation self-energy</a></p>
+<li><p><a class="reference internal" href="#the-correlation-self-energy" id="id21">The correlation self-energy</a></p>
 <ul>
-<li><p><a class="reference internal" href="#pole-structure" id="id21">Pole structure</a></p></li>
-<li><p><a class="reference internal" href="#plasmon-pole-model-sigma-integrator-ppm-default" id="id22">Plasmon-pole model (<code class="docutils literal notranslate"><span class="pre">sigma_integrator=ppm</span></code>, default)</a></p></li>
-<li><p><a class="reference internal" href="#exact-rpa-screening-sigma-integrator-exact" id="id23">Exact RPA screening (<code class="docutils literal notranslate"><span class="pre">sigma_integrator=exact</span></code>)</a></p></li>
-<li><p><a class="reference internal" href="#contour-deformation-sigma-integrator-cda" id="id24">Contour deformation (<code class="docutils literal notranslate"><span class="pre">sigma_integrator=cda</span></code>)</a></p></li>
-<li><p><a class="reference internal" href="#batched-evaluation-and-far-pole-interpolation" id="id25">Batched evaluation and far-pole interpolation</a></p></li>
-<li><p><a class="reference internal" href="#off-diagonal-elements" id="id26">Off-diagonal elements</a></p></li>
+<li><p><a class="reference internal" href="#pole-structure" id="id22">Pole structure</a></p></li>
+<li><p><a class="reference internal" href="#plasmon-pole-model-sigma-integrator-ppm-default" id="id23">Plasmon-pole model (<code class="docutils literal notranslate"><span class="pre">sigma_integrator=ppm</span></code>, default)</a></p></li>
+<li><p><a class="reference internal" href="#exact-rpa-screening-sigma-integrator-exact" id="id24">Exact RPA screening (<code class="docutils literal notranslate"><span class="pre">sigma_integrator=exact</span></code>)</a></p></li>
+<li><p><a class="reference internal" href="#contour-deformation-sigma-integrator-cda" id="id25">Contour deformation (<code class="docutils literal notranslate"><span class="pre">sigma_integrator=cda</span></code>)</a></p></li>
+<li><p><a class="reference internal" href="#batched-evaluation-and-far-pole-interpolation" id="id26">Batched evaluation and far-pole interpolation</a></p></li>
+<li><p><a class="reference internal" href="#off-diagonal-elements" id="id27">Off-diagonal elements</a></p></li>
 </ul>
 </li>
-<li><p><a class="reference internal" href="#solving-the-quasiparticle-equation" id="id27">Solving the quasiparticle equation</a></p>
+<li><p><a class="reference internal" href="#solving-the-quasiparticle-equation" id="id28">Solving the quasiparticle equation</a></p>
 <ul>
-<li><p><a class="reference internal" href="#the-qp-equation-and-its-roots" id="id28">The QP equation and its roots</a></p></li>
-<li><p><a class="reference internal" href="#qp-solver" id="id29"><code class="docutils literal notranslate"><span class="pre">qp_solver</span></code></a></p></li>
-<li><p><a class="reference internal" href="#the-grid-search" id="id30">The grid search</a></p></li>
-<li><p><a class="reference internal" href="#refinement-and-acceptance" id="id31">Refinement and acceptance</a></p></li>
-<li><p><a class="reference internal" href="#choosing-among-several-roots" id="id32">Choosing among several roots</a></p></li>
-<li><p><a class="reference internal" href="#accuracy-of-the-roots-and-the-evgw-limit" id="id33">Accuracy of the roots and the evGW limit</a></p></li>
-<li><p><a class="reference internal" href="#cost-of-the-qp-step" id="id34">Cost of the QP step</a></p></li>
+<li><p><a class="reference internal" href="#the-qp-equation-and-its-roots" id="id29">The QP equation and its roots</a></p></li>
+<li><p><a class="reference internal" href="#qp-solver" id="id30"><code class="docutils literal notranslate"><span class="pre">qp_solver</span></code></a></p></li>
+<li><p><a class="reference internal" href="#the-grid-search" id="id31">The grid search</a></p></li>
+<li><p><a class="reference internal" href="#refinement-and-acceptance" id="id32">Refinement and acceptance</a></p></li>
+<li><p><a class="reference internal" href="#choosing-among-several-roots" id="id33">Choosing among several roots</a></p></li>
+<li><p><a class="reference internal" href="#accuracy-of-the-roots-and-the-evgw-limit" id="id34">Accuracy of the roots and the evGW limit</a></p></li>
+<li><p><a class="reference internal" href="#cost-of-the-qp-step" id="id35">Cost of the QP step</a></p></li>
 </ul>
 </li>
-<li><p><a class="reference internal" href="#eigenvalue-self-consistency-evgw" id="id35">Eigenvalue self-consistency (evGW)</a></p>
+<li><p><a class="reference internal" href="#eigenvalue-self-consistency-evgw" id="id36">Eigenvalue self-consistency (evGW)</a></p>
 <ul>
-<li><p><a class="reference internal" href="#the-fixed-point-problem" id="id36">The fixed-point problem</a></p></li>
-<li><p><a class="reference internal" href="#convergence-criterion" id="id37">Convergence criterion</a></p></li>
-<li><p><a class="reference internal" href="#mixing" id="id38">Mixing</a></p></li>
-<li><p><a class="reference internal" href="#adaptive-screening-update" id="id39">Adaptive screening update</a></p></li>
-<li><p><a class="reference internal" href="#root-tracking-qp-root-tracking-optional" id="id40">Root tracking (<code class="docutils literal notranslate"><span class="pre">qp_root_tracking</span></code>, optional)</a></p></li>
+<li><p><a class="reference internal" href="#the-fixed-point-problem" id="id37">The fixed-point problem</a></p></li>
+<li><p><a class="reference internal" href="#convergence-criterion" id="id38">Convergence criterion</a></p></li>
+<li><p><a class="reference internal" href="#mixing" id="id39">Mixing</a></p></li>
+<li><p><a class="reference internal" href="#adaptive-screening-update" id="id40">Adaptive screening update</a></p></li>
+<li><p><a class="reference internal" href="#root-tracking-qp-root-tracking-optional" id="id41">Root tracking (<code class="docutils literal notranslate"><span class="pre">qp_root_tracking</span></code>, optional)</a></p></li>
 </ul>
 </li>
-<li><p><a class="reference internal" href="#quasiparticle-self-consistent-gw-qsgw" id="id41">Quasiparticle self-consistent GW (QSGW)</a></p>
+<li><p><a class="reference internal" href="#quasiparticle-self-consistent-gw-qsgw" id="id42">Quasiparticle self-consistent GW (QSGW)</a></p>
 <ul>
-<li><p><a class="reference internal" href="#the-qsgw-hamiltonian" id="id42">The QSGW Hamiltonian</a></p></li>
-<li><p><a class="reference internal" href="#the-loop" id="id43">The loop</a></p></li>
-<li><p><a class="reference internal" href="#the-static-self-energy-and-its-regularization" id="id44">The static self-energy and its regularization</a></p></li>
-<li><p><a class="reference internal" href="#recommended-settings" id="id45">Recommended settings</a></p></li>
+<li><p><a class="reference internal" href="#the-qsgw-hamiltonian" id="id43">The QSGW Hamiltonian</a></p></li>
+<li><p><a class="reference internal" href="#the-loop" id="id44">The loop</a></p></li>
+<li><p><a class="reference internal" href="#the-static-self-energy-and-its-regularization" id="id45">The static self-energy and its regularization</a></p></li>
+<li><p><a class="reference internal" href="#recommended-settings" id="id46">Recommended settings</a></p></li>
 </ul>
 </li>
-<li><p><a class="reference internal" href="#levels-in-the-satellite-region" id="id46">Levels in the satellite region</a></p></li>
-<li><p><a class="reference internal" href="#bethe-salpeter-equation" id="id47">Bethe-Salpeter equation</a></p>
+<li><p><a class="reference internal" href="#levels-in-the-satellite-region" id="id47">Levels in the satellite region</a></p></li>
+<li><p><a class="reference internal" href="#bethe-salpeter-equation" id="id48">Bethe-Salpeter equation</a></p>
 <ul>
-<li><p><a class="reference internal" href="#hamiltonian-and-solvers" id="id48">Hamiltonian and solvers</a></p></li>
-<li><p><a class="reference internal" href="#caches-for-the-direct-term" id="id49">Caches for the direct term</a></p></li>
-<li><p><a class="reference internal" href="#dynamical-screening" id="id50">Dynamical screening</a></p></li>
+<li><p><a class="reference internal" href="#hamiltonian-and-solvers" id="id49">Hamiltonian and solvers</a></p></li>
+<li><p><a class="reference internal" href="#caches-for-the-direct-term" id="id50">Caches for the direct term</a></p></li>
+<li><p><a class="reference internal" href="#dynamical-screening" id="id51">Dynamical screening</a></p></li>
 </ul>
 </li>
-<li><p><a class="reference internal" href="#performance-and-memory" id="id51">Performance and memory</a></p>
+<li><p><a class="reference internal" href="#performance-and-memory" id="id52">Performance and memory</a></p>
 <ul>
-<li><p><a class="reference internal" href="#where-the-time-goes" id="id52">Where the time goes</a></p></li>
-<li><p><a class="reference internal" href="#memory" id="id53">Memory</a></p></li>
-<li><p><a class="reference internal" href="#platforms" id="id54">Platforms</a></p></li>
+<li><p><a class="reference internal" href="#where-the-time-goes" id="id53">Where the time goes</a></p></li>
+<li><p><a class="reference internal" href="#memory" id="id54">Memory</a></p></li>
+<li><p><a class="reference internal" href="#symmetry-labels" id="id55">Symmetry labels</a></p></li>
+<li><p><a class="reference internal" href="#natural-transition-orbitals" id="id56">Natural transition orbitals</a></p></li>
+<li><p><a class="reference internal" href="#platforms" id="id57">Platforms</a></p></li>
 </ul>
 </li>
-<li><p><a class="reference internal" href="#troubleshooting" id="id55">Troubleshooting</a></p>
+<li><p><a class="reference internal" href="#troubleshooting" id="id58">Troubleshooting</a></p>
 <ul>
-<li><p><a class="reference internal" href="#reproducing-results-of-older-versions" id="id56">Reproducing results of older versions</a></p></li>
+<li><p><a class="reference internal" href="#reproducing-results-of-older-versions" id="id59">Reproducing results of older versions</a></p></li>
 </ul>
 </li>
-<li><p><a class="reference internal" href="#reference-evgw-and-qp-settings" id="id57">Reference: evGW and QP settings</a></p></li>
+<li><p><a class="reference internal" href="#reference-evgw-and-qp-settings" id="id60">Reference: evGW and QP settings</a></p></li>
 </ul>
 </nav>
 <section id="overview-of-a-gw-bse-calculation">
-<h2><a class="toc-backref" href="#id14" role="doc-backlink"><span class="section-number">5.1. </span>Overview of a GW-BSE calculation</a><a class="headerlink" href="#overview-of-a-gw-bse-calculation" title="Link to this heading">¶</a></h2>
+<h2><a class="toc-backref" href="#id15" role="doc-backlink"><span class="section-number">5.1. </span>Overview of a GW-BSE calculation</a><a class="headerlink" href="#overview-of-a-gw-bse-calculation" title="Link to this heading">¶</a></h2>
 <p>A <code class="docutils literal notranslate"><span class="pre">dftgwbse</span></code> or QM/MM GW-BSE job runs through the following steps:</p>
 <ol class="arabic simple">
 <li><p><strong>Level windows.</strong> From the DFT orbitals, three ranges of molecular
@@ -310,9 +314,9 @@ iteration summary, the QP and BSE energies and a timing
 summary of the GW part.</p>
 </section>
 <section id="level-windows">
-<span id="gwbse-windows"></span><h2><a class="toc-backref" href="#id15" role="doc-backlink"><span class="section-number">5.2. </span>Level windows</a><a class="headerlink" href="#level-windows" title="Link to this heading">¶</a></h2>
+<span id="gwbse-windows"></span><h2><a class="toc-backref" href="#id16" role="doc-backlink"><span class="section-number">5.2. </span>Level windows</a><a class="headerlink" href="#level-windows" title="Link to this heading">¶</a></h2>
 <section id="ranges-by-index">
-<h3><a class="toc-backref" href="#id16" role="doc-backlink"><span class="section-number">5.2.1. </span>Ranges by index</a><a class="headerlink" href="#ranges-by-index" title="Link to this heading">¶</a></h3>
+<h3><a class="toc-backref" href="#id17" role="doc-backlink"><span class="section-number">5.2.1. </span>Ranges by index</a><a class="headerlink" href="#ranges-by-index" title="Link to this heading">¶</a></h3>
 <p>The option <code class="docutils literal notranslate"><span class="pre">ranges</span></code> sets the windows by orbital index:</p>
 <dl class="simple">
 <dt><code class="docutils literal notranslate"><span class="pre">default</span></code></dt><dd><p>all levels in the RPA; GW and BSE from the lowest level up to
@@ -333,7 +337,7 @@ solves the QP equation for each of them – and they lie in the energy range
 where the QP picture becomes ambiguous (see <a class="reference internal" href="#gwbse-satellites"><span class="std std-ref">Levels in the satellite region</span></a>).</p>
 </section>
 <section id="energy-caps">
-<h3><a class="toc-backref" href="#id17" role="doc-backlink"><span class="section-number">5.2.2. </span>Energy caps</a><a class="headerlink" href="#energy-caps" title="Link to this heading">¶</a></h3>
+<h3><a class="toc-backref" href="#id18" role="doc-backlink"><span class="section-number">5.2.2. </span>Energy caps</a><a class="headerlink" href="#energy-caps" title="Link to this heading">¶</a></h3>
 <p>The options <code class="docutils literal notranslate"><span class="pre">qp_emax</span></code>, <code class="docutils literal notranslate"><span class="pre">qp_emin</span></code>, <code class="docutils literal notranslate"><span class="pre">bse_emax</span></code> and <code class="docutils literal notranslate"><span class="pre">bse_emin</span></code> (in eV;
 0 means off, the default) shrink the windows set by <code class="docutils literal notranslate"><span class="pre">ranges</span></code> to the levels
 within the given energy above the DFT LUMO (<code class="docutils literal notranslate"><span class="pre">*_emax</span></code>) or below the DFT HOMO
@@ -353,7 +357,7 @@ within 10–15 eV of the LUMO; the trouble with satellites described below
 typically starts 20 eV or more above it.</p>
 </section>
 <section id="core-levels">
-<h3><a class="toc-backref" href="#id18" role="doc-backlink"><span class="section-number">5.2.3. </span>Core levels</a><a class="headerlink" href="#core-levels" title="Link to this heading">¶</a></h3>
+<h3><a class="toc-backref" href="#id19" role="doc-backlink"><span class="section-number">5.2.3. </span>Core levels</a><a class="headerlink" href="#core-levels" title="Link to this heading">¶</a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">ignore_corelevels</span></code> removes the chemical core levels (counted per element)
 from parts of the calculation:</p>
 <dl class="simple">
@@ -382,7 +386,7 @@ exchange the occupied QP energies are too high by 0.6 eV on average (up to
 that behaviour for comparison with old results.</p>
 </section>
 <section id="levels-outside-the-gw-window">
-<h3><a class="toc-backref" href="#id19" role="doc-backlink"><span class="section-number">5.2.4. </span>Levels outside the GW window</a><a class="headerlink" href="#levels-outside-the-gw-window" title="Link to this heading">¶</a></h3>
+<h3><a class="toc-backref" href="#id20" role="doc-backlink"><span class="section-number">5.2.4. </span>Levels outside the GW window</a><a class="headerlink" href="#levels-outside-the-gw-window" title="Link to this heading">¶</a></h3>
 <p>Levels in the RPA (or BSE) window but outside the GW window have no QP
 energy of their own. In evGW their energies in <span class="math notranslate nohighlight">\(G\)</span> and <span class="math notranslate nohighlight">\(W\)</span> are
 the DFT energies shifted according to <code class="docutils literal notranslate"><span class="pre">out_of_window_shift</span></code>:</p>
@@ -406,9 +410,9 @@ trend of the corrections near the edge.</p>
 </section>
 </section>
 <section id="the-correlation-self-energy">
-<span id="gwbse-sigma"></span><h2><a class="toc-backref" href="#id20" role="doc-backlink"><span class="section-number">5.3. </span>The correlation self-energy</a><a class="headerlink" href="#the-correlation-self-energy" title="Link to this heading">¶</a></h2>
+<span id="gwbse-sigma"></span><h2><a class="toc-backref" href="#id21" role="doc-backlink"><span class="section-number">5.3. </span>The correlation self-energy</a><a class="headerlink" href="#the-correlation-self-energy" title="Link to this heading">¶</a></h2>
 <section id="pole-structure">
-<h3><a class="toc-backref" href="#id21" role="doc-backlink"><span class="section-number">5.3.1. </span>Pole structure</a><a class="headerlink" href="#pole-structure" title="Link to this heading">¶</a></h3>
+<h3><a class="toc-backref" href="#id22" role="doc-backlink"><span class="section-number">5.3.1. </span>Pole structure</a><a class="headerlink" href="#pole-structure" title="Link to this heading">¶</a></h3>
 <p>All self-energy models used for the QP equation give the diagonal
 correlation self-energy of a level <span class="math notranslate nohighlight">\(n\)</span> as a sum over poles,</p>
 <div class="math notranslate nohighlight" id="equation-equ-gwbse-polesum">
@@ -426,7 +430,7 @@ excitation energy of the screening. This structure determines how the QP
 equation behaves (<a class="reference internal" href="#gwbse-qp"><span class="std std-ref">Solving the quasiparticle equation</span></a>).</p>
 </section>
 <section id="plasmon-pole-model-sigma-integrator-ppm-default">
-<h3><a class="toc-backref" href="#id22" role="doc-backlink"><span class="section-number">5.3.2. </span>Plasmon-pole model (<code class="docutils literal notranslate"><span class="pre">sigma_integrator=ppm</span></code>, default)</a><a class="headerlink" href="#plasmon-pole-model-sigma-integrator-ppm-default" title="Link to this heading">¶</a></h3>
+<h3><a class="toc-backref" href="#id23" role="doc-backlink"><span class="section-number">5.3.2. </span>Plasmon-pole model (<code class="docutils literal notranslate"><span class="pre">sigma_integrator=ppm</span></code>, default)</a><a class="headerlink" href="#plasmon-pole-model-sigma-integrator-ppm-default" title="Link to this heading">¶</a></h3>
 <p>The PPM represents the inverse dielectric matrix in the auxiliary basis by
 one pole per eigenmode, fitted at a real and an imaginary frequency in the
 spirit of <a class="reference internal" href="bibliography.html#godby-1989" id="id4"><span>[Godby:1989]</span></a>. The dielectric matrix is computed in the RPA at two
@@ -447,7 +451,7 @@ functions, 995 GW levels) it takes about 600 s per build on 28 cores, of a
 total of about 900 s.</p>
 </section>
 <section id="exact-rpa-screening-sigma-integrator-exact">
-<h3><a class="toc-backref" href="#id23" role="doc-backlink"><span class="section-number">5.3.3. </span>Exact RPA screening (<code class="docutils literal notranslate"><span class="pre">sigma_integrator=exact</span></code>)</a><a class="headerlink" href="#exact-rpa-screening-sigma-integrator-exact" title="Link to this heading">¶</a></h3>
+<h3><a class="toc-backref" href="#id24" role="doc-backlink"><span class="section-number">5.3.3. </span>Exact RPA screening (<code class="docutils literal notranslate"><span class="pre">sigma_integrator=exact</span></code>)</a><a class="headerlink" href="#exact-rpa-screening-sigma-integrator-exact" title="Link to this heading">¶</a></h3>
 <p>The poles of <span class="math notranslate nohighlight">\(W\)</span> are the RPA excitation energies, obtained from the
 symmetric pair eigenproblem</p>
 <div class="math notranslate nohighlight">
@@ -463,7 +467,7 @@ build); it limits the method to molecules of a few dozen atoms. In exchange
 there is no model error.</p>
 </section>
 <section id="contour-deformation-sigma-integrator-cda">
-<h3><a class="toc-backref" href="#id24" role="doc-backlink"><span class="section-number">5.3.4. </span>Contour deformation (<code class="docutils literal notranslate"><span class="pre">sigma_integrator=cda</span></code>)</a><a class="headerlink" href="#contour-deformation-sigma-integrator-cda" title="Link to this heading">¶</a></h3>
+<h3><a class="toc-backref" href="#id25" role="doc-backlink"><span class="section-number">5.3.4. </span>Contour deformation (<code class="docutils literal notranslate"><span class="pre">sigma_integrator=cda</span></code>)</a><a class="headerlink" href="#contour-deformation-sigma-integrator-cda" title="Link to this heading">¶</a></h3>
 <p>The frequency integral of <span class="math notranslate nohighlight">\(G W\)</span> is deformed into residues of the
 poles of <span class="math notranslate nohighlight">\(G\)</span> enclosed by the contour plus an integral along the
 imaginary axis, evaluated with a Gauss quadrature (<code class="docutils literal notranslate"><span class="pre">quadrature_scheme</span></code>,
@@ -472,7 +476,7 @@ and tail terms are computed once per screening build. CDA has no
 off-diagonal elements of <span class="math notranslate nohighlight">\(\Sigma\)</span>.</p>
 </section>
 <section id="batched-evaluation-and-far-pole-interpolation">
-<h3><a class="toc-backref" href="#id25" role="doc-backlink"><span class="section-number">5.3.5. </span>Batched evaluation and far-pole interpolation</a><a class="headerlink" href="#batched-evaluation-and-far-pole-interpolation" title="Link to this heading">¶</a></h3>
+<h3><a class="toc-backref" href="#id26" role="doc-backlink"><span class="section-number">5.3.5. </span>Batched evaluation and far-pole interpolation</a><a class="headerlink" href="#batched-evaluation-and-far-pole-interpolation" title="Link to this heading">¶</a></h3>
 <p>The QP search (next section) evaluates <span class="math notranslate nohighlight">\(\Sigma^\mathrm{c}_{nn}\)</span> of one
 level at many frequencies at once – the 60 or so points of the coarse scan
 of a window of <span class="math notranslate nohighlight">\(\pm0.75\)</span> Ha. For PPM and exact screening these batches
@@ -498,7 +502,7 @@ therefore differ at the <span class="math notranslate nohighlight">\(10^{-12}\)<
 depending on compiler and vectorisation.</p>
 </section>
 <section id="off-diagonal-elements">
-<h3><a class="toc-backref" href="#id26" role="doc-backlink"><span class="section-number">5.3.6. </span>Off-diagonal elements</a><a class="headerlink" href="#off-diagonal-elements" title="Link to this heading">¶</a></h3>
+<h3><a class="toc-backref" href="#id27" role="doc-backlink"><span class="section-number">5.3.6. </span>Off-diagonal elements</a><a class="headerlink" href="#off-diagonal-elements" title="Link to this heading">¶</a></h3>
 <p>The off-diagonal elements needed for <span class="math notranslate nohighlight">\(H^\mathrm{QP}\)</span> are
 evaluated as blocked matrix products for all pairs at once (PPM, exact).
 They are only needed for the diagonalised QP energies and for the BSE with
@@ -507,9 +511,9 @@ of the order of ten minutes with PPM.</p>
 </section>
 </section>
 <section id="solving-the-quasiparticle-equation">
-<span id="gwbse-qp"></span><h2><a class="toc-backref" href="#id27" role="doc-backlink"><span class="section-number">5.4. </span>Solving the quasiparticle equation</a><a class="headerlink" href="#solving-the-quasiparticle-equation" title="Link to this heading">¶</a></h2>
+<span id="gwbse-qp"></span><h2><a class="toc-backref" href="#id28" role="doc-backlink"><span class="section-number">5.4. </span>Solving the quasiparticle equation</a><a class="headerlink" href="#solving-the-quasiparticle-equation" title="Link to this heading">¶</a></h2>
 <section id="the-qp-equation-and-its-roots">
-<h3><a class="toc-backref" href="#id28" role="doc-backlink"><span class="section-number">5.4.1. </span>The QP equation and its roots</a><a class="headerlink" href="#the-qp-equation-and-its-roots" title="Link to this heading">¶</a></h3>
+<h3><a class="toc-backref" href="#id29" role="doc-backlink"><span class="section-number">5.4.1. </span>The QP equation and its roots</a><a class="headerlink" href="#the-qp-equation-and-its-roots" title="Link to this heading">¶</a></h3>
 <p>For each level <span class="math notranslate nohighlight">\(n\)</span> of the GW window the perturbative QP energy is a
 root of</p>
 <div class="math notranslate nohighlight" id="equation-equ-gwbse-qpfunc">
@@ -537,7 +541,7 @@ steep but finite rise through zero with <em>positive</em> slope. These crossings
 not QP solutions (they have <span class="math notranslate nohighlight">\(Z&lt;0\)</span>) and are rejected.</p>
 </section>
 <section id="qp-solver">
-<h3><a class="toc-backref" href="#id29" role="doc-backlink"><span class="section-number">5.4.2. </span><code class="docutils literal notranslate"><span class="pre">qp_solver</span></code></a><a class="headerlink" href="#qp-solver" title="Link to this heading">¶</a></h3>
+<h3><a class="toc-backref" href="#id30" role="doc-backlink"><span class="section-number">5.4.2. </span><code class="docutils literal notranslate"><span class="pre">qp_solver</span></code></a><a class="headerlink" href="#qp-solver" title="Link to this heading">¶</a></h3>
 <dl class="simple">
 <dt><code class="docutils literal notranslate"><span class="pre">grid</span></code> (default)</dt><dd><p>a search for sign changes of <span class="math notranslate nohighlight">\(f_n\)</span> over a window, refinement of the
 roots found, and selection of one of them; described in the following;</p>
@@ -553,7 +557,7 @@ and is mainly useful for well-behaved levels.</p>
 reported in the log.</p>
 </section>
 <section id="the-grid-search">
-<h3><a class="toc-backref" href="#id30" role="doc-backlink"><span class="section-number">5.4.3. </span>The grid search</a><a class="headerlink" href="#the-grid-search" title="Link to this heading">¶</a></h3>
+<h3><a class="toc-backref" href="#id31" role="doc-backlink"><span class="section-number">5.4.3. </span>The grid search</a><a class="headerlink" href="#the-grid-search" title="Link to this heading">¶</a></h3>
 <p>For each level the search covers the window
 <span class="math notranslate nohighlight">\([\omega_0-h, \omega_0+h]\)</span> around the current energy
 <span class="math notranslate nohighlight">\(\omega_0\)</span> (the DFT energy in the first iteration, the previous QP
@@ -581,7 +585,7 @@ window is scanned uniformly with spacing <code class="docutils literal notransla
 uses only this scan, <code class="docutils literal notranslate"><span class="pre">adaptive</span></code> only the adaptive one.</p>
 </section>
 <section id="refinement-and-acceptance">
-<h3><a class="toc-backref" href="#id31" role="doc-backlink"><span class="section-number">5.4.4. </span>Refinement and acceptance</a><a class="headerlink" href="#refinement-and-acceptance" title="Link to this heading">¶</a></h3>
+<h3><a class="toc-backref" href="#id32" role="doc-backlink"><span class="section-number">5.4.4. </span>Refinement and acceptance</a><a class="headerlink" href="#refinement-and-acceptance" title="Link to this heading">¶</a></h3>
 <p>Each sign-change interval is refined to a root by <code class="docutils literal notranslate"><span class="pre">qp_root_finder</span></code>:</p>
 <dl class="simple">
 <dt><code class="docutils literal notranslate"><span class="pre">brent</span></code> (default)</dt><dd><p>inverse quadratic interpolation with bisection as safeguard <a class="reference internal" href="bibliography.html#brent-1973" id="id6"><span>[Brent:1973]</span></a>;
@@ -608,7 +612,7 @@ case one member of a triply degenerate level ended on another root that
 way.)</p>
 </section>
 <section id="choosing-among-several-roots">
-<h3><a class="toc-backref" href="#id32" role="doc-backlink"><span class="section-number">5.4.5. </span>Choosing among several roots</a><a class="headerlink" href="#choosing-among-several-roots" title="Link to this heading">¶</a></h3>
+<h3><a class="toc-backref" href="#id33" role="doc-backlink"><span class="section-number">5.4.5. </span>Choosing among several roots</a><a class="headerlink" href="#choosing-among-several-roots" title="Link to this heading">¶</a></h3>
 <p>If several roots are accepted, one is chosen:</p>
 <ul class="simple">
 <li><p>by <strong>weight</strong> (first iteration, and always with
@@ -632,7 +636,7 @@ chosen one are listed at the end of the GW step as <em>competing roots</em>
 whose QP energy depends on the choice of rule.</p>
 </section>
 <section id="accuracy-of-the-roots-and-the-evgw-limit">
-<h3><a class="toc-backref" href="#id33" role="doc-backlink"><span class="section-number">5.4.6. </span>Accuracy of the roots and the evGW limit</a><a class="headerlink" href="#accuracy-of-the-roots-and-the-evgw-limit" title="Link to this heading">¶</a></h3>
+<h3><a class="toc-backref" href="#id34" role="doc-backlink"><span class="section-number">5.4.6. </span>Accuracy of the roots and the evGW limit</a><a class="headerlink" href="#accuracy-of-the-roots-and-the-evgw-limit" title="Link to this heading">¶</a></h3>
 <p>The roots are located to within about <span class="math notranslate nohighlight">\(Z\,\)</span> <code class="docutils literal notranslate"><span class="pre">qp_sc_limit</span></code>. This
 error enters the evGW residual (next section), so <code class="docutils literal notranslate"><span class="pre">qp_sc_limit</span></code> must be
 clearly smaller than the evGW limit <code class="docutils literal notranslate"><span class="pre">sc_limit</span></code>. With equal values (both
@@ -645,7 +649,7 @@ cost of the extra digit is small (QM9 molecule, exact <span class="math notransl
 step 6.5 s of 134 s).</p>
 </section>
 <section id="cost-of-the-qp-step">
-<h3><a class="toc-backref" href="#id34" role="doc-backlink"><span class="section-number">5.4.7. </span>Cost of the QP step</a><a class="headerlink" href="#cost-of-the-qp-step" title="Link to this heading">¶</a></h3>
+<h3><a class="toc-backref" href="#id35" role="doc-backlink"><span class="section-number">5.4.7. </span>Cost of the QP step</a><a class="headerlink" href="#cost-of-the-qp-step" title="Link to this heading">¶</a></h3>
 <p>Per level and iteration the grid search needs about 60 evaluations for the
 coarse scan (in one batch) and a few per refined root. The scan dominates.
 With the batched evaluation, the QP step is a minor part of the cost of an
@@ -656,14 +660,14 @@ total time.</p>
 </section>
 </section>
 <section id="eigenvalue-self-consistency-evgw">
-<span id="gwbse-evgw"></span><h2><a class="toc-backref" href="#id35" role="doc-backlink"><span class="section-number">5.5. </span>Eigenvalue self-consistency (evGW)</a><a class="headerlink" href="#eigenvalue-self-consistency-evgw" title="Link to this heading">¶</a></h2>
+<span id="gwbse-evgw"></span><h2><a class="toc-backref" href="#id36" role="doc-backlink"><span class="section-number">5.5. </span>Eigenvalue self-consistency (evGW)</a><a class="headerlink" href="#eigenvalue-self-consistency-evgw" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">mode=evGW</span></code> (default) replaces the orbital energies in <span class="math notranslate nohighlight">\(G\)</span> and
 <span class="math notranslate nohighlight">\(W\)</span> by the QP energies and iterates until they are consistent;
 <code class="docutils literal notranslate"><span class="pre">mode=G0W0</span></code> stops after the first QP solve. Only the energies are updated,
 the orbitals stay the DFT ones (for orbital self-consistency see
 <a class="reference internal" href="#gwbse-qsgw"><span class="std std-ref">Quasiparticle self-consistent GW (QSGW)</span></a>).</p>
 <section id="the-fixed-point-problem">
-<h3><a class="toc-backref" href="#id36" role="doc-backlink"><span class="section-number">5.5.1. </span>The fixed-point problem</a><a class="headerlink" href="#the-fixed-point-problem" title="Link to this heading">¶</a></h3>
+<h3><a class="toc-backref" href="#id37" role="doc-backlink"><span class="section-number">5.5.1. </span>The fixed-point problem</a><a class="headerlink" href="#the-fixed-point-problem" title="Link to this heading">¶</a></h3>
 <p>Write <span class="math notranslate nohighlight">\(\mathbf{E}\)</span> for the vector of energies of the GW window and
 <span class="math notranslate nohighlight">\(\mathbf{Q}(\mathbf{E}_G,\mathbf{E}_W)\)</span> for the QP energies obtained
 with the energies <span class="math notranslate nohighlight">\(\mathbf{E}_G\)</span> in <span class="math notranslate nohighlight">\(G\)</span> and <span class="math notranslate nohighlight">\(\mathbf{E}_W\)</span> in
@@ -677,7 +681,7 @@ dielectric matrices and the rotation of the integrals; exact: the RPA pair
 eigenproblem).</p>
 </section>
 <section id="convergence-criterion">
-<h3><a class="toc-backref" href="#id37" role="doc-backlink"><span class="section-number">5.5.2. </span>Convergence criterion</a><a class="headerlink" href="#convergence-criterion" title="Link to this heading">¶</a></h3>
+<h3><a class="toc-backref" href="#id38" role="doc-backlink"><span class="section-number">5.5.2. </span>Convergence criterion</a><a class="headerlink" href="#convergence-criterion" title="Link to this heading">¶</a></h3>
 <p>An iteration is judged by its <strong>QP residual</strong></p>
 <div class="math notranslate nohighlight">
 \[r = \max_n \left| Q_n - E_n^\mathrm{in}\right| ,\]</div>
@@ -695,7 +699,7 @@ creep towards their solution, levels that jump between two values, or core
 levels that change after every rebuild of <span class="math notranslate nohighlight">\(W\)</span>.</p>
 </section>
 <section id="mixing">
-<h3><a class="toc-backref" href="#id38" role="doc-backlink"><span class="section-number">5.5.3. </span>Mixing</a><a class="headerlink" href="#mixing" title="Link to this heading">¶</a></h3>
+<h3><a class="toc-backref" href="#id39" role="doc-backlink"><span class="section-number">5.5.3. </span>Mixing</a><a class="headerlink" href="#mixing" title="Link to this heading">¶</a></h3>
 <p>The input of the next iteration is obtained from the history of inputs and
 QP solutions by <code class="docutils literal notranslate"><span class="pre">mixing_order</span></code>:</p>
 <dl class="simple">
@@ -717,7 +721,7 @@ were clearly elsewhere. On a QM9 molecule histories of 3, 5 and 20 give
 identical results and iteration counts.</p>
 </section>
 <section id="adaptive-screening-update">
-<h3><a class="toc-backref" href="#id39" role="doc-backlink"><span class="section-number">5.5.4. </span>Adaptive screening update</a><a class="headerlink" href="#adaptive-screening-update" title="Link to this heading">¶</a></h3>
+<h3><a class="toc-backref" href="#id40" role="doc-backlink"><span class="section-number">5.5.4. </span>Adaptive screening update</a><a class="headerlink" href="#adaptive-screening-update" title="Link to this heading">¶</a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">screening_update</span></code> decides when <span class="math notranslate nohighlight">\(W\)</span> is rebuilt:</p>
 <dl class="simple">
 <dt><code class="docutils literal notranslate"><span class="pre">every</span></code></dt><dd><p>in every iteration (the classic scheme);</p>
@@ -758,7 +762,7 @@ nothing near the gap moved any more. <code class="docutils literal notranslate">
 remove such levels from the GW window.</p>
 </section>
 <section id="root-tracking-qp-root-tracking-optional">
-<h3><a class="toc-backref" href="#id40" role="doc-backlink"><span class="section-number">5.5.5. </span>Root tracking (<code class="docutils literal notranslate"><span class="pre">qp_root_tracking</span></code>, optional)</a><a class="headerlink" href="#root-tracking-qp-root-tracking-optional" title="Link to this heading">¶</a></h3>
+<h3><a class="toc-backref" href="#id41" role="doc-backlink"><span class="section-number">5.5.5. </span>Root tracking (<code class="docutils literal notranslate"><span class="pre">qp_root_tracking</span></code>, optional)</a><a class="headerlink" href="#root-tracking-qp-root-tracking-optional" title="Link to this heading">¶</a></h3>
 <p>With <code class="docutils literal notranslate"><span class="pre">qp_root_tracking=true</span></code> the QP search of a level after the first
 iteration covers only a window around its root of the previous iteration
 (four times its last change, between 0.01 and 0.1 Ha) and keeps the nearest
@@ -779,7 +783,7 @@ input, a function of the current energies only.</p>
 </section>
 </section>
 <section id="quasiparticle-self-consistent-gw-qsgw">
-<span id="gwbse-qsgw"></span><h2><a class="toc-backref" href="#id41" role="doc-backlink"><span class="section-number">5.6. </span>Quasiparticle self-consistent GW (QSGW)</a><a class="headerlink" href="#quasiparticle-self-consistent-gw-qsgw" title="Link to this heading">¶</a></h2>
+<span id="gwbse-qsgw"></span><h2><a class="toc-backref" href="#id42" role="doc-backlink"><span class="section-number">5.6. </span>Quasiparticle self-consistent GW (QSGW)</a><a class="headerlink" href="#quasiparticle-self-consistent-gw-qsgw" title="Link to this heading">¶</a></h2>
 <p>evGW updates only the energies; the orbitals stay those of the DFT start, and
 so does the dependence of the result on the functional. QSGW
 <a class="reference internal" href="bibliography.html#vanschilfgaarde-2006" id="id8"><span>[vanSchilfgaarde:2006]</span></a> also updates the orbitals: it replaces the
@@ -814,7 +818,7 @@ the default <code class="docutils literal notranslate"><span class="pre">eta</sp
 <code class="docutils literal notranslate"><span class="pre">qsgw_regularization=srg</span></code> did: poles of the open-shell
 <span class="math notranslate nohighlight">\(\Sigma_c\)</span> come close to QP energies.</p>
 <section id="the-qsgw-hamiltonian">
-<h3><a class="toc-backref" href="#id42" role="doc-backlink"><span class="section-number">5.6.1. </span>The QSGW Hamiltonian</a><a class="headerlink" href="#the-qsgw-hamiltonian" title="Link to this heading">¶</a></h3>
+<h3><a class="toc-backref" href="#id43" role="doc-backlink"><span class="section-number">5.6.1. </span>The QSGW Hamiltonian</a><a class="headerlink" href="#the-qsgw-hamiltonian" title="Link to this heading">¶</a></h3>
 <p>In the DFT orbitals of the GW window the QSGW Hamiltonian is</p>
 <div class="math notranslate nohighlight" id="equation-equ-gwbse-hqsgw">
 <span class="eqno">(5.3)<a class="headerlink" href="#equation-equ-gwbse-hqsgw" title="Link to this equation">¶</a></span>\[H^\mathrm{QSGW} = \operatorname{diag}(\varepsilon^\mathrm{DFT})
@@ -857,7 +861,7 @@ five Thole sites, depending on how far the starts are apart).</p></li>
 </ul>
 </section>
 <section id="the-loop">
-<h3><a class="toc-backref" href="#id43" role="doc-backlink"><span class="section-number">5.6.2. </span>The loop</a><a class="headerlink" href="#the-loop" title="Link to this heading">¶</a></h3>
+<h3><a class="toc-backref" href="#id44" role="doc-backlink"><span class="section-number">5.6.2. </span>The loop</a><a class="headerlink" href="#the-loop" title="Link to this heading">¶</a></h3>
 <p>Each iteration</p>
 <ol class="arabic simple">
 <li><p>rotates the three-centre integrals to the current QP orbitals (both
@@ -889,7 +893,7 @@ levels above keep their perturbative energies and DFT orbitals. The log
 reports the cut.</p>
 </section>
 <section id="the-static-self-energy-and-its-regularization">
-<span id="gwbse-qsgw-static"></span><h3><a class="toc-backref" href="#id44" role="doc-backlink"><span class="section-number">5.6.3. </span>The static self-energy and its regularization</a><a class="headerlink" href="#the-static-self-energy-and-its-regularization" title="Link to this heading">¶</a></h3>
+<span id="gwbse-qsgw-static"></span><h3><a class="toc-backref" href="#id45" role="doc-backlink"><span class="section-number">5.6.3. </span>The static self-energy and its regularization</a><a class="headerlink" href="#the-static-self-energy-and-its-regularization" title="Link to this heading">¶</a></h3>
 <p><span class="math notranslate nohighlight">\(\tilde\Sigma^\mathrm{c}\)</span> has to be static and Hermitian, but the
 correlation self-energy is neither. Off the diagonal it generalises the pole
 sum <a class="reference internal" href="#equation-equ-gwbse-polesum">Eq.5.1</a> to</p>
@@ -940,8 +944,8 @@ cases, with HOMO or LUMO up to 0.18 eV apart; 10–25 % of the runs do not
 converge in 100 iterations, and the others need 45–90. A start-dependent result is then not
 a property of the method but of the solution the run happened to find. Both
 regularizations remove this, at a price that differs:</p>
-<table class="docutils align-default" id="id12">
-<caption><span class="caption-number">Table 5.1 </span><span class="caption-text">QSGW of methane/3-21G in vacuum, exact <span class="math notranslate nohighlight">\(\Sigma\)</span> (eV)</span><a class="headerlink" href="#id12" title="Link to this table">¶</a></caption>
+<table class="docutils align-default" id="id13">
+<caption><span class="caption-number">Table 5.1 </span><span class="caption-text">QSGW of methane/3-21G in vacuum, exact <span class="math notranslate nohighlight">\(\Sigma\)</span> (eV)</span><a class="headerlink" href="#id13" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 30.0%" />
 <col style="width: 20.0%" />
@@ -1005,7 +1009,7 @@ comparison.</p>
 them with <code class="docutils literal notranslate"><span class="pre">--run_test=gw_test/&lt;name&gt;</span></code>.</p>
 </section>
 <section id="recommended-settings">
-<h3><a class="toc-backref" href="#id45" role="doc-backlink"><span class="section-number">5.6.4. </span>Recommended settings</a><a class="headerlink" href="#recommended-settings" title="Link to this heading">¶</a></h3>
+<h3><a class="toc-backref" href="#id46" role="doc-backlink"><span class="section-number">5.6.4. </span>Recommended settings</a><a class="headerlink" href="#recommended-settings" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Use <code class="docutils literal notranslate"><span class="pre">qsgw_regularization=srg</span></code> with the default <code class="docutils literal notranslate"><span class="pre">qsgw_srg_s=500</span></code>, and
 report <span class="math notranslate nohighlight">\(s\)</span> and the form. To quote a regularization uncertainty,
@@ -1029,8 +1033,8 @@ the default converges in 20.</p></li>
 with a small <code class="docutils literal notranslate"><span class="pre">mixing_alpha</span></code> shows whether the problem is the mixing or
 the fixed point.</p></li>
 </ul>
-<table class="docutils align-default" id="id13">
-<caption><span class="caption-number">Table 5.2 </span><span class="caption-text">QSGW options (<code class="docutils literal notranslate"><span class="pre">gwbse.gw</span></code>)</span><a class="headerlink" href="#id13" title="Link to this table">¶</a></caption>
+<table class="docutils align-default" id="id14">
+<caption><span class="caption-number">Table 5.2 </span><span class="caption-text">QSGW options (<code class="docutils literal notranslate"><span class="pre">gwbse.gw</span></code>)</span><a class="headerlink" href="#id14" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 30.0%" />
 <col style="width: 15.0%" />
@@ -1090,7 +1094,7 @@ perturbative correction (Ha)</p></td>
 </section>
 </section>
 <section id="levels-in-the-satellite-region">
-<span id="gwbse-satellites"></span><h2><a class="toc-backref" href="#id46" role="doc-backlink"><span class="section-number">5.7. </span>Levels in the satellite region</a><a class="headerlink" href="#levels-in-the-satellite-region" title="Link to this heading">¶</a></h2>
+<span id="gwbse-satellites"></span><h2><a class="toc-backref" href="#id47" role="doc-backlink"><span class="section-number">5.7. </span>Levels in the satellite region</a><a class="headerlink" href="#levels-in-the-satellite-region" title="Link to this heading">¶</a></h2>
 <p>Far enough above the gap (or below it, for deep occupied levels), the poles
 of <a class="reference internal" href="#equation-equ-gwbse-polesum">Eq.5.1</a> become dense and some carry large residues. A
 level there can have two or more roots of comparable weight, and the QP
@@ -1125,9 +1129,9 @@ window their energies follow <code class="docutils literal notranslate"><span cl
 lines and the competing-roots list identify them.</p>
 </section>
 <section id="bethe-salpeter-equation">
-<span id="gwbse-bse"></span><h2><a class="toc-backref" href="#id47" role="doc-backlink"><span class="section-number">5.8. </span>Bethe-Salpeter equation</a><a class="headerlink" href="#bethe-salpeter-equation" title="Link to this heading">¶</a></h2>
+<span id="gwbse-bse"></span><h2><a class="toc-backref" href="#id48" role="doc-backlink"><span class="section-number">5.8. </span>Bethe-Salpeter equation</a><a class="headerlink" href="#bethe-salpeter-equation" title="Link to this heading">¶</a></h2>
 <section id="hamiltonian-and-solvers">
-<h3><a class="toc-backref" href="#id48" role="doc-backlink"><span class="section-number">5.8.1. </span>Hamiltonian and solvers</a><a class="headerlink" href="#hamiltonian-and-solvers" title="Link to this heading">¶</a></h3>
+<h3><a class="toc-backref" href="#id49" role="doc-backlink"><span class="section-number">5.8.1. </span>Hamiltonian and solvers</a><a class="headerlink" href="#hamiltonian-and-solvers" title="Link to this heading">¶</a></h3>
 <p>The BSE is built in the product space of the BSE window, with the QP
 energies of the GW window (diagonal unless <code class="docutils literal notranslate"><span class="pre">use_Hqp_offdiag</span></code>), the exchange
 term with the bare Coulomb interaction and the direct term with the static
@@ -1145,7 +1149,7 @@ prints every Davidson iteration with the largest residual and the number of
 converged roots; the solver stops once the requested roots are converged.</p>
 </section>
 <section id="caches-for-the-direct-term">
-<h3><a class="toc-backref" href="#id49" role="doc-backlink"><span class="section-number">5.8.2. </span>Caches for the direct term</a><a class="headerlink" href="#caches-for-the-direct-term" title="Link to this heading">¶</a></h3>
+<h3><a class="toc-backref" href="#id50" role="doc-backlink"><span class="section-number">5.8.2. </span>Caches for the direct term</a><a class="headerlink" href="#caches-for-the-direct-term" title="Link to this heading">¶</a></h3>
 <p>The direct term needs <span class="math notranslate nohighlight">\(W(0)\)</span> between electron-electron and hole-hole
 products. It can be applied from the three-centre integrals in every Davidson
 iteration or from a precomputed matrix. The precomputed matrices are kept as
@@ -1156,7 +1160,7 @@ line); the log reports the decision, e.g. <code class="docutils literal notransl
 <span class="pre">triangle,</span> <span class="pre">0.0171</span> <span class="pre">GB</span> <span class="pre">each):</span> <span class="pre">Hd</span> <span class="pre">kept;</span> <span class="pre">Hd2</span> <span class="pre">kept</span></code>.</p>
 </section>
 <section id="dynamical-screening">
-<h3><a class="toc-backref" href="#id50" role="doc-backlink"><span class="section-number">5.8.3. </span>Dynamical screening</a><a class="headerlink" href="#dynamical-screening" title="Link to this heading">¶</a></h3>
+<h3><a class="toc-backref" href="#id51" role="doc-backlink"><span class="section-number">5.8.3. </span>Dynamical screening</a><a class="headerlink" href="#dynamical-screening" title="Link to this heading">¶</a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">dyn_screen_max_iter</span></code> &gt; 0 adds a perturbative correction for the frequency
 dependence of <span class="math notranslate nohighlight">\(W\)</span> to each BSE state, iterated to <code class="docutils literal notranslate"><span class="pre">dyn_screen_tol</span></code>.
 The corrected energies are printed after the static ones (in the order of the
@@ -1164,9 +1168,9 @@ static roots).</p>
 </section>
 </section>
 <section id="performance-and-memory">
-<h2><a class="toc-backref" href="#id51" role="doc-backlink"><span class="section-number">5.9. </span>Performance and memory</a><a class="headerlink" href="#performance-and-memory" title="Link to this heading">¶</a></h2>
+<h2><a class="toc-backref" href="#id52" role="doc-backlink"><span class="section-number">5.9. </span>Performance and memory</a><a class="headerlink" href="#performance-and-memory" title="Link to this heading">¶</a></h2>
 <section id="where-the-time-goes">
-<h3><a class="toc-backref" href="#id52" role="doc-backlink"><span class="section-number">5.9.1. </span>Where the time goes</a><a class="headerlink" href="#where-the-time-goes" title="Link to this heading">¶</a></h3>
+<h3><a class="toc-backref" href="#id53" role="doc-backlink"><span class="section-number">5.9.1. </span>Where the time goes</a><a class="headerlink" href="#where-the-time-goes" title="Link to this heading">¶</a></h3>
 <p>The log ends the GW step with a timing summary. Typical shares:</p>
 <ul class="simple">
 <li><p><strong>PPM, large system</strong> (D5M dimer, 995 GW levels, 11 builds): rotation of
@@ -1183,7 +1187,7 @@ peak on many threads; running several molecules in parallel with fewer
 threads each gives more molecules per hour than one molecule on all threads.</p>
 </section>
 <section id="memory">
-<h3><a class="toc-backref" href="#id53" role="doc-backlink"><span class="section-number">5.9.2. </span>Memory</a><a class="headerlink" href="#memory" title="Link to this heading">¶</a></h3>
+<h3><a class="toc-backref" href="#id54" role="doc-backlink"><span class="section-number">5.9.2. </span>Memory</a><a class="headerlink" href="#memory" title="Link to this heading">¶</a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">--memory</span></code> (GB) is the budget for choices that trade memory for speed
 (BSE caches, batch sizes); it does not limit what a calculation needs
 anyway. The log reports the resident and peak memory after the three-centre
@@ -1212,15 +1216,79 @@ occupied levels of the minority channel), one pass per channel. Not with
 the dynamical screening of the BSE, which needs the response at other
 frequencies.</p>
 </section>
+<section id="symmetry-labels">
+<h3><a class="toc-backref" href="#id55" role="doc-backlink"><span class="section-number">5.9.3. </span>Symmetry labels</a><a class="headerlink" href="#symmetry-labels" title="Link to this heading">¶</a></h3>
+<p>The log and the <code class="docutils literal notranslate"><span class="pre">_summary.xml</span></code> give the irreducible representation of
+every DFT orbital (<code class="docutils literal notranslate"><span class="pre">sym</span></code> attribute of the <code class="docutils literal notranslate"><span class="pre">level</span></code> entries) and of every
+BSE state (singlets, triplets and UKS excitons: <code class="docutils literal notranslate"><span class="pre">sym</span> <span class="pre">=</span> <span class="pre">...</span></code> at the end of
+the state line, <code class="docutils literal notranslate"><span class="pre">sym</span></code> in the summary). The labels belong to the largest
+subgroup of <span class="math notranslate nohighlight">\(D_{2h}\)</span> whose elements are the coordinate axes and planes
+of the input frame through the centre of nuclear charge (<code class="docutils literal notranslate"><span class="pre">C1</span></code>, <code class="docutils literal notranslate"><span class="pre">Cs</span></code>,
+<code class="docutils literal notranslate"><span class="pre">Ci</span></code>, <code class="docutils literal notranslate"><span class="pre">C2</span></code>, <code class="docutils literal notranslate"><span class="pre">C2v</span></code>, <code class="docutils literal notranslate"><span class="pre">C2h</span></code>, <code class="docutils literal notranslate"><span class="pre">D2</span></code>, <code class="docutils literal notranslate"><span class="pre">D2h</span></code>), as in most quantum
+chemistry codes. Higher symmetry is not detected: orient the molecule with
+its symmetry elements on the axes (linear molecules along <span class="math notranslate nohighlight">\(z\)</span>,
+planar <span class="math notranslate nohighlight">\(C_{2v}\)</span> molecules with the <span class="math notranslate nohighlight">\(C_2\)</span> axis along <span class="math notranslate nohighlight">\(z\)</span>).
+Names follow Mulliken’s convention with the <span class="math notranslate nohighlight">\(C_2\)</span> axis as <span class="math notranslate nohighlight">\(z\)</span>;
+if the only <span class="math notranslate nohighlight">\(C_2\)</span> axis is <span class="math notranslate nohighlight">\(x\)</span> or <span class="math notranslate nohighlight">\(y\)</span>, the axes are
+permuted cyclically for the names. Atoms count as equivalent within 0.005
+bohr.</p>
+<p>An operation maps each atomic orbital onto orbitals of the same shell of
+the image atom; the transformation of each shell is found from its values
+at a few probe points, and the representation of a set of orbitals
+<span class="math notranslate nohighlight">\(C\)</span> is the exact <span class="math notranslate nohighlight">\(D(R) = C^T S R C\)</span>. A BSE state transforms with
+<span class="math notranslate nohighlight">\(D_\mathrm{occ} \otimes D_\mathrm{virt}\)</span> of its window, times the
+character of the reference determinant (the product of the determinants
+of the occupied blocks) for open shells, so the label is that of the full
+state, as in the usual term symbols. Degenerate sets (orbitals within
+<span class="math notranslate nohighlight">\(10^{-5}\)</span> Ha, states within <span class="math notranslate nohighlight">\(2\times10^{-5}\)</span> Ha) are labelled
+together, e.g. <code class="docutils literal notranslate"><span class="pre">B1+B2</span></code> for a <span class="math notranslate nohighlight">\(\Pi\)</span> pair in <span class="math notranslate nohighlight">\(C_{2v}\)</span>. A <code class="docutils literal notranslate"><span class="pre">?</span></code>
+marks characters that are not close to <span class="math notranslate nohighlight">\(\pm 1\)</span>: a geometry that is
+only nearly symmetric, or a degenerate set cut by the BSE window.</p>
+<p>Linear radicals with a degenerate open shell (<span class="math notranslate nohighlight">\(^2\Pi\)</span>, e.g. OH, NO):
+the UKS determinant occupies some combination of the <span class="math notranslate nohighlight">\(\pi\)</span> pair and
+is symmetric only under the planes through the molecular axis turned by
+some angle. For an open shell along <span class="math notranslate nohighlight">\(z\)</span>, the planes are turned to the
+angle that makes the reference determinant symmetric. The UKS states are
+then components of the <span class="math notranslate nohighlight">\(C_{\infty v}\)</span> states (a <span class="math notranslate nohighlight">\(\Delta\)</span> state
+appears as separate <code class="docutils literal notranslate"><span class="pre">A1</span></code> and <code class="docutils literal notranslate"><span class="pre">A2</span></code> states, the second <span class="math notranslate nohighlight">\(\Pi\)</span>
+component as a low-lying <code class="docutils literal notranslate"><span class="pre">B1</span></code> or <code class="docutils literal notranslate"><span class="pre">B2</span></code> state).</p>
+</section>
+<section id="natural-transition-orbitals">
+<h3><a class="toc-backref" href="#id56" role="doc-backlink"><span class="section-number">5.9.4. </span>Natural transition orbitals</a><a class="headerlink" href="#natural-transition-orbitals" title="Link to this heading">¶</a></h3>
+<p>For every exciton (singlets, triplets, UKS excitons) the log lists the
+weights of its natural transition orbitals (NTOs): the singular value
+decomposition <span class="math notranslate nohighlight">\(T = U \,\mathrm{diag}(\sigma)\, V^T\)</span> of the excitation
+amplitudes <span class="math notranslate nohighlight">\(T_{vc}\)</span> of the BSE eigenvector <span class="math notranslate nohighlight">\(X\)</span>, normalized to 1
+(the de-excitation part <span class="math notranslate nohighlight">\(Y\)</span> of the full BSE is ignored, as in other
+codes), gives hole orbitals <span class="math notranslate nohighlight">\(C_v U\)</span> and particle orbitals <span class="math notranslate nohighlight">\(C_c V\)</span>
+with weights <span class="math notranslate nohighlight">\(\sigma^2\)</span> <a class="reference internal" href="bibliography.html#martin-2003" id="id12"><span>[Martin:2003]</span></a>. For UKS excitons the two spin
+channels are decomposed separately and the weights are normalized over both,
+e.g. <code class="docutils literal notranslate"><span class="pre">NTO</span> <span class="pre">weights:</span> <span class="pre">beta</span> <span class="pre">95.1%</span> <span class="pre">2.3%</span> <span class="pre">|</span> <span class="pre">alpha</span> <span class="pre">1.2%</span>&#160; <span class="pre">(PR</span> <span class="pre">1.11)</span></code>. PR is the
+participation ratio <span class="math notranslate nohighlight">\((\sum w)^2/\sum w^2\)</span>, the effective number of
+hole-particle pairs (1 for a single pair). The orbitals themselves are
+written by <code class="docutils literal notranslate"><span class="pre">xtp_tools</span> <span class="pre">-e</span> <span class="pre">orb2mol</span></code> with <code class="docutils literal notranslate"><span class="pre">nto=xu3</span></code> (or <code class="docutils literal notranslate"><span class="pre">s1</span></code>, <code class="docutils literal notranslate"><span class="pre">t2</span></code>) to
+<code class="docutils literal notranslate"><span class="pre">job_name_nto_XU3.molden</span></code>: per spin the hole (occupied) and particle
+(empty) NTOs, with the weight as orbital energy. For an unrestricted
+reference <code class="docutils literal notranslate"><span class="pre">orb2mol</span></code> now writes the alpha and beta orbitals with single
+occupations.</p>
+<p>Molden files are written in the standard sign convention of the spherical f
+and g functions (as read by Molden, PySCF, Jmol, …); <code class="docutils literal notranslate"><span class="pre">convention=orca</span></code>
+writes ORCA’s (<code class="docutils literal notranslate"><span class="pre">orca_2mkl</span></code>), which flips f(<span class="math notranslate nohighlight">\(m=\pm3\)</span>) and
+g(<span class="math notranslate nohighlight">\(m=\pm3,\pm4\)</span>). The convention is named in the title of the file.
+When reading (<code class="docutils literal notranslate"><span class="pre">mol2orb</span></code>, ORCA interface), the orbitals are checked for
+orthonormality with VOTCA’s overlap matrix: a file in the other convention
+is detected and read correctly (with a warning), and a file that fits
+neither (e.g. a different basis set) is rejected.</p>
+</section>
 <section id="platforms">
-<h3><a class="toc-backref" href="#id54" role="doc-backlink"><span class="section-number">5.9.3. </span>Platforms</a><a class="headerlink" href="#platforms" title="Link to this heading">¶</a></h3>
+<h3><a class="toc-backref" href="#id57" role="doc-backlink"><span class="section-number">5.9.5. </span>Platforms</a><a class="headerlink" href="#platforms" title="Link to this heading">¶</a></h3>
 <p>The dense linear algebra uses MKL where available (<code class="docutils literal notranslate"><span class="pre">dsyevd</span></code>, threaded
 <code class="docutils literal notranslate"><span class="pre">dsyrk</span></code>), Apple Accelerate’s LAPACK on macOS 13.3 and later, and Eigen
 otherwise; the log names the backend. CUDA support has been removed.</p>
 </section>
 </section>
 <section id="troubleshooting">
-<h2><a class="toc-backref" href="#id55" role="doc-backlink"><span class="section-number">5.10. </span>Troubleshooting</a><a class="headerlink" href="#troubleshooting" title="Link to this heading">¶</a></h2>
+<h2><a class="toc-backref" href="#id58" role="doc-backlink"><span class="section-number">5.10. </span>Troubleshooting</a><a class="headerlink" href="#troubleshooting" title="Link to this heading">¶</a></h2>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 30.0%" />
@@ -1281,7 +1349,7 @@ or to a level pulled across the gap (environment)</p></td>
 </tbody>
 </table>
 <section id="reproducing-results-of-older-versions">
-<h3><a class="toc-backref" href="#id56" role="doc-backlink"><span class="section-number">5.10.1. </span>Reproducing results of older versions</a><a class="headerlink" href="#reproducing-results-of-older-versions" title="Link to this heading">¶</a></h3>
+<h3><a class="toc-backref" href="#id59" role="doc-backlink"><span class="section-number">5.10.1. </span>Reproducing results of older versions</a><a class="headerlink" href="#reproducing-results-of-older-versions" title="Link to this heading">¶</a></h3>
 <p>The defaults changed in this version. To reproduce earlier numbers, set the
 previous values explicitly:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;</span><span class="n">gw</span><span class="o">&gt;</span>
@@ -1301,7 +1369,7 @@ core (the old frozen-core Σx was incomplete).</p>
 </section>
 </section>
 <section id="reference-evgw-and-qp-settings">
-<h2><a class="toc-backref" href="#id57" role="doc-backlink"><span class="section-number">5.11. </span>Reference: evGW and QP settings</a><a class="headerlink" href="#reference-evgw-and-qp-settings" title="Link to this heading">¶</a></h2>
+<h2><a class="toc-backref" href="#id60" role="doc-backlink"><span class="section-number">5.11. </span>Reference: evGW and QP settings</a><a class="headerlink" href="#reference-evgw-and-qp-settings" title="Link to this heading">¶</a></h2>
 <p>All in the <code class="docutils literal notranslate"><span class="pre">gw</span></code> subsection unless noted.</p>
 <table class="docutils align-default">
 <colgroup>

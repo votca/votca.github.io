@@ -425,7 +425,26 @@ The following table contains the defaults input options for the calculator, The 
 <td><p>forcing UKS path</p></td>
 <td><p>bool</p></td>
 </tr>
-<tr class="row-odd"><td><p>dftpackage.xtpdft.polarizability</p></td>
+<tr class="row-odd"><td><p>dftpackage.xtpdft.stability</p></td>
+<td><p>check</p></td>
+<td><div class="line-block">
+<div class="line">Internal stability of a converged open-shell UKS solution</div>
+<div class="line">(real orbital rotations): lowest eigenvalues of the orbital</div>
+<div class="line">Hessian. check: log them and warn if the solution is a</div>
+<div class="line">saddle point (a lower UKS solution exists); follow: in</div>
+<div class="line">that case rotate the orbitals along the instability and</div>
+<div class="line">restart the SCF from them (at most 3 times); none: skip.</div>
+<div class="line">Not with CDFT constraints</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">none</div>
+<div class="line">check</div>
+<div class="line">follow</div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><p>dftpackage.xtpdft.polarizability</p></td>
 <td><p>false</p></td>
 <td><div class="line-block">
 <div class="line">After the SCF, compute the static dipole polarizability</div>
@@ -437,7 +456,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>bool</p></td>
 </tr>
-<tr class="row-even"><td><p>dftpackage.xtpdft.compute_forces</p></td>
+<tr class="row-odd"><td><p>dftpackage.xtpdft.compute_forces</p></td>
 <td><p>false</p></td>
 <td><div class="line-block">
 <div class="line">Compute analytic ground-state DFT nuclear forces (RI,</div>
@@ -447,12 +466,12 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>bool</p></td>
 </tr>
-<tr class="row-odd"><td><p>dftpackage.xtpdft.cdft.enabled</p></td>
+<tr class="row-even"><td><p>dftpackage.xtpdft.cdft.enabled</p></td>
 <td><p>false</p></td>
 <td><p>Enable a CDFT charge constraint on this calculation</p></td>
 <td><p>bool</p></td>
 </tr>
-<tr class="row-even"><td><p>dftpackage.xtpdft.cdft.indices</p></td>
+<tr class="row-odd"><td><p>dftpackage.xtpdft.cdft.indices</p></td>
 <td></td>
 <td><div class="line-block">
 <div class="line">Indices (0-based) of the atoms in the constrained fragment,</div>
@@ -462,7 +481,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p>dftpackage.xtpdft.cdft.charge</p></td>
+<tr class="row-even"><td><p>dftpackage.xtpdft.cdft.charge</p></td>
 <td><p>0.0</p></td>
 <td><div class="line-block">
 <div class="line">Target charge of the fragment relative to the neutral</div>
@@ -472,7 +491,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>float</p></td>
 </tr>
-<tr class="row-even"><td><p>dftpackage.xtpdft.cdft.initial_lambda</p></td>
+<tr class="row-odd"><td><p>dftpackage.xtpdft.cdft.initial_lambda</p></td>
 <td><p>0.0</p></td>
 <td><div class="line-block">
 <div class="line">Initial guess for the Lagrange multiplier lambda, the</div>
@@ -481,7 +500,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>float</p></td>
 </tr>
-<tr class="row-odd"><td><p>dftpackage.xtpdft.cdft.population_tolerance</p></td>
+<tr class="row-even"><td><p>dftpackage.xtpdft.cdft.population_tolerance</p></td>
 <td><p>1e-4</p></td>
 <td><div class="line-block">
 <div class="line">Convergence criterion of the outer loop: maximum deviation</div>
@@ -490,7 +509,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-even"><td><p>dftpackage.xtpdft.cdft.max_iterations</p></td>
+<tr class="row-odd"><td><p>dftpackage.xtpdft.cdft.max_iterations</p></td>
 <td><p>50</p></td>
 <td><div class="line-block">
 <div class="line">Maximum number of outer (bisection) iterations, each a</div>
@@ -499,7 +518,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>int+</p></td>
 </tr>
-<tr class="row-odd"><td><p>dftpackage.xtpdft.cdft.guess_strategy</p></td>
+<tr class="row-even"><td><p>dftpackage.xtpdft.cdft.guess_strategy</p></td>
 <td><p>warmstart</p></td>
 <td><div class="line-block">
 <div class="line">Start guess of the inner SCF for each bisection trial</div>
@@ -515,12 +534,12 @@ The following table contains the defaults input options for the calculator, The 
 </div>
 </td>
 </tr>
-<tr class="row-even"><td><p>dftpackage.xtpdft.convergence.energy</p></td>
+<tr class="row-odd"><td><p>dftpackage.xtpdft.convergence.energy</p></td>
 <td><p>1E-7</p></td>
 <td><p>DeltaE at which calculation is converged</p></td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-odd"><td><p>dftpackage.xtpdft.convergence.method</p></td>
+<tr class="row-even"><td><p>dftpackage.xtpdft.convergence.method</p></td>
 <td><p>DIIS</p></td>
 <td><p>Main method to use for convergence accelertation</p></td>
 <td><div class="line-block">
@@ -529,22 +548,22 @@ The following table contains the defaults input options for the calculator, The 
 </div>
 </td>
 </tr>
-<tr class="row-even"><td><p>dftpackage.xtpdft.convergence.DIIS_start</p></td>
+<tr class="row-odd"><td><p>dftpackage.xtpdft.convergence.DIIS_start</p></td>
 <td><p>0.002</p></td>
 <td><p>DIIS error at which DIIS takes over</p></td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-odd"><td><p>dftpackage.xtpdft.convergence.ADIIS_start</p></td>
+<tr class="row-even"><td><p>dftpackage.xtpdft.convergence.ADIIS_start</p></td>
 <td><p>0.8</p></td>
 <td><p>DIIS error at which ADIIS takes over</p></td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-even"><td><p>dftpackage.xtpdft.convergence.DIIS_length</p></td>
+<tr class="row-odd"><td><p>dftpackage.xtpdft.convergence.DIIS_length</p></td>
 <td><p>20</p></td>
 <td><p>old hamiltonians to keep in history</p></td>
 <td><p>int+</p></td>
 </tr>
-<tr class="row-odd"><td><p>dftpackage.xtpdft.convergence.DIIS_maxout</p></td>
+<tr class="row-even"><td><p>dftpackage.xtpdft.convergence.DIIS_maxout</p></td>
 <td><p>false</p></td>
 <td><div class="line-block">
 <div class="line">if true remove the maximum element in the history if DIIS_length</div>
@@ -553,32 +572,32 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>bool</p></td>
 </tr>
-<tr class="row-even"><td><p>dftpackage.xtpdft.convergence.levelshift</p></td>
+<tr class="row-odd"><td><p>dftpackage.xtpdft.convergence.levelshift</p></td>
 <td><p>0.0</p></td>
 <td><p>levelshift to apply to hamiltonian</p></td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-odd"><td><p>dftpackage.xtpdft.convergence.levelshift_end</p></td>
+<tr class="row-even"><td><p>dftpackage.xtpdft.convergence.levelshift_end</p></td>
 <td><p>0.2</p></td>
 <td><p>DIIS error at levelshifting is disabled</p></td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-even"><td><p>dftpackage.xtpdft.convergence.max_iterations</p></td>
+<tr class="row-odd"><td><p>dftpackage.xtpdft.convergence.max_iterations</p></td>
 <td><p>100</p></td>
 <td><p>max iterations to use</p></td>
 <td><p>int+</p></td>
 </tr>
-<tr class="row-odd"><td><p>dftpackage.xtpdft.convergence.error</p></td>
+<tr class="row-even"><td><p>dftpackage.xtpdft.convergence.error</p></td>
 <td><p>1e-7</p></td>
 <td><p>convergence error</p></td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-even"><td><p>dftpackage.xtpdft.convergence.mixing</p></td>
+<tr class="row-odd"><td><p>dftpackage.xtpdft.convergence.mixing</p></td>
 <td><p>0.7</p></td>
 <td><p>mixing parameter for linear mixing of density matrices</p></td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-odd"><td><p>dftpackage.xtpdft.convergence.mixing_end</p></td>
+<tr class="row-even"><td><p>dftpackage.xtpdft.convergence.mixing_end</p></td>
 <td><p>0.8</p></td>
 <td><div class="line-block">
 <div class="line">DIIS error below which linear mixing is switched off.</div>
@@ -589,7 +608,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-even"><td><p>dftpackage.xtpdft.convergence.mixing_max</p></td>
+<tr class="row-odd"><td><p>dftpackage.xtpdft.convergence.mixing_max</p></td>
 <td><p>0.98</p></td>
 <td><div class="line-block">
 <div class="line">Upper limit to which the mixing parameter is raised linearly</div>
@@ -599,7 +618,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-odd"><td><p>dftpackage.xtpdft.convergence.energy_reset</p></td>
+<tr class="row-even"><td><p>dftpackage.xtpdft.convergence.energy_reset</p></td>
 <td><p>1.0</p></td>
 <td><div class="line-block">
 <div class="line">If the energy rises by more than this above the lowest</div>
@@ -610,7 +629,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-even"><td><p>dftpackage.xtpdft.convergence.second_order</p></td>
+<tr class="row-odd"><td><p>dftpackage.xtpdft.convergence.second_order</p></td>
 <td><p>auto</p></td>
 <td><div class="line-block">
 <div class="line">Second-order (trust-region augmented Hessian, TRAH) SCF</div>
@@ -631,7 +650,7 @@ The following table contains the defaults input options for the calculator, The 
 </div>
 </td>
 </tr>
-<tr class="row-odd"><td><p>dftpackage.xtpdft.convergence.davidson_max_iter</p></td>
+<tr class="row-even"><td><p>dftpackage.xtpdft.convergence.davidson_max_iter</p></td>
 <td><p>50</p></td>
 <td><div class="line-block">
 <div class="line">Maximum number of micro-iterations (Hessian products)</div>
@@ -640,7 +659,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>int+</p></td>
 </tr>
-<tr class="row-even"><td><p>method</p></td>
+<tr class="row-odd"><td><p>method</p></td>
 <td><p>analytic</p></td>
 <td><div class="line-block">
 <div class="line">analytic: coupled-perturbed Kohn-Sham (LDA, GGA, global</div>
@@ -653,7 +672,7 @@ The following table contains the defaults input options for the calculator, The 
 </div>
 </td>
 </tr>
-<tr class="row-odd"><td><p>tolerance</p></td>
+<tr class="row-even"><td><p>tolerance</p></td>
 <td><p>1e-7</p></td>
 <td><div class="line-block">
 <div class="line">analytic: relative residual of the coupled-perturbed equations</div>
@@ -662,7 +681,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-even"><td><p>step</p></td>
+<tr class="row-odd"><td><p>step</p></td>
 <td><p>1e-3</p></td>
 <td><div class="line-block">
 <div class="line">finite_differences: strength of each perturbation: Hirshfeld-localized</div>
@@ -671,7 +690,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-odd"><td><p>scf_error</p></td>
+<tr class="row-even"><td><p>scf_error</p></td>
 <td><p>1e-9</p></td>
 <td><div class="line-block">
 <div class="line">Every SCF is converged to at least this DIIS error (and</div>
@@ -682,7 +701,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-even"><td><p>inversion</p></td>
+<tr class="row-odd"><td><p>inversion</p></td>
 <td><p>true</p></td>
 <td><div class="line-block">
 <div class="line">If the geometry has an inversion centre (equivalent atoms</div>
@@ -692,7 +711,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>bool</p></td>
 </tr>
-<tr class="row-odd"><td><p>mpsfile</p></td>
+<tr class="row-even"><td><p>mpsfile</p></td>
 <td><p>OPTIONAL</p></td>
 <td><div class="line-block">
 <div class="line">Template .mps of the molecule with the permanent multipoles</div>
@@ -703,7 +722,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p>output</p></td>
+<tr class="row-odd"><td><p>output</p></td>
 <td><p>OPTIONAL</p></td>
 <td><div class="line-block">
 <div class="line">Output prefix: output.crm, output.xml (Pi, polarizabilities,</div>

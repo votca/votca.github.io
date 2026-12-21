@@ -1,0 +1,94 @@
+
+sigmamodels
+***********
+Diagonal correlation self-energy of a finished RKS G0W0/evGW run (orb + gw.sigma_dump) in several models of W: exact, diag (W diagonal in the plasmon-pole frame), ppm, gaussK (K poles per frame mode, Gauss rule of the spectral measure), fitK (K poles per frame mode interpolating eps^-1_ii on the imaginary axis)
+The following table contains the defaults input options for the calculator, The default `OPTIONAL` means this option is switched off, if no input is given. 
+`REQUIRED` arguments have to be specified, otherwise an error is thrown.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 20 15 15
+   :align: center
+
+   * - Property Name
+     - Default Value
+     - Description
+     - Valid Input
+   * - job_name
+     - system
+     - | Input file name without extension, also used for intermediate
+       | files
+     - 
+   * - orbfile
+     - OPTIONAL
+     - orb file of the run (default: job_name.orb)
+     - 
+   * - sigma_dump
+     - sigma_dump.h5
+     - gw.sigma_dump file of the run
+     - 
+   * - auxbasisset
+     - OPTIONAL
+     - auxiliary basis (default: the one stored in the orb file)
+     - 
+   * - output
+     - OPTIONAL
+     - HDF5 output (default: job_name_sigmamodels.h5)
+     - 
+   * - models
+     - exact,diag,ppm,fit2,fit3,diag+off3,fit2+off,fit3+off
+     - | comma-separated list: exact, diag, ppm, gaussK, fitK (K
+       | = number of poles per mode, e.g. gauss2, fit3); BASE+off
+       | adds the off-diagonal W_c in the frame, interpolated at
+       | the fitK frequencies with 2K shared poles (fitK+off, or
+       | diag+offK)
+     - 
+   * - occ_levels
+     - 5
+     - | occupied levels from the HOMO down (-1: all in the QP
+       | window)
+     - int
+   * - virt_levels
+     - 5
+     - virtual levels from the LUMO up (-1: all in the QP window)
+     - int
+   * - virt_emax
+     - 0
+     - | in addition: no virtual level more than this far above
+       | the DFT LUMO (eV); 0: off
+     - float+
+   * - qp_window
+     - 0.5
+     - | QP root search: +- this around the reference QP energy
+       | (Hartree)
+     - float+
+   * - qp_step
+     - 0.001
+     - grid step of the root search (Hartree)
+     - float+
+   * - write_modes
+     - false
+     - | write the RPA modes in the frame, c_is = phi_i^T Z_s (aux
+       | x modes), to /frame/modes_in_frame (float32), with g_energies
+       | and n_occ_rpa, and the frame integrals of the evaluated
+       | levels Mt_n = M_n phi to /level_integrals/level_N (float32),
+       | so that any frame model can be evaluated offline: W_c,ij(i
+       | nu) = -sum_s 4 c_is c_js Omega_s/(nu^2+Omega_s^2), Sigma_nn(w)
+       | = 1/2 sum_m,p (Mt_n,m A_p Mt_n,m^T) f(w - e_m -+ Omega_p)
+     - bool
+   * - curves
+     - true
+     - evaluate Sigma_c on the grid of the dump's sigma_c_curves
+     - bool
+   * - fit_nu
+     - 0.5
+     - | fitK: middle imaginary fit frequency (Hartree); fit1 uses
+       | it alone, as the PPM
+     - float+
+   * - fit_ratio
+     - 2.0
+     - | fitK: ratio of neighbouring fit frequencies nu_l = fit_nu
+       | * fit_ratio^(l-K), l = 1..2K-1
+     - float+
+.. note::
+   An *xml* file containing the defaults for the `sigmamodels` calculator can be created via `-p sigmamodels -o FILENAME` command line options `

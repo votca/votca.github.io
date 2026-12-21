@@ -199,6 +199,18 @@ The following table contains the defaults input options for the calculator, The 
      - false
      - forcing UKS path
      - bool
+   * - dftpackage.xtpdft.stability
+     - check
+     - | Internal stability of a converged open-shell UKS solution
+       | (real orbital rotations): lowest eigenvalues of the orbital
+       | Hessian. check: log them and warn if the solution is a
+       | saddle point (a lower UKS solution exists); follow: in
+       | that case rotate the orbitals along the instability and
+       | restart the SCF from them (at most 3 times); none: skip.
+       | Not with CDFT constraints
+     - | none
+       | check
+       | follow
    * - dftpackage.xtpdft.polarizability
      - false
      - | After the SCF, compute the static dipole polarizability

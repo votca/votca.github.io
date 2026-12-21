@@ -160,6 +160,38 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td></td>
 </tr>
+<tr class="row-odd"><td><p>convention</p></td>
+<td><p>standard</p></td>
+<td><div class="line-block">
+<div class="line">Sign convention of the f and g functions: standard (Molden,</div>
+<div class="line">PySCF, Jmol, …) or orca (as ORCA’s orca_2mkl). Written</div>
+<div class="line">to the title of the file, so that VOTCA reads it back</div>
+<div class="line">correctly</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">standard</div>
+<div class="line">orca</div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><p>nto</p></td>
+<td><p>none</p></td>
+<td><div class="line-block">
+<div class="line">Exciton (e.g. s1, t2, xu3) whose natural transition orbitals</div>
+<div class="line">are written to job_name_nto_STATE.molden instead of the</div>
+<div class="line">MOs: per spin the hole (occupied) and particle (empty)</div>
+<div class="line">NTOs with Ene = weight; none: the MOs (UKS: alpha and</div>
+<div class="line">beta)</div>
+</div>
+</td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>nto_min_weight</p></td>
+<td><p>0.01</p></td>
+<td><p>NTO pairs with a smaller weight are not written</p></td>
+<td><p>float+</p></td>
+</tr>
 </tbody>
 </table>
 <div class="admonition note">

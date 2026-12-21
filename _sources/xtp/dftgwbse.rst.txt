@@ -199,6 +199,18 @@ The following table contains the defaults input options for the calculator, The 
      - false
      - forcing UKS path
      - bool
+   * - dftpackage.xtpdft.stability
+     - check
+     - | Internal stability of a converged open-shell UKS solution
+       | (real orbital rotations): lowest eigenvalues of the orbital
+       | Hessian. check: log them and warn if the solution is a
+       | saddle point (a lower UKS solution exists); follow: in
+       | that case rotate the orbitals along the instability and
+       | restart the SCF from them (at most 3 times); none: skip.
+       | Not with CDFT constraints
+     - | none
+       | check
+       | follow
    * - dftpackage.xtpdft.polarizability
      - false
      - | After the SCF, compute the static dipole polarizability
@@ -451,8 +463,9 @@ The following table contains the defaults input options for the calculator, The 
        | all]
    * - gwbse.ranges
      - default
-     - | default: all levels in RPA, 1:2*HOMO in QP and all in
-       | BSE; other options: factor,explicit
+     - | default: all levels in RPA, levels 0 to 3*HOMO+1 (0-based)
+       | in GW and in BSE; full: all levels in RPA, GW and BSE;
+       | factor, explicit: see rpamax, qpmin, qpmax, bsemin, bsemax
      - | default
        | factor
        | explicit
@@ -584,10 +597,63 @@ The following table contains the defaults input options for the calculator, The 
      - float
    * - gwbse.gw.sigma_integrator
      - ppm
-     - self-energy correlation integration method
+     - | self-energy correlation integration method: ppm (plasmon-pole
+       | model), ppmk (multi-pole plasmon-pole model: K poles per
+       | mode of the plasmon-pole frame plus the coupling between
+       | modes, from eps at 2K imaginary frequencies), exact (full
+       | RPA pole sum), prpa (projected RPA: the RPA problem projected
+       | onto the resolvents at a few imaginary frequencies, built
+       | from eps(i nu) only; close to exact at a fraction of its
+       | cost and memory; RKS and UKS), cda (contour deformation)
      - | ppm
+       |  ppmk
        |  exact
+       |  prpa
        |  cda
+   * - gwbse.gw.ppmk.poles
+     - 3
+     - | K: poles per mode of the plasmon-pole frame, fitted to
+       | eps^-1(i nu) at 2K imaginary frequencies (0 and K-1 below,
+       | K above fit_nu)
+     - int+
+   * - gwbse.gw.ppmk.fit_nu
+     - 1.0
+     - middle imaginary frequency
+     - float+
+   * - gwbse.gw.ppmk.fit_ratio
+     - 2.0
+     - | ratio of neighbouring frequencies: nu_l = fit_nu * fit_ratio^(l
+       | - K), l = 1..2K-1
+     - float+
+   * - gwbse.gw.ppmk.coupling
+     - true
+     - | include the coupling between the modes (off-diagonal eps^-1
+       | in the frame, 2K shared poles); without it and with K
+       | = 1, fit_nu = 0.5 this is the plasmon-pole model
+     - bool
+   * - gwbse.gw.prpa.poles
+     - 3
+     - | K: the projection uses 2K imaginary frequencies (0 and
+       | K-1 below, K above fit_nu); W is exact at them. 3 is sub-0.1
+       | meV at the frontier and within a few meV over +-10 eV
+       | (acenes); 2 is about 1.5x cheaper with 0.1-0.3 meV frontier
+       | errors
+     - int+
+   * - gwbse.gw.prpa.fit_nu
+     - 1.0
+     - middle imaginary frequency
+     - float+
+   * - gwbse.gw.prpa.fit_ratio
+     - 2.0
+     - | ratio of neighbouring frequencies: nu_l = fit_nu * fit_ratio^(l
+       | - K), l = 1..2K-1
+     - float+
+   * - gwbse.gw.prpa.tol
+     - 1e-3
+     - | truncation of the projection subspace: singular values
+       | below tol times the largest are dropped (at least 1e-7,
+       | the resolution of the Gram matrix)
+     - float+
    * - gwbse.gw.eta
      - 1e-3
      - small parameter eta of the Green's function
@@ -859,7 +925,8 @@ The following table contains the defaults input options for the calculator, The 
    * - gwbse.gw.sigma_dump.levels_emax
      - 20
      - | pole spectra and imaginary-axis Sigma_c only for levels
-       | up to this energy above the DFT LUMO; 0 = all QP levels
+       | up to this energy above the LUMO (DFT, or QSGW for QSGW);
+       | 0 = all QP levels
      - float+
    * - gwbse.gw.sigma_dump.imag_points
      - 24
