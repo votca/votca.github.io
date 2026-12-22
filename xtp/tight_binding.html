@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>12. Tight-binding Hamiltonians and quantum dynamics &mdash; VOTCA 2026-dev documentation</title>
+  <title>13. Tight-binding Hamiltonians and quantum dynamics &mdash; VOTCA 2026-dev documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=73cce014" />
@@ -21,8 +21,8 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="13. Polarizable Ewald Embedding" href="ewald_embedding.html" />
-    <link rel="prev" title="11. Tight-binding Theory" href="tight_binding_theory.html" /> 
+    <link rel="next" title="14. Polarizable Ewald Embedding" href="ewald_embedding.html" />
+    <link rel="prev" title="12. Tight-binding Theory" href="tight_binding_theory.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -58,40 +58,41 @@
 <li class="toctree-l2"><a class="reference internal" href="implementation_notes.html">4. Implementation Notes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="gwbse_numerics.html">5. GW-BSE in Practice: Methods, Numerics and Settings</a></li>
 <li class="toctree-l2"><a class="reference internal" href="excited_state_gradients.html">6. Excited-State Gradients and Geometry Optimization</a></li>
-<li class="toctree-l2"><a class="reference internal" href="vibronic_spectra.html">7. Vibronic Spectra</a></li>
-<li class="toctree-l2"><a class="reference internal" href="transfer_theory.html">8. Charge and Energy Transfer Theory</a></li>
-<li class="toctree-l2"><a class="reference internal" href="transport_theory.html">9. Charge and Energy Transport Model</a></li>
-<li class="toctree-l2"><a class="reference internal" href="transport_simulations.html">10. Transport Simulations</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tight_binding_theory.html">11. Tight-binding Theory</a></li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">12. Tight-binding Hamiltonians and quantum dynamics</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#overview">12.1. Overview</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#input">12.2. Input</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#the-hamiltonian">12.3. The Hamiltonian</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#site-energies">12.3.1. Site energies</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#charge-transfer-states">12.3.2. Charge-transfer states</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#singlet-fission">12.3.3. Singlet fission</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#transition-dipoles-and-spectra">12.3.4. Transition dipoles and spectra</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tddft.html">7. Linear-Response TDDFT</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vibronic_spectra.html">8. Vibronic Spectra</a></li>
+<li class="toctree-l2"><a class="reference internal" href="transfer_theory.html">9. Charge and Energy Transfer Theory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="transport_theory.html">10. Charge and Energy Transport Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="transport_simulations.html">11. Transport Simulations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tight_binding_theory.html">12. Tight-binding Theory</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">13. Tight-binding Hamiltonians and quantum dynamics</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#overview">13.1. Overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#input">13.2. Input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#the-hamiltonian">13.3. The Hamiltonian</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#site-energies">13.3.1. Site energies</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#charge-transfer-states">13.3.2. Charge-transfer states</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#singlet-fission">13.3.3. Singlet fission</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#transition-dipoles-and-spectra">13.3.4. Transition dipoles and spectra</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="#eigenstates">12.4. Eigenstates</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#dynamics">12.5. Dynamics</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#initial-states">12.5.1. Initial states</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#propagators">12.5.2. Propagators</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#baths-and-fluctuations">12.5.3. Baths and fluctuations</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#observables">12.5.4. Observables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#eigenstates">13.4. Eigenstates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#dynamics">13.5. Dynamics</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#initial-states">13.5.1. Initial states</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#propagators">13.5.2. Propagators</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#baths-and-fluctuations">13.5.3. Baths and fluctuations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#observables">13.5.4. Observables</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="#output-file">12.6. Output file</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#limitations">12.7. Limitations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#output-file">13.6. Output file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#limitations">13.7. Limitations</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="ewald_embedding.html">13. Polarizable Ewald Embedding</a></li>
-<li class="toctree-l2"><a class="reference internal" href="polarizable_environment.html">14. Polarizable Environments: Thole and Charge-Response Models</a></li>
-<li class="toctree-l2"><a class="reference internal" href="embedded_gwbse.html">15. Embedded GW-BSE: Screening by a Polarizable Environment</a></li>
-<li class="toctree-l2"><a class="reference internal" href="pyxtp.html">16. XTP ASE Interface</a></li>
-<li class="toctree-l2"><a class="reference internal" href="workflows_and_calculators.html">17. Workflow and Calculator Structure</a></li>
-<li class="toctree-l2"><a class="reference internal" href="reference.html">18. Reference</a></li>
-<li class="toctree-l2"><a class="reference internal" href="bibliography.html">19. Bibliography</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ewald_embedding.html">14. Polarizable Ewald Embedding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="polarizable_environment.html">15. Polarizable Environments: Thole and Charge-Response Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="embedded_gwbse.html">16. Embedded GW-BSE: Screening by a Polarizable Environment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pyxtp.html">17. XTP ASE Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="workflows_and_calculators.html">18. Workflow and Calculator Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference.html">19. Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bibliography.html">20. Bibliography</a></li>
 <li class="toctree-l2"><a class="reference internal" href="XTP-MANUAL.html#citations">Citations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="XTP-MANUAL.html#development">Development</a></li>
 <li class="toctree-l2"><a class="reference internal" href="XTP-MANUAL.html#copyright">Copyright</a></li>
@@ -133,7 +134,7 @@
   <ul class="wy-breadcrumbs">
       <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="XTP-MANUAL.html">XTP Manual</a></li>
-      <li class="breadcrumb-item active"><span class="section-number">12. </span>Tight-binding Hamiltonians and quantum dynamics</li>
+      <li class="breadcrumb-item active"><span class="section-number">13. </span>Tight-binding Hamiltonians and quantum dynamics</li>
       <li class="wy-breadcrumbs-aside">
             <a href="../_sources/xtp/tight_binding.rst.txt" rel="nofollow"> View page source</a>
       </li>
@@ -144,7 +145,7 @@
            <div itemprop="articleBody">
              
   <section id="tight-binding-hamiltonians-and-quantum-dynamics">
-<span id="tight-binding"></span><h1><span class="section-number">12. </span>Tight-binding Hamiltonians and quantum dynamics<a class="headerlink" href="#tight-binding-hamiltonians-and-quantum-dynamics" title="Link to this heading">¶</a></h1>
+<span id="tight-binding"></span><h1><span class="section-number">13. </span>Tight-binding Hamiltonians and quantum dynamics<a class="headerlink" href="#tight-binding-hamiltonians-and-quantum-dynamics" title="Link to this heading">¶</a></h1>
 <p>The coupling calculators of VOTCA-XTP (<code class="docutils literal notranslate"><span class="pre">iqm</span></code> with <code class="docutils literal notranslate"><span class="pre">dftcoupling</span></code> for
 holes and electrons, <code class="docutils literal notranslate"><span class="pre">bsecoupling</span></code> for excitons) can write, for every
 pair of molecules, the full electronic Hamiltonian and overlap blocks of the
@@ -164,7 +165,7 @@ or as a thermal bath.</p>
 <code class="docutils literal notranslate"><span class="pre">scipy</span></code>, <code class="docutils literal notranslate"><span class="pre">lxml</span></code> and <code class="docutils literal notranslate"><span class="pre">h5py</span></code> are available. <code class="docutils literal notranslate"><span class="pre">xtp_tightbinding</span> <span class="pre">--help</span></code> lists all options (see also the
 <a class="reference internal" href="reference.html"><span class="doc">Reference</span></a>).</p>
 <section id="overview">
-<h2><span class="section-number">12.1. </span>Overview<a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
+<h2><span class="section-number">13.1. </span>Overview<a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Model (<code class="docutils literal notranslate"><span class="pre">--model</span></code>)</p></th>
@@ -209,7 +210,7 @@ dynamics) and, with <code class="docutils literal notranslate"><span class="pre"
 results.</p>
 </section>
 <section id="input">
-<h2><span class="section-number">12.2. </span>Input<a class="headerlink" href="#input" title="Link to this heading">¶</a></h2>
+<h2><span class="section-number">13.2. </span>Input<a class="headerlink" href="#input" title="Link to this heading">¶</a></h2>
 <p>The input is a VOTCA jobs file whose jobs hold the coupling output of one
 pair each, as written by <code class="docutils literal notranslate"><span class="pre">xtp_parallel</span> <span class="pre">-e</span> <span class="pre">iqm</span></code> (or by the <code class="docutils literal notranslate"><span class="pre">coupling</span></code> and
 <code class="docutils literal notranslate"><span class="pre">excitoncoupling</span></code> tools, wrapped into <code class="docutils literal notranslate"><span class="pre">&lt;job&gt;</span></code> entries with the two
@@ -242,7 +243,7 @@ states.</p>
 jobs file has no coupling.</p>
 </section>
 <section id="the-hamiltonian">
-<h2><span class="section-number">12.3. </span>The Hamiltonian<a class="headerlink" href="#the-hamiltonian" title="Link to this heading">¶</a></h2>
+<h2><span class="section-number">13.3. </span>The Hamiltonian<a class="headerlink" href="#the-hamiltonian" title="Link to this heading">¶</a></h2>
 <p>The basis consists of the states of all fragments, plus the CT (and TT)
 states of the pairs that keep them. Diagonal blocks are the site energies,
 off-diagonal blocks the pair blocks. The basis is not orthogonal: the
@@ -257,7 +258,7 @@ different nearest-neighbour couplings, small longer-range couplings and
 site-energy shifts. The input therefore always keeps <span class="math notranslate nohighlight">\(H\)</span> and
 <span class="math notranslate nohighlight">\(S\)</span> of every pair.</p>
 <section id="site-energies">
-<h3><span class="section-number">12.3.1. </span>Site energies<a class="headerlink" href="#site-energies" title="Link to this heading">¶</a></h3>
+<h3><span class="section-number">13.3.1. </span>Site energies<a class="headerlink" href="#site-energies" title="Link to this heading">¶</a></h3>
 <p>The site energies of the fragment states are the monomer energies of the
 coupling output (<code class="docutils literal notranslate"><span class="pre">--fe-energies</span> <span class="pre">monomer</span></code>, default) or the diagonal of the
 dimer-projected blocks averaged over all pairs of a fragment
@@ -279,7 +280,7 @@ E &lt;frag&gt; &lt;level&gt; &lt;eV&gt;        # transport model: electron level
 with a <em>higher</em> HOMO.</p>
 </section>
 <section id="charge-transfer-states">
-<h3><span class="section-number">12.3.2. </span>Charge-transfer states<a class="headerlink" href="#charge-transfer-states" title="Link to this heading">¶</a></h3>
+<h3><span class="section-number">13.3.2. </span>Charge-transfer states<a class="headerlink" href="#charge-transfer-states" title="Link to this heading">¶</a></h3>
 <p>For excitons, the CT states of a pair are either kept as basis states or
 folded into effective couplings between the FE states of the pair. For each
 pair the FE and CT states are Löwdin-orthogonalised and the effective
@@ -297,7 +298,7 @@ the CT states of all pairs; this is the safe choice when CT states are close
 to the FE states or when optical spectra matter.</p>
 </section>
 <section id="singlet-fission">
-<h3><span class="section-number">12.3.3. </span>Singlet fission<a class="headerlink" href="#singlet-fission" title="Link to this heading">¶</a></h3>
+<h3><span class="section-number">13.3.3. </span>Singlet fission<a class="headerlink" href="#singlet-fission" title="Link to this heading">¶</a></h3>
 <p>With <code class="docutils literal notranslate"><span class="pre">--sf</span></code> (singlet model, <code class="docutils literal notranslate"><span class="pre">output_tb_sf</span></code>) every pair gets a
 triplet-pair state <span class="math notranslate nohighlight">\(|T_1^A T_1^B\rangle\)</span> (singlet-coupled), with
 energy <span class="math notranslate nohighlight">\(E_{T_1}(A) + E_{T_1}(B)\)</span> (no binding; override with <code class="docutils literal notranslate"><span class="pre">TT</span></code>
@@ -315,7 +316,7 @@ channel. The population of separated triplets (two or more steps apart) is
 reported in the dynamics.</p>
 </section>
 <section id="transition-dipoles-and-spectra">
-<h3><span class="section-number">12.3.4. </span>Transition dipoles and spectra<a class="headerlink" href="#transition-dipoles-and-spectra" title="Link to this heading">¶</a></h3>
+<h3><span class="section-number">13.3.4. </span>Transition dipoles and spectra<a class="headerlink" href="#transition-dipoles-and-spectra" title="Link to this heading">¶</a></h3>
 <p>Fragment states carry the monomer transition dipoles, explicit CT states
 the dipoles of the projected CT states, and folded pairs add the
 first-order CT admixture to the dipoles of their FE (and TT) states, so that
@@ -325,7 +326,7 @@ broadened absorption spectrum are printed and written to the HDF5 file.</p>
 </section>
 </section>
 <section id="eigenstates">
-<h2><span class="section-number">12.4. </span>Eigenstates<a class="headerlink" href="#eigenstates" title="Link to this heading">¶</a></h2>
+<h2><span class="section-number">13.4. </span>Eigenstates<a class="headerlink" href="#eigenstates" title="Link to this heading">¶</a></h2>
 <p>All eigenstates are computed for small systems. <code class="docutils literal notranslate"><span class="pre">--n-states</span> <span class="pre">N</span></code> gives the
 lowest <span class="math notranslate nohighlight">\(N\)</span> (sparse solver), with <code class="docutils literal notranslate"><span class="pre">--highest</span></code> the highest (e.g. the
 top of a hole band). For each eigenstate the output lists its energy, the
@@ -335,11 +336,11 @@ basis state. For more than 12 fragments only the three largest fragment
 weights are printed; all weights are in the HDF5 file.</p>
 </section>
 <section id="dynamics">
-<h2><span class="section-number">12.5. </span>Dynamics<a class="headerlink" href="#dynamics" title="Link to this heading">¶</a></h2>
+<h2><span class="section-number">13.5. </span>Dynamics<a class="headerlink" href="#dynamics" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">--dynamics</span></code> propagates an initial state for <code class="docutils literal notranslate"><span class="pre">--t-max</span></code> fs and records
 the observables every <code class="docutils literal notranslate"><span class="pre">--dt</span></code> fs.</p>
 <section id="initial-states">
-<h3><span class="section-number">12.5.1. </span>Initial states<a class="headerlink" href="#initial-states" title="Link to this heading">¶</a></h3>
+<h3><span class="section-number">13.5.1. </span>Initial states<a class="headerlink" href="#initial-states" title="Link to this heading">¶</a></h3>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p><code class="docutils literal notranslate"><span class="pre">--init-state</span></code></p></th>
@@ -369,7 +370,7 @@ the observables every <code class="docutils literal notranslate"><span class="pr
 <p>Mixed initial states need the stochastic or the master-equation propagation.</p>
 </section>
 <section id="propagators">
-<h3><span class="section-number">12.5.2. </span>Propagators<a class="headerlink" href="#propagators" title="Link to this heading">¶</a></h3>
+<h3><span class="section-number">13.5.2. </span>Propagators<a class="headerlink" href="#propagators" title="Link to this heading">¶</a></h3>
 <dl>
 <dt><code class="docutils literal notranslate"><span class="pre">--propagation</span> <span class="pre">coherent</span></code></dt><dd><p>Unitary evolution under <span class="math notranslate nohighlight">\(\tilde H\)</span>, exact through its eigenbasis.
 No dephasing, no relaxation.</p>
@@ -422,7 +423,7 @@ effects (band narrowing) are not included.</p>
 </dd>
 </dl>
 <section id="choosing-a-propagator">
-<h4><span class="section-number">12.5.2.1. </span>Choosing a propagator<a class="headerlink" href="#choosing-a-propagator" title="Link to this heading">¶</a></h4>
+<h4><span class="section-number">13.5.2.1. </span>Choosing a propagator<a class="headerlink" href="#choosing-a-propagator" title="Link to this heading">¶</a></h4>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 60.0%" />
@@ -457,7 +458,7 @@ couplings)</p></td>
 </section>
 </section>
 <section id="baths-and-fluctuations">
-<h3><span class="section-number">12.5.3. </span>Baths and fluctuations<a class="headerlink" href="#baths-and-fluctuations" title="Link to this heading">¶</a></h3>
+<h3><span class="section-number">13.5.3. </span>Baths and fluctuations<a class="headerlink" href="#baths-and-fluctuations" title="Link to this heading">¶</a></h3>
 <p>Site-energy fluctuations act through independent baths <code class="docutils literal notranslate"><span class="pre">--bath</span></code>:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">state</span></code>: one bath per basis state (amplitude 1; a TT state
@@ -504,7 +505,7 @@ correlations of site energies and couplings along molecular dynamics,
 frozen-phonon estimates, literature values) is up to the user.</p>
 </section>
 <section id="observables">
-<h3><span class="section-number">12.5.4. </span>Observables<a class="headerlink" href="#observables" title="Link to this heading">¶</a></h3>
+<h3><span class="section-number">13.5.4. </span>Observables<a class="headerlink" href="#observables" title="Link to this heading">¶</a></h3>
 <p>For every output time: the populations of the fragments (Mulliken; CT and
 TT states count half to each molecule), purity <span class="math notranslate nohighlight">\(\mathrm{Tr}\rho^2\)</span>,
 von Neumann entropy, inverse participation ratio, with <code class="docutils literal notranslate"><span class="pre">--sf</span></code> the
@@ -534,7 +535,7 @@ excitation reaches the boundaries of the system.</p>
 </section>
 </section>
 <section id="output-file">
-<h2><span class="section-number">12.6. </span>Output file<a class="headerlink" href="#output-file" title="Link to this heading">¶</a></h2>
+<h2><span class="section-number">13.6. </span>Output file<a class="headerlink" href="#output-file" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">--output</span> <span class="pre">FILE.h5</span></code> writes</p>
 <table class="docutils align-default">
 <thead>
@@ -570,7 +571,7 @@ excitation reaches the boundaries of the system.</p>
 </table>
 </section>
 <section id="limitations">
-<h2><span class="section-number">12.7. </span>Limitations<a class="headerlink" href="#limitations" title="Link to this heading">¶</a></h2>
+<h2><span class="section-number">13.7. </span>Limitations<a class="headerlink" href="#limitations" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>Site energies and couplings are those of the coupling calculation (vacuum
 or the embedding used there); the environment enters only through the
@@ -594,8 +595,8 @@ practical up to about a thousand basis states.</p></li>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="tight_binding_theory.html" class="btn btn-neutral float-left" title="11. Tight-binding Theory" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="ewald_embedding.html" class="btn btn-neutral float-right" title="13. Polarizable Ewald Embedding" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="tight_binding_theory.html" class="btn btn-neutral float-left" title="12. Tight-binding Theory" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ewald_embedding.html" class="btn btn-neutral float-right" title="14. Polarizable Ewald Embedding" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

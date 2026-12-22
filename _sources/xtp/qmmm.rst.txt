@@ -55,6 +55,16 @@ The following table contains the defaults input options for the calculator, The 
        | with environment_screening, or (pqpaN, pqpbN) with their
        | relaxed density as xuN
      - 
+   * - regions.qmregion.excitations
+     - gwbse
+     - | method for the excited states (singlets sN, triplets tN,
+       | excitons xuN of an open-shell reference): gwbse or tddft
+       | (linear-response TDDFT on the DFT orbitals, options in
+       | tddft; no quasiparticle levels and no forces yet; relaxed
+       | densities as for GW-BSE, with the functional, grid and
+       | auxiliary basis of the ground state)
+     - | gwbse
+       | tddft
    * - regions.qmregion.gwbse.tasks
      - all
      - | tasks to do: all (GW + BSE), gw, and the BSE on the QP
@@ -625,6 +635,73 @@ The following table contains the defaults input options for the calculator, The 
      - REQUIRED
      - indices of atoms in this fragment, e.g. 1 3 13:17
      - 
+   * - regions.qmregion.tddft.nroots
+     - 10
+     - Number of excitations
+     - int+
+   * - regions.qmregion.tddft.tda
+     - false
+     - Tamm-Dancoff approximation instead of full linear response
+     - bool
+   * - regions.qmregion.tddft.spin
+     - singlets
+     - | Closed shells: singlets, triplets or both (ignored for
+       | unrestricted references)
+     - | singlets
+       | triplets
+       | both
+   * - regions.qmregion.tddft.vmin
+     - 0
+     - Lowest occupied orbital (0-based) in the excitation space
+     - int+
+   * - regions.qmregion.tddft.ignore_corelevels
+     - false
+     - | Frozen core: leave the core levels (counted as for gwbse.ignore_corelevels,
+       | from corelevels.xml; none with ECPs) out of the excitation
+       | space and the three-center integrals, which saves memory;
+       | vmin is raised to the number of core levels
+     - bool
+   * - regions.qmregion.tddft.cmax
+     - -1
+     - | Highest virtual orbital (0-based) in the excitation space;
+       | -1: all
+     - int
+   * - regions.qmregion.tddft.auxbasisset
+     - 
+     - | Auxiliary basis for the RI integrals; empty: that of the
+       | DFT run (or aux-basisset)
+     - 
+   * - regions.qmregion.tddft.integration_grid
+     - 
+     - | Grid for the xc kernel; empty: that of the DFT run (or
+       | medium)
+     - 
+   * - regions.qmregion.tddft.print_weight
+     - 0.1
+     - Print transitions with at least this weight
+     - float+
+   * - regions.qmregion.tddft.davidson.correction
+     - DPR
+     - Davidson correction method
+     - | DPR
+       | OLSEN
+   * - regions.qmregion.tddft.davidson.tolerance
+     - normal
+     - Numerical tolerance
+     - | loose
+       | normal
+       | strict
+       | lapack
+   * - regions.qmregion.tddft.davidson.update
+     - safe
+     - How large the search space
+     - | min
+       | safe
+       | max
+   * - regions.qmregion.tddft.davidson.maxiter
+     - 50
+     - Maximum iterations
+     - int+
    * - regions.qmregion.dftpackage.name
      - xtp
      - Name of the DFT package
@@ -1063,12 +1140,12 @@ The following table contains the defaults input options for the calculator, The 
        | ppm or exact, the response of the QP corrections; DFTEngine::RelaxedDensityMatrix)
        | where available -- BSE singlets/triplets, perturbative
        | QP levels, UKS excitons (xuN) and QP levels of one spin
-       | (pqpaN, pqpbN), xtp DFT package with an auxiliary basis,
-       | no ECP, no DFT-in-DFT, no QSGW, bse.use_Hqp_offdiag false
-       | -- and the unrelaxed one otherwise (logged); true: the
-       | relaxed one or an error; false: the unrelaxed one. Not
-       | used with environment_screening or environment_polarization
-       | ground (true is an error there)
+       | (pqpaN, pqpbN), TDDFT states (excitations tddft; DFTEngine::RelaxedDensityMatrixTDDFT),
+       | xtp DFT package with an auxiliary basis, no ECP, no DFT-in-DFT,
+       | no QSGW, bse.use_Hqp_offdiag false -- and the unrelaxed
+       | one otherwise (logged); true: the relaxed one or an error;
+       | false: the unrelaxed one. Not used with environment_screening
+       | or environment_polarization ground (true is an error there)
      - | auto
        | true
        | false

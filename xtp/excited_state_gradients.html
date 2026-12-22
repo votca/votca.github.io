@@ -21,7 +21,7 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="7. Vibronic Spectra" href="vibronic_spectra.html" />
+    <link rel="next" title="7. Linear-Response TDDFT" href="tddft.html" />
     <link rel="prev" title="5. GW-BSE in Practice: Methods, Numerics and Settings" href="gwbse_numerics.html" /> 
 </head>
 
@@ -83,19 +83,20 @@
 <li class="toctree-l3"><a class="reference internal" href="#limitations">6.11. Limitations</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="vibronic_spectra.html">7. Vibronic Spectra</a></li>
-<li class="toctree-l2"><a class="reference internal" href="transfer_theory.html">8. Charge and Energy Transfer Theory</a></li>
-<li class="toctree-l2"><a class="reference internal" href="transport_theory.html">9. Charge and Energy Transport Model</a></li>
-<li class="toctree-l2"><a class="reference internal" href="transport_simulations.html">10. Transport Simulations</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tight_binding_theory.html">11. Tight-binding Theory</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tight_binding.html">12. Tight-binding Hamiltonians and quantum dynamics</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ewald_embedding.html">13. Polarizable Ewald Embedding</a></li>
-<li class="toctree-l2"><a class="reference internal" href="polarizable_environment.html">14. Polarizable Environments: Thole and Charge-Response Models</a></li>
-<li class="toctree-l2"><a class="reference internal" href="embedded_gwbse.html">15. Embedded GW-BSE: Screening by a Polarizable Environment</a></li>
-<li class="toctree-l2"><a class="reference internal" href="pyxtp.html">16. XTP ASE Interface</a></li>
-<li class="toctree-l2"><a class="reference internal" href="workflows_and_calculators.html">17. Workflow and Calculator Structure</a></li>
-<li class="toctree-l2"><a class="reference internal" href="reference.html">18. Reference</a></li>
-<li class="toctree-l2"><a class="reference internal" href="bibliography.html">19. Bibliography</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tddft.html">7. Linear-Response TDDFT</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vibronic_spectra.html">8. Vibronic Spectra</a></li>
+<li class="toctree-l2"><a class="reference internal" href="transfer_theory.html">9. Charge and Energy Transfer Theory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="transport_theory.html">10. Charge and Energy Transport Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="transport_simulations.html">11. Transport Simulations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tight_binding_theory.html">12. Tight-binding Theory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tight_binding.html">13. Tight-binding Hamiltonians and quantum dynamics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ewald_embedding.html">14. Polarizable Ewald Embedding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="polarizable_environment.html">15. Polarizable Environments: Thole and Charge-Response Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="embedded_gwbse.html">16. Embedded GW-BSE: Screening by a Polarizable Environment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pyxtp.html">17. XTP ASE Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="workflows_and_calculators.html">18. Workflow and Calculator Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference.html">19. Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bibliography.html">20. Bibliography</a></li>
 <li class="toctree-l2"><a class="reference internal" href="XTP-MANUAL.html#citations">Citations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="XTP-MANUAL.html#development">Development</a></li>
 <li class="toctree-l2"><a class="reference internal" href="XTP-MANUAL.html#copyright">Copyright</a></li>
@@ -357,7 +358,8 @@ is computed from an earlier run.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">qmmm</span></code>: in the iterative scheme the polar regions are polarized by the
 relaxed density of the tracked state by default
 (<code class="docutils literal notranslate"><span class="pre">qmregion.relaxed_density</span> <span class="pre">auto</span></code>). This holds where it is available:
-BSE singlets and triplets and perturbative QP levels, the xtp DFT
+BSE singlets and triplets, perturbative QP levels and TDDFT states
+(<code class="docutils literal notranslate"><span class="pre">excitations</span> <span class="pre">tddft</span></code>, see <a class="reference internal" href="tddft.html"><span class="doc">Linear-Response TDDFT</span></a>), the xtp DFT
 package with an auxiliary basis, no ECP, no DFT-in-DFT, no QSGW, and
 <code class="docutils literal notranslate"><span class="pre">bse.use_Hqp_offdiag</span> <span class="pre">false</span></code>. Otherwise the unrelaxed density is used,
 and the log says why. <code class="docutils literal notranslate"><span class="pre">true</span></code> requires the relaxed density (an error
@@ -917,7 +919,7 @@ dynamical screening of the BSE kernel.</p></li>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="gwbse_numerics.html" class="btn btn-neutral float-left" title="5. GW-BSE in Practice: Methods, Numerics and Settings" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="vibronic_spectra.html" class="btn btn-neutral float-right" title="7. Vibronic Spectra" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="tddft.html" class="btn btn-neutral float-right" title="7. Linear-Response TDDFT" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

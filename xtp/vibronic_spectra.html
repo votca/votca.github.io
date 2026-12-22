@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>7. Vibronic Spectra &mdash; VOTCA 2026-dev documentation</title>
+  <title>8. Vibronic Spectra &mdash; VOTCA 2026-dev documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=73cce014" />
@@ -21,8 +21,8 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="8. Charge and Energy Transfer Theory" href="transfer_theory.html" />
-    <link rel="prev" title="6. Excited-State Gradients and Geometry Optimization" href="excited_state_gradients.html" /> 
+    <link rel="next" title="9. Charge and Energy Transfer Theory" href="transfer_theory.html" />
+    <link rel="prev" title="7. Linear-Response TDDFT" href="tddft.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -58,39 +58,40 @@
 <li class="toctree-l2"><a class="reference internal" href="implementation_notes.html">4. Implementation Notes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="gwbse_numerics.html">5. GW-BSE in Practice: Methods, Numerics and Settings</a></li>
 <li class="toctree-l2"><a class="reference internal" href="excited_state_gradients.html">6. Excited-State Gradients and Geometry Optimization</a></li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">7. Vibronic Spectra</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#overview">7.1. Overview</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#theory">7.2. Theory</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#couplings">7.2.1. Couplings</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#line-shape">7.2.2. Line shape</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#process-and-energy-axis">7.2.3. Process and energy axis</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#ensembles-and-spectra-of-several-levels">7.2.4. Ensembles and spectra of several levels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tddft.html">7. Linear-Response TDDFT</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">8. Vibronic Spectra</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#overview">8.1. Overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#theory">8.2. Theory</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#couplings">8.2.1. Couplings</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#line-shape">8.2.2. Line shape</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#process-and-energy-axis">8.2.3. Process and energy axis</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ensembles-and-spectra-of-several-levels">8.2.4. Ensembles and spectra of several levels</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="#step-by-step">7.3. Step by step</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#ground-state-geometry">7.3.1. 1. Ground-state geometry</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#hessian">7.3.2. 2. Hessian</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#gradients">7.3.3. 3. Gradients</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#couplings-and-spectra">7.3.4. 4. Couplings and spectra</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#figures">7.3.5. 5. Figures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#step-by-step">8.3. Step by step</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#ground-state-geometry">8.3.1. 1. Ground-state geometry</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#hessian">8.3.2. 2. Hessian</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#gradients">8.3.3. 3. Gradients</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#couplings-and-spectra">8.3.4. 4. Couplings and spectra</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#figures">8.3.5. 5. Figures</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="#validation">7.4. Validation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#limitations-and-good-practice">7.5. Limitations and good practice</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#validation">8.4. Validation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#limitations-and-good-practice">8.5. Limitations and good practice</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="transfer_theory.html">8. Charge and Energy Transfer Theory</a></li>
-<li class="toctree-l2"><a class="reference internal" href="transport_theory.html">9. Charge and Energy Transport Model</a></li>
-<li class="toctree-l2"><a class="reference internal" href="transport_simulations.html">10. Transport Simulations</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tight_binding_theory.html">11. Tight-binding Theory</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tight_binding.html">12. Tight-binding Hamiltonians and quantum dynamics</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ewald_embedding.html">13. Polarizable Ewald Embedding</a></li>
-<li class="toctree-l2"><a class="reference internal" href="polarizable_environment.html">14. Polarizable Environments: Thole and Charge-Response Models</a></li>
-<li class="toctree-l2"><a class="reference internal" href="embedded_gwbse.html">15. Embedded GW-BSE: Screening by a Polarizable Environment</a></li>
-<li class="toctree-l2"><a class="reference internal" href="pyxtp.html">16. XTP ASE Interface</a></li>
-<li class="toctree-l2"><a class="reference internal" href="workflows_and_calculators.html">17. Workflow and Calculator Structure</a></li>
-<li class="toctree-l2"><a class="reference internal" href="reference.html">18. Reference</a></li>
-<li class="toctree-l2"><a class="reference internal" href="bibliography.html">19. Bibliography</a></li>
+<li class="toctree-l2"><a class="reference internal" href="transfer_theory.html">9. Charge and Energy Transfer Theory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="transport_theory.html">10. Charge and Energy Transport Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="transport_simulations.html">11. Transport Simulations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tight_binding_theory.html">12. Tight-binding Theory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tight_binding.html">13. Tight-binding Hamiltonians and quantum dynamics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ewald_embedding.html">14. Polarizable Ewald Embedding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="polarizable_environment.html">15. Polarizable Environments: Thole and Charge-Response Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="embedded_gwbse.html">16. Embedded GW-BSE: Screening by a Polarizable Environment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pyxtp.html">17. XTP ASE Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="workflows_and_calculators.html">18. Workflow and Calculator Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference.html">19. Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bibliography.html">20. Bibliography</a></li>
 <li class="toctree-l2"><a class="reference internal" href="XTP-MANUAL.html#citations">Citations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="XTP-MANUAL.html#development">Development</a></li>
 <li class="toctree-l2"><a class="reference internal" href="XTP-MANUAL.html#copyright">Copyright</a></li>
@@ -132,7 +133,7 @@
   <ul class="wy-breadcrumbs">
       <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="XTP-MANUAL.html">XTP Manual</a></li>
-      <li class="breadcrumb-item active"><span class="section-number">7. </span>Vibronic Spectra</li>
+      <li class="breadcrumb-item active"><span class="section-number">8. </span>Vibronic Spectra</li>
       <li class="wy-breadcrumbs-aside">
             <a href="../_sources/xtp/vibronic_spectra.rst.txt" rel="nofollow"> View page source</a>
       </li>
@@ -143,7 +144,7 @@
            <div itemprop="articleBody">
              
   <section id="vibronic-spectra">
-<span id="id1"></span><h1><span class="section-number">7. </span>Vibronic Spectra<a class="headerlink" href="#vibronic-spectra" title="Link to this heading">¶</a></h1>
+<span id="id1"></span><h1><span class="section-number">8. </span>Vibronic Spectra<a class="headerlink" href="#vibronic-spectra" title="Link to this heading">¶</a></h1>
 <p>When an electron is removed from a molecule (photoemission, UPS), added to
 it (inverse photoemission, IPES) or excited (absorption), the nuclei respond
 to the new charge distribution. A spectrum therefore does not consist of
@@ -158,7 +159,7 @@ morphologies.</p>
 <a class="reference internal" href="../xtp-tutorials/VIBRONIC_SPECTRA.html"><span class="doc">Vibronic spectra from GW gradients</span></a> goes through all steps for
 formaldehyde.</p>
 <section id="overview">
-<h2><span class="section-number">7.1. </span>Overview<a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
+<h2><span class="section-number">8.1. </span>Overview<a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
 <p>A vibronic spectrum needs three ingredients, all at the minimum of the
 electronic ground state and with the same DFT settings:</p>
 <ul class="simple">
@@ -234,9 +235,9 @@ xtp_vibronic<span class="w"> </span>plot<span class="w"> </span>-s<span class="w
 <p><code class="docutils literal notranslate"><span class="pre">xtp_vibronic</span> <span class="pre">&lt;command&gt;</span> <span class="pre">--help</span></code> lists all options of a command.</p>
 </section>
 <section id="theory">
-<h2><span class="section-number">7.2. </span>Theory<a class="headerlink" href="#theory" title="Link to this heading">¶</a></h2>
+<h2><span class="section-number">8.2. </span>Theory<a class="headerlink" href="#theory" title="Link to this heading">¶</a></h2>
 <section id="couplings">
-<h3><span class="section-number">7.2.1. </span>Couplings<a class="headerlink" href="#couplings" title="Link to this heading">¶</a></h3>
+<h3><span class="section-number">8.2.1. </span>Couplings<a class="headerlink" href="#couplings" title="Link to this heading">¶</a></h3>
 <p>The model is that of displaced harmonic oscillators: the initial state (the
 neutral ground state) has the harmonic potential of its Hessian, and the
 final state (cation, anion or excited state) has the same frequencies and
@@ -268,7 +269,7 @@ conditions at the reference geometry): there are always <span class="math notran
 is needed to remove the rigid-body motions.</p>
 </section>
 <section id="line-shape">
-<h3><span class="section-number">7.2.2. </span>Line shape<a class="headerlink" href="#line-shape" title="Link to this heading">¶</a></h3>
+<h3><span class="section-number">8.2.2. </span>Line shape<a class="headerlink" href="#line-shape" title="Link to this heading">¶</a></h3>
 <p>The thermal line shape of the transition, with the initial state in thermal
 equilibrium at temperature <span class="math notranslate nohighlight">\(T\)</span>, is the Fourier transform of the
 generating function (Lax, Kubo),</p>
@@ -299,7 +300,7 @@ fast Fourier transform. A warning is printed if the time integral has not
 decayed on the grid (no broadening and no classical part).</p>
 </section>
 <section id="process-and-energy-axis">
-<h3><span class="section-number">7.2.3. </span>Process and energy axis<a class="headerlink" href="#process-and-energy-axis" title="Link to this heading">¶</a></h3>
+<h3><span class="section-number">8.2.3. </span>Process and energy axis<a class="headerlink" href="#process-and-energy-axis" title="Link to this heading">¶</a></h3>
 <p>Which side of <span class="math notranslate nohighlight">\(E_{00}\)</span> the progression lies on depends on the
 measurement and on the energy axis it is plotted on. <code class="docutils literal notranslate"><span class="pre">pyxtp.vibronic</span></code>
 names the physical process instead:</p>
@@ -344,7 +345,7 @@ level (inverse photoemission)</p></td>
 <p>For emission the modes should strictly be those of the excited state.</p>
 </section>
 <section id="ensembles-and-spectra-of-several-levels">
-<h3><span class="section-number">7.2.4. </span>Ensembles and spectra of several levels<a class="headerlink" href="#ensembles-and-spectra-of-several-levels" title="Link to this heading">¶</a></h3>
+<h3><span class="section-number">8.2.4. </span>Ensembles and spectra of several levels<a class="headerlink" href="#ensembles-and-spectra-of-several-levels" title="Link to this heading">¶</a></h3>
 <p>A spectrum of a film is the sum of the line shapes of all molecules, each
 placed at its own vertical energy <span class="math notranslate nohighlight">\(E_i\)</span> (e.g. QP or excitation
 energies from QM/MM):</p>
@@ -366,9 +367,9 @@ intensity.</p>
 </section>
 </section>
 <section id="step-by-step">
-<h2><span class="section-number">7.3. </span>Step by step<a class="headerlink" href="#step-by-step" title="Link to this heading">¶</a></h2>
+<h2><span class="section-number">8.3. </span>Step by step<a class="headerlink" href="#step-by-step" title="Link to this heading">¶</a></h2>
 <section id="ground-state-geometry">
-<h3><span class="section-number">7.3.1. </span>1. Ground-state geometry<a class="headerlink" href="#ground-state-geometry" title="Link to this heading">¶</a></h3>
+<h3><span class="section-number">8.3.1. </span>1. Ground-state geometry<a class="headerlink" href="#ground-state-geometry" title="Link to this heading">¶</a></h3>
 <p>The couplings are those at the ground-state minimum, so the geometry has to
 be optimized tightly with the same functional and basis set as the
 following steps, e.g. with analytic DFT forces through <a class="reference internal" href="pyxtp.html"><span class="doc">XTP ASE Interface</span></a> and
@@ -391,7 +392,7 @@ ASE:</p>
 PBE0). The residual forces of the minimum are reported in step 2.</p>
 </section>
 <section id="hessian">
-<h3><span class="section-number">7.3.2. </span>2. Hessian<a class="headerlink" href="#hessian" title="Link to this heading">¶</a></h3>
+<h3><span class="section-number">8.3.2. </span>2. Hessian<a class="headerlink" href="#hessian" title="Link to this heading">¶</a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">FiniteDifferenceHessian</span></code> differentiates analytic forces by central
 differences: every atom is displaced along <span class="math notranslate nohighlight">\(x\)</span>, <span class="math notranslate nohighlight">\(y\)</span> and
 <span class="math notranslate nohighlight">\(z\)</span> in both directions (<span class="math notranslate nohighlight">\(6N+1\)</span> calculations with the reference;
@@ -438,7 +439,7 @@ modes are left out of the couplings with a warning.</p></li>
 </ul>
 </section>
 <section id="gradients">
-<h3><span class="section-number">7.3.3. </span>3. Gradients<a class="headerlink" href="#gradients" title="Link to this heading">¶</a></h3>
+<h3><span class="section-number">8.3.3. </span>3. Gradients<a class="headerlink" href="#gradients" title="Link to this heading">¶</a></h3>
 <p>DFT and GW-BSE are run once at the minimum, with the gradients that are
 needed, using <code class="docutils literal notranslate"><span class="pre">dftgwbse</span></code> options:</p>
 <ul class="simple">
@@ -479,9 +480,9 @@ Gradients from other sources can be used as well: <code class="docutils literal 
 reads orb files, ORCA-style <code class="docutils literal notranslate"><span class="pre">.engrad</span></code> files and arrays in eV/Å.</p>
 </section>
 <section id="couplings-and-spectra">
-<h3><span class="section-number">7.3.4. </span>4. Couplings and spectra<a class="headerlink" href="#couplings-and-spectra" title="Link to this heading">¶</a></h3>
+<h3><span class="section-number">8.3.4. </span>4. Couplings and spectra<a class="headerlink" href="#couplings-and-spectra" title="Link to this heading">¶</a></h3>
 <section id="single-molecule">
-<h4><span class="section-number">7.3.4.1. </span>Single molecule<a class="headerlink" href="#single-molecule" title="Link to this heading">¶</a></h4>
+<h4><span class="section-number">8.3.4.1. </span>Single molecule<a class="headerlink" href="#single-molecule" title="Link to this heading">¶</a></h4>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pyxtp.vibronic</span><span class="w"> </span><span class="kn">import</span> <span class="n">NormalModes</span><span class="p">,</span> <span class="n">QPLevels</span><span class="p">,</span> <span class="n">level_spectrum</span>
 
 <span class="n">modes</span> <span class="o">=</span> <span class="n">NormalModes</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s1">&#39;modes.npz&#39;</span><span class="p">)</span>
@@ -520,7 +521,7 @@ instead of the gradient; the difference between the two routes measures
 anharmonicity and frequency changes.</p>
 </section>
 <section id="morphology">
-<h4><span class="section-number">7.3.4.2. </span>Morphology<a class="headerlink" href="#morphology" title="Link to this heading">¶</a></h4>
+<h4><span class="section-number">8.3.4.2. </span>Morphology<a class="headerlink" href="#morphology" title="Link to this heading">¶</a></h4>
 <p>Site energies are given per level, on the energy axis of the process:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">film</span> <span class="o">=</span> <span class="n">level_spectrum</span><span class="p">(</span><span class="n">modes</span><span class="p">,</span> <span class="n">levels</span><span class="p">,</span> <span class="s1">&#39;electron-addition&#39;</span><span class="p">,</span> <span class="n">temperature</span><span class="o">=</span><span class="mi">300</span><span class="p">,</span>
                       <span class="n">lambda_classical</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span>
@@ -542,7 +543,7 @@ of the nearest level that has them; <code class="docutils literal notranslate"><
 output file) say how every level was placed.</p>
 </section>
 <section id="parameters">
-<h4><span class="section-number">7.3.4.3. </span>Parameters<a class="headerlink" href="#parameters" title="Link to this heading">¶</a></h4>
+<h4><span class="section-number">8.3.4.3. </span>Parameters<a class="headerlink" href="#parameters" title="Link to this heading">¶</a></h4>
 <table class="docutils align-default">
 <tbody>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">temperature</span></code></p></td>
@@ -573,7 +574,7 @@ it can be changed without recomputing the spectrum.</p>
 </section>
 </section>
 <section id="figures">
-<h3><span class="section-number">7.3.5. </span>5. Figures<a class="headerlink" href="#figures" title="Link to this heading">¶</a></h3>
+<h3><span class="section-number">8.3.5. </span>5. Figures<a class="headerlink" href="#figures" title="Link to this heading">¶</a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">pyxtp.vibronic.plot</span></code> (needs <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code>) makes figures for
 publications: vector output, journal column widths (<code class="docutils literal notranslate"><span class="pre">SINGLE_COLUMN</span></code>
 3.375 in, <code class="docutils literal notranslate"><span class="pre">DOUBLE_COLUMN</span></code> 7 in), and colours that are distinguishable
@@ -606,7 +607,7 @@ per mode and the running sum.</p>
 </section>
 </section>
 <section id="validation">
-<h2><span class="section-number">7.4. </span>Validation<a class="headerlink" href="#validation" title="Link to this heading">¶</a></h2>
+<h2><span class="section-number">8.4. </span>Validation<a class="headerlink" href="#validation" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>Hessian: water, PBE0/def2-SVP, finite differences of xtp forces
 1642/3866/3966 cm<sup>-1</sup>, analytic Hessian of PySCF
@@ -621,7 +622,7 @@ temperature, normalization, mean and variance, detailed balance
 </ul>
 </section>
 <section id="limitations-and-good-practice">
-<h2><span class="section-number">7.5. </span>Limitations and good practice<a class="headerlink" href="#limitations-and-good-practice" title="Link to this heading">¶</a></h2>
+<h2><span class="section-number">8.5. </span>Limitations and good practice<a class="headerlink" href="#limitations-and-good-practice" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p><strong>Linear coupling only.</strong> The final state has the frequencies and modes
 of the initial state: no frequency changes, no Duschinsky rotation, and
@@ -651,8 +652,8 @@ window. For degenerate levels the gradient of their mean energy is used.</p></li
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="excited_state_gradients.html" class="btn btn-neutral float-left" title="6. Excited-State Gradients and Geometry Optimization" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="transfer_theory.html" class="btn btn-neutral float-right" title="8. Charge and Energy Transfer Theory" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="tddft.html" class="btn btn-neutral float-left" title="7. Linear-Response TDDFT" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="transfer_theory.html" class="btn btn-neutral float-right" title="9. Charge and Energy Transfer Theory" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

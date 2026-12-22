@@ -1,7 +1,7 @@
 
 spectrum
 ********
-Convolutes singlet spectrum with gaussian or lorentzian function
+Convolutes the singlet spectrum (or that of the excitations of an unrestricted reference) with gaussian or lorentzian functions
 The following table contains the defaults input options for the calculator, The default `OPTIONAL` means this option is switched off, if no input is given. 
 `REQUIRED` arguments have to be specified, otherwise an error is thrown.
 
@@ -60,5 +60,10 @@ The following table contains the defaults input options for the calculator, The 
      - 0.0
      - shift spectrum by amount of eV
      - float+
+   * - tddft
+     - false
+     - | Use the TDDFT excitations of the orb file (task tddft)
+       | instead of the BSE ones
+     - bool
 .. note::
    An *xml* file containing the defaults for the `spectrum` calculator can be created via `-p spectrum -o FILENAME` command line options `

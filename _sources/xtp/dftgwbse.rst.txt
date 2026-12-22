@@ -436,19 +436,89 @@ The following table contains the defaults input options for the calculator, The 
      - 
    * - tasks
      - input,dft,parse,gwbse
-     - | task to compute. gradients (alone): no DFT or GW-BSE run;
-       | the gradients requested with qp_gradients and/or excited_state_forces
-       | are computed from the data of an earlier run in job_name.orb
-       | (same options as that run) and added to the file; QP gradients
-       | of levels that are already stored are kept
+     - | task to compute. tddft: linear-response TDDFT on the DFT
+       | orbitals (before gwbse if both are given). gradients (alone):
+       | no DFT or GW-BSE run; the gradients requested with qp_gradients
+       | and/or excited_state_forces are computed from the data
+       | of an earlier run in job_name.orb (same options as that
+       | run) and added to the file; QP gradients of levels that
+       | are already stored are kept
      - | [guess
        | input
        | dft
        | parse
+       | tddft
        | gwbse
        | localize
        | dft_in_dft
        | gradients]
+   * - tddft.nroots
+     - 10
+     - Number of excitations
+     - int+
+   * - tddft.tda
+     - false
+     - Tamm-Dancoff approximation instead of full linear response
+     - bool
+   * - tddft.spin
+     - singlets
+     - | Closed shells: singlets, triplets or both (ignored for
+       | unrestricted references)
+     - | singlets
+       | triplets
+       | both
+   * - tddft.vmin
+     - 0
+     - Lowest occupied orbital (0-based) in the excitation space
+     - int+
+   * - tddft.ignore_corelevels
+     - false
+     - | Frozen core: leave the core levels (counted as for gwbse.ignore_corelevels,
+       | from corelevels.xml; none with ECPs) out of the excitation
+       | space and the three-center integrals, which saves memory;
+       | vmin is raised to the number of core levels
+     - bool
+   * - tddft.cmax
+     - -1
+     - | Highest virtual orbital (0-based) in the excitation space;
+       | -1: all
+     - int
+   * - tddft.auxbasisset
+     - 
+     - | Auxiliary basis for the RI integrals; empty: that of the
+       | DFT run (or aux-basisset)
+     - 
+   * - tddft.integration_grid
+     - 
+     - | Grid for the xc kernel; empty: that of the DFT run (or
+       | medium)
+     - 
+   * - tddft.print_weight
+     - 0.1
+     - Print transitions with at least this weight
+     - float+
+   * - tddft.davidson.correction
+     - DPR
+     - Davidson correction method
+     - | DPR
+       | OLSEN
+   * - tddft.davidson.tolerance
+     - normal
+     - Numerical tolerance
+     - | loose
+       | normal
+       | strict
+       | lapack
+   * - tddft.davidson.update
+     - safe
+     - How large the search space
+     - | min
+       | safe
+       | max
+   * - tddft.davidson.maxiter
+     - 50
+     - Maximum iterations
+     - int+
    * - gwbse.tasks
      - all
      - | tasks to do: all (GW + BSE), gw, and the BSE on the QP
