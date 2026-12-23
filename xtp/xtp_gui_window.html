@@ -1,0 +1,242 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>9. Window for inputs and results &mdash; VOTCA 2026-dev documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=73cce014" />
+
+  
+      <script src="../_static/documentation_options.js?v=4019ed8d"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+      <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="10. Charge and Energy Transfer Theory" href="transfer_theory.html" />
+    <link rel="prev" title="8. Vibronic Spectra" href="vibronic_spectra.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../_static/customLogo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../INSTALL.html">Installation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Manuals</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../csg/index.html">CSG Manual</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="XTP-MANUAL.html">XTP Manual</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="xtp_introduction.html">1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="elstruc_theory.html">2. Electronic Structure Theories</a></li>
+<li class="toctree-l2"><a class="reference internal" href="projection_embedding.html">3. Projection-Based Embedding (DFT-in-DFT)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="implementation_notes.html">4. Implementation Notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gwbse_numerics.html">5. GW-BSE in Practice: Methods, Numerics and Settings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="excited_state_gradients.html">6. Excited-State Gradients and Geometry Optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tddft.html">7. Linear-Response TDDFT</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vibronic_spectra.html">8. Vibronic Spectra</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">9. Window for inputs and results</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#results">9.1. Results</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#input">9.2. Input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#from-python">9.3. From Python</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="transfer_theory.html">10. Charge and Energy Transfer Theory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="transport_theory.html">11. Charge and Energy Transport Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="transport_simulations.html">12. Transport Simulations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tight_binding_theory.html">13. Tight-binding Theory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tight_binding.html">14. Tight-binding Hamiltonians and quantum dynamics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ewald_embedding.html">15. Polarizable Ewald Embedding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="polarizable_environment.html">16. Polarizable Environments: Thole and Charge-Response Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="embedded_gwbse.html">17. Embedded GW-BSE: Screening by a Polarizable Environment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pyxtp.html">18. XTP ASE Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="workflows_and_calculators.html">19. Workflow and Calculator Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference.html">20. Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bibliography.html">21. Bibliography</a></li>
+<li class="toctree-l2"><a class="reference internal" href="XTP-MANUAL.html#citations">Citations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="XTP-MANUAL.html#development">Development</a></li>
+<li class="toctree-l2"><a class="reference internal" href="XTP-MANUAL.html#copyright">Copyright</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../xtp-tutorials/XTP-TUTORIAL.html">XTP Tutorials</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../DEVELOPERS_GUIDE.html">Developer and Contributor Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../VOTCA_LANGUAGE_GUIDE.html">VOTCA Internal Contributor Language Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Architecture.html">The architecture of VOTCA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Architecture.html">Architecture of votca-xtp</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../CODE_OF_CONDUCT.html">Code of Conduct</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../websiteAndDocumentation.html">Website and Documentation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Community</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference external" href="https://github.com/votca">GitHub</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://twitter.com/votca_software">Twitter</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://groups.google.com/g/votca">Forum</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">VOTCA</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="XTP-MANUAL.html">XTP Manual</a></li>
+      <li class="breadcrumb-item active"><span class="section-number">9. </span>Window for inputs and results</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/xtp/xtp_gui_window.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="window-for-inputs-and-results">
+<h1><span class="section-number">9. </span>Window for inputs and results<a class="headerlink" href="#window-for-inputs-and-results" title="Link to this heading">¶</a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">xtp_gui</span></code> opens a window with two parts: <em>Results</em> shows the content of
+<code class="docutils literal notranslate"><span class="pre">.orb</span></code> files, <em>Input</em> writes the options file of a <code class="docutils literal notranslate"><span class="pre">dftgwbse</span></code> run. It does
+not start calculations.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ xtp_gui                                   # empty window
+$ xtp_gui g0w0/molecule.orb qsgw/molecule.orb   # results, several files
+$ xtp_gui molecule.xyz                      # input for a molecule
+$ xtp_gui --text molecule.orb               # tables in the terminal
+</pre></div>
+</div>
+<p>It is installed with <code class="docutils literal notranslate"><span class="pre">pyxtp</span></code> (see <a class="reference internal" href="pyxtp.html"><span class="doc">XTP ASE Interface</span></a>) and needs some more Python
+modules, except with <code class="docutils literal notranslate"><span class="pre">--text</span></code>. CMake reports whether they are there but does
+not install them:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ python -m pip install PySide6-Essentials pyvista pyvistaqt matplotlib scipy
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">.orb</span></code> file contains the basis set, so it can be copied from the computer
+of the calculation and opened elsewhere. Symmetry labels are taken from
+<code class="docutils literal notranslate"><span class="pre">&lt;job_name&gt;_summary.xml</span></code> if it is in the same directory.</p>
+<section id="results">
+<h2><span class="section-number">9.1. </span>Results<a class="headerlink" href="#results" title="Link to this heading">¶</a></h2>
+<p><em>Excitations</em> lists the GW-BSE or TDDFT states with energy, oscillator
+strength, <span class="math notranslate nohighlight">\(\langle S^2\rangle\)</span> (open shells) and main transition. A
+selected state is shown in 3D as pair of natural transition orbitals, as
+difference density or as hole and electron density; these densities are
+unrelaxed. The orbitals of a single transition are shown by selecting it in the
+list below. <em>Levels</em> shows Kohn-Sham and quasiparticle energies and their
+orbitals.</p>
+<p>The surfaces enclose a given share of the density (of the absolute value, for
+densities with two signs) instead of having a fixed isovalue, so that compact
+and diffuse orbitals are both visible. The isovalue is given below the view.</p>
+<p><em>Compare</em> pairs the states of all open files with those of a reference. The
+pairing maximises the overlap of the excitation amplitudes</p>
+<div class="math notranslate nohighlight">
+\[\left| \sum_{\sigma v c} X^{(1)}_{\sigma v c}
+\left( U^\sigma_\text{occ} X^{(2)}_\sigma
+(U^\sigma_\text{virt})^T \right)_{vc} \right| ,
+\qquad U^\sigma = (C^{(1)}_\sigma)^T S\, C^{(2)}_\sigma ,\]</div>
+<p>with the orbital overlaps <span class="math notranslate nohighlight">\(U\)</span> between the two calculations. The method,
+the basis set and, if the molecule keeps its orientation, the geometry may
+differ. States without a counterpart of an overlap of at least 0.5 are left
+unpaired. Mixing between degenerate states lowers the overlaps.</p>
+<p>Images, cube files and tables (csv) are saved from the <em>File</em> menu.</p>
+</section>
+<section id="input">
+<h2><span class="section-number">9.2. </span>Input<a class="headerlink" href="#input" title="Link to this heading">¶</a></h2>
+<p><em>Calculation</em> has the common settings, <em>All options</em> all options of
+<code class="docutils literal notranslate"><span class="pre">dftgwbse</span></code> with their descriptions and defaults, taken from the option files
+in <span class="target" id="index-0"></span><code class="xref std std-envvar docutils literal notranslate"><span class="pre">VOTCASHARE</span></code>. Charge and multiplicity, the values of the options and
+the elements covered by the basis sets are checked. <em>Write input</em> saves
+<code class="docutils literal notranslate"><span class="pre">options.xml</span></code> and <code class="docutils literal notranslate"><span class="pre">&lt;job_name&gt;.xyz</span></code>; only options that differ from their
+default (and the main settings) are written. An existing options file can be
+loaded and changed.</p>
+</section>
+<section id="from-python">
+<h2><span class="section-number">9.3. </span>From Python<a class="headerlink" href="#from-python" title="Link to this heading">¶</a></h2>
+<p>The window uses two modules that work without it:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pyxtp.results</span><span class="w"> </span><span class="kn">import</span> <span class="n">OrbFile</span><span class="p">,</span> <span class="n">pair_states</span>
+
+<span class="n">g0w0</span><span class="p">,</span> <span class="n">qsgw</span> <span class="o">=</span> <span class="n">OrbFile</span><span class="p">(</span><span class="s2">&quot;g0w0/molecule.orb&quot;</span><span class="p">),</span> <span class="n">OrbFile</span><span class="p">(</span><span class="s2">&quot;qsgw/molecule.orb&quot;</span><span class="p">)</span>
+<span class="n">states</span> <span class="o">=</span> <span class="n">qsgw</span><span class="o">.</span><span class="n">states</span><span class="p">[</span><span class="s2">&quot;bse_uks&quot;</span><span class="p">]</span>     <span class="c1"># or bse_singlet, tddft_uks, ...</span>
+<span class="n">states</span><span class="o">.</span><span class="n">energies</span><span class="p">,</span> <span class="n">states</span><span class="o">.</span><span class="n">oscillator_strengths</span><span class="p">,</span> <span class="n">states</span><span class="o">.</span><span class="n">s2</span>
+<span class="n">states</span><span class="o">.</span><span class="n">transitions</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>               <span class="c1"># of the first state</span>
+<span class="k">for</span> <span class="n">pair</span> <span class="ow">in</span> <span class="n">pair_states</span><span class="p">(</span><span class="n">g0w0</span><span class="o">.</span><span class="n">states</span><span class="p">[</span><span class="s2">&quot;bse_uks&quot;</span><span class="p">],</span> <span class="n">states</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">pair</span><span class="o">.</span><span class="n">first</span><span class="p">,</span> <span class="n">pair</span><span class="o">.</span><span class="n">second</span><span class="p">,</span> <span class="n">pair</span><span class="o">.</span><span class="n">overlap</span><span class="p">)</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyxtp.inputs</span><span class="w"> </span><span class="kn">import</span> <span class="n">InputModel</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">InputModel</span><span class="p">()</span>
+<span class="n">model</span><span class="o">.</span><span class="n">apply_method</span><span class="p">(</span><span class="n">tddft</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">gw</span><span class="o">=</span><span class="s2">&quot;QSGW&quot;</span><span class="p">)</span>
+<span class="n">model</span><span class="p">[</span><span class="s2">&quot;dftpackage.basisset&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;def2-tzvp&quot;</span>
+<span class="n">model</span><span class="p">[</span><span class="s2">&quot;dftpackage.auxbasisset&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;aux-def2-tzvp&quot;</span>
+<span class="n">model</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">&quot;options.xml&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="vibronic_spectra.html" class="btn btn-neutral float-left" title="8. Vibronic Spectra" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="transfer_theory.html" class="btn btn-neutral float-right" title="10. Charge and Energy Transfer Theory" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2009-2026, VOTCA Development Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
