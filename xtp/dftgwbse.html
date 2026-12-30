@@ -1206,7 +1206,18 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>bool</p></td>
 </tr>
-<tr class="row-odd"><td><p>gwbse.gw.prpa.poles</p></td>
+<tr class="row-odd"><td><p>gwbse.gw.residue_block_size</p></td>
+<td><p>0</p></td>
+<td><div class="line-block">
+<div class="line">Exact and projected RPA, both spin treatments. Zero stores</div>
+<div class="line">all residues. Positive values cache one orbital per worker</div>
+<div class="line">for diagonal queries and reconstruct this many screening</div>
+<div class="line">modes at a time for matrix sums.</div>
+</div>
+</td>
+<td><p>int</p></td>
+</tr>
+<tr class="row-even"><td><p>gwbse.gw.prpa.poles</p></td>
 <td><p>3</p></td>
 <td><div class="line-block">
 <div class="line">K: the projection uses 2K imaginary frequencies (0 and</div>
@@ -1218,12 +1229,12 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>int+</p></td>
 </tr>
-<tr class="row-even"><td><p>gwbse.gw.prpa.fit_nu</p></td>
+<tr class="row-odd"><td><p>gwbse.gw.prpa.fit_nu</p></td>
 <td><p>1.0</p></td>
 <td><p>middle imaginary frequency</p></td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-odd"><td><p>gwbse.gw.prpa.fit_ratio</p></td>
+<tr class="row-even"><td><p>gwbse.gw.prpa.fit_ratio</p></td>
 <td><p>2.0</p></td>
 <td><div class="line-block">
 <div class="line">ratio of neighbouring frequencies: nu_l = fit_nu * fit_ratio^(l</div>
@@ -1232,7 +1243,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-even"><td><p>gwbse.gw.prpa.tol</p></td>
+<tr class="row-odd"><td><p>gwbse.gw.prpa.tol</p></td>
 <td><p>1e-3</p></td>
 <td><div class="line-block">
 <div class="line">truncation of the projection subspace: singular values</div>
@@ -1242,12 +1253,12 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-odd"><td><p>gwbse.gw.eta</p></td>
+<tr class="row-even"><td><p>gwbse.gw.eta</p></td>
 <td><p>1e-3</p></td>
 <td><p>small parameter eta of the Green’s function</p></td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-even"><td><p>gwbse.gw.alpha</p></td>
+<tr class="row-odd"><td><p>gwbse.gw.alpha</p></td>
 <td><p>1e-3</p></td>
 <td><div class="line-block">
 <div class="line">parameter to smooth residue and integral calculation for</div>
@@ -1256,7 +1267,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>float</p></td>
 </tr>
-<tr class="row-odd"><td><p>gwbse.gw.quadrature_scheme</p></td>
+<tr class="row-even"><td><p>gwbse.gw.quadrature_scheme</p></td>
 <td><p>legendre</p></td>
 <td><div class="line-block">
 <div class="line">If CDA is used for sigma integration this set the quadrature</div>
@@ -1270,7 +1281,7 @@ The following table contains the defaults input options for the calculator, The 
 </div>
 </td>
 </tr>
-<tr class="row-even"><td><p>gwbse.gw.quadrature_order</p></td>
+<tr class="row-odd"><td><p>gwbse.gw.quadrature_order</p></td>
 <td><p>12</p></td>
 <td><p>Quadrature order if CDA is used for sigma integration</p></td>
 <td><div class="line-block">
@@ -1286,7 +1297,7 @@ The following table contains the defaults input options for the calculator, The 
 </div>
 </td>
 </tr>
-<tr class="row-odd"><td><p>gwbse.gw.qp_solver</p></td>
+<tr class="row-even"><td><p>gwbse.gw.qp_solver</p></td>
 <td><p>grid</p></td>
 <td><p>QP equation solve method</p></td>
 <td><div class="line-block">
@@ -1295,7 +1306,7 @@ The following table contains the defaults input options for the calculator, The 
 </div>
 </td>
 </tr>
-<tr class="row-even"><td><p>gwbse.gw.qp_grid_search_mode</p></td>
+<tr class="row-odd"><td><p>gwbse.gw.qp_grid_search_mode</p></td>
 <td><p>adaptive_with_dense_fallback</p></td>
 <td><p>grid-search backend for QP root detection</p></td>
 <td><div class="line-block">
@@ -1305,7 +1316,7 @@ The following table contains the defaults input options for the calculator, The 
 </div>
 </td>
 </tr>
-<tr class="row-odd"><td><p>gwbse.gw.qp_root_finder</p></td>
+<tr class="row-even"><td><p>gwbse.gw.qp_root_finder</p></td>
 <td><p>brent</p></td>
 <td><div class="line-block">
 <div class="line">method to refine a sign-change interval of the QP equation</div>
@@ -1320,7 +1331,7 @@ The following table contains the defaults input options for the calculator, The 
 </div>
 </td>
 </tr>
-<tr class="row-even"><td><p>gwbse.gw.qp_full_window_half_width</p></td>
+<tr class="row-odd"><td><p>gwbse.gw.qp_full_window_half_width</p></td>
 <td><p>OPTIONAL</p></td>
 <td><div class="line-block">
 <div class="line">half-width of the full QP search window around the reference</div>
@@ -1329,7 +1340,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-odd"><td><p>gwbse.gw.qp_dense_spacing</p></td>
+<tr class="row-even"><td><p>gwbse.gw.qp_dense_spacing</p></td>
 <td><p>OPTIONAL</p></td>
 <td><div class="line-block">
 <div class="line">spacing of the dense QP scan used for robust sign-change</div>
@@ -1338,12 +1349,12 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-even"><td><p>gwbse.gw.qp_adaptive_shell_width</p></td>
+<tr class="row-odd"><td><p>gwbse.gw.qp_adaptive_shell_width</p></td>
 <td><p>OPTIONAL</p></td>
 <td><p>radial shell width of the adaptive QP scan</p></td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-odd"><td><p>gwbse.gw.qp_adaptive_shell_count</p></td>
+<tr class="row-even"><td><p>gwbse.gw.qp_adaptive_shell_count</p></td>
 <td><p>OPTIONAL</p></td>
 <td><div class="line-block">
 <div class="line">number of adaptive shell layers per side; if &gt; 0 it overrides</div>
@@ -1352,7 +1363,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>int+</p></td>
 </tr>
-<tr class="row-even"><td><p>gwbse.gw.qp_grid_steps</p></td>
+<tr class="row-odd"><td><p>gwbse.gw.qp_grid_steps</p></td>
 <td><p>OPTIONAL</p></td>
 <td><div class="line-block">
 <div class="line">DEPRECATED: legacy number of QP grid points; maps to qp_full_window_half_width</div>
@@ -1361,7 +1372,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>int+</p></td>
 </tr>
-<tr class="row-odd"><td><p>gwbse.gw.qp_grid_spacing</p></td>
+<tr class="row-even"><td><p>gwbse.gw.qp_grid_spacing</p></td>
 <td><p>OPTIONAL</p></td>
 <td><div class="line-block">
 <div class="line">DEPRECATED: legacy QP grid spacing; maps to qp_dense_spacing</div>
@@ -1371,7 +1382,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-even"><td><p>gwbse.gw.qp_restrict_search</p></td>
+<tr class="row-odd"><td><p>gwbse.gw.qp_restrict_search</p></td>
 <td><p>true</p></td>
 <td><div class="line-block">
 <div class="line">restrict occupied and virtual QP scans away from the zero-energy</div>
@@ -1380,7 +1391,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>bool</p></td>
 </tr>
-<tr class="row-odd"><td><p>gwbse.gw.qp_root_continuity</p></td>
+<tr class="row-even"><td><p>gwbse.gw.qp_root_continuity</p></td>
 <td><p>true</p></td>
 <td><div class="line-block">
 <div class="line">evGW: from the second iteration on keep each QP level</div>
@@ -1391,7 +1402,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>bool</p></td>
 </tr>
-<tr class="row-even"><td><p>gwbse.gw.core_exchange</p></td>
+<tr class="row-odd"><td><p>gwbse.gw.core_exchange</p></td>
 <td><p>true</p></td>
 <td><div class="line-block">
 <div class="line">with ignore_corelevels=RPA (frozen core): include the</div>
@@ -1403,7 +1414,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>bool</p></td>
 </tr>
-<tr class="row-odd"><td><p>gwbse.gw.qp_root_tracking</p></td>
+<tr class="row-even"><td><p>gwbse.gw.qp_root_tracking</p></td>
 <td><p>false</p></td>
 <td><div class="line-block">
 <div class="line">evGW: from the second iteration on search each QP level</div>
@@ -1420,7 +1431,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>bool</p></td>
 </tr>
-<tr class="row-even"><td><p>gwbse.gw.screening_update</p></td>
+<tr class="row-odd"><td><p>gwbse.gw.screening_update</p></td>
 <td><p>adaptive</p></td>
 <td><div class="line-block">
 <div class="line">evGW: when the screening W is rebuilt. every: in every</div>
@@ -1439,7 +1450,7 @@ The following table contains the defaults input options for the calculator, The 
 </div>
 </td>
 </tr>
-<tr class="row-odd"><td><p>gwbse.gw.screening_update_ratio</p></td>
+<tr class="row-even"><td><p>gwbse.gw.screening_update_ratio</p></td>
 <td><p>0.1</p></td>
 <td><div class="line-block">
 <div class="line">adaptive screening_update: rebuild W once the last change</div>
@@ -1449,7 +1460,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-even"><td><p>gwbse.gw.screening_update_max_inner</p></td>
+<tr class="row-odd"><td><p>gwbse.gw.screening_update_max_inner</p></td>
 <td><p>10</p></td>
 <td><div class="line-block">
 <div class="line">adaptive screening_update: rebuild W at the latest after</div>
@@ -1458,7 +1469,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>int+</p></td>
 </tr>
-<tr class="row-odd"><td><p>gwbse.gw.qp_zero_margin</p></td>
+<tr class="row-even"><td><p>gwbse.gw.qp_zero_margin</p></td>
 <td><p>1e-6</p></td>
 <td><div class="line-block">
 <div class="line">margin below zero used as upper bound for occupied restricted</div>
@@ -1467,12 +1478,12 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-even"><td><p>gwbse.gw.qp_virtual_min_energy</p></td>
+<tr class="row-odd"><td><p>gwbse.gw.qp_virtual_min_energy</p></td>
 <td><p>-0.1</p></td>
 <td><p>lower bound for virtual restricted scans</p></td>
 <td><p>float</p></td>
 </tr>
-<tr class="row-odd"><td><p>gwbse.gw.qp_sc_max_iter</p></td>
+<tr class="row-even"><td><p>gwbse.gw.qp_sc_max_iter</p></td>
 <td><p>100</p></td>
 <td><div class="line-block">
 <div class="line">maximum number of iterations for quasiparticle equation</div>
@@ -1481,17 +1492,17 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>int+</p></td>
 </tr>
-<tr class="row-even"><td><p>gwbse.gw.qp_sc_limit</p></td>
+<tr class="row-odd"><td><p>gwbse.gw.qp_sc_limit</p></td>
 <td><p>1e-6</p></td>
 <td><p>quasiparticle equation solver convergence</p></td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-odd"><td><p>gwbse.gw.sc_max_iter</p></td>
+<tr class="row-even"><td><p>gwbse.gw.sc_max_iter</p></td>
 <td><p>50</p></td>
 <td><p>Maximum number of iterations in eVGW</p></td>
 <td><p>int+</p></td>
 </tr>
-<tr class="row-even"><td><p>gwbse.gw.mixing_order</p></td>
+<tr class="row-odd"><td><p>gwbse.gw.mixing_order</p></td>
 <td><p>3</p></td>
 <td><div class="line-block">
 <div class="line">Mixing of QP energies in evGW - 0: plain, 1: linear, &gt;1:</div>
@@ -1500,15 +1511,27 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>int+</p></td>
 </tr>
-<tr class="row-odd"><td><p>gwbse.gw.sc_limit</p></td>
+<tr class="row-even"><td><p>gwbse.gw.sc_limit</p></td>
 <td><p>1e-5</p></td>
 <td><p>evGW convergence criteria</p></td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-even"><td><p>gwbse.gw.mixing_alpha</p></td>
+<tr class="row-odd"><td><p>gwbse.gw.mixing_alpha</p></td>
 <td><p>0.7</p></td>
 <td><p>mixing alpha, also linear mixing</p></td>
 <td><p>float+</p></td>
+</tr>
+<tr class="row-even"><td><p>gwbse.gw.compute_qp_hamiltonian</p></td>
+<td><p>true</p></td>
+<td><div class="line-block">
+<div class="line">G0W0 and evGW: construct and diagonalize the QP Hamiltonian.</div>
+<div class="line">Its diagonal retains the solved roots and its off-diagonal</div>
+<div class="line">correlation uses qsgw_mapping, qsgw_regularization and</div>
+<div class="line">qsgw_srg_s. False writes gw_energy only and supports diagonal</div>
+<div class="line">BSE. Required for qsGW, sigma_dump and off-diagonal BSE.</div>
+</div>
+</td>
+<td><p>bool</p></td>
 </tr>
 <tr class="row-odd"><td><p>gwbse.gw.do_qsgw</p></td>
 <td><p>false</p></td>
@@ -1525,7 +1548,55 @@ The following table contains the defaults input options for the calculator, The 
 <td><p>QSGW convergence threshold on QP energies</p></td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-even"><td><p>gwbse.gw.qsgw_max_virt_correction</p></td>
+<tr class="row-even"><td><p>gwbse.gw.qsgw_convergence</p></td>
+<td><p>energies</p></td>
+<td><div class="line-block">
+<div class="line">QSGW stopping criterion: energies = every QP energy in</div>
+<div class="line">the QSGW window and every element of the static self-energy</div>
+<div class="line">change by less than qsgw_sc_limit; greens_function = the</div>
+<div class="line">change of the Green’s function at E = 0, Delta = 1/N^2</div>
+<div class="line">sum_n <a href="#id1"><span class="problematic" id="id2">|G_nn(0) - G_nn^old(0)|</span></a> (Kaplan et al., JCTC 12,</div>
+<div class="line">2528 (2016)), is below qsgw_g_limit. Delta weights a level</div>
+<div class="line">by about 1/e_n^2, so it follows the frontier levels and</div>
+<div class="line">hardly sees the core and high virtuals. The Delta of every</div>
+<div class="line">iteration is logged with either choice</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">energies</div>
+<div class="line">greens_function</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>gwbse.gw.qsgw_seed</p></td>
+<td><p>g0w0</p></td>
+<td><div class="line-block">
+<div class="line">Start of the QSGW iteration: g0w0 = G and W with the QP</div>
+<div class="line">energies of the preceding G0W0 or evGW run (the default);</div>
+<div class="line">ks = with the KS energies, the KS Green’s function (as</div>
+<div class="line">Kaplan et al., JCTC 12, 2528 (2016)). The orbitals are</div>
+<div class="line">the KS ones in both cases, and the seed run is done either</div>
+<div class="line">way (qsgw_max_virt_correction uses its corrections). The</div>
+<div class="line">converged result should not depend on it</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">g0w0</div>
+<div class="line">ks</div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><p>gwbse.gw.qsgw_g_limit</p></td>
+<td><p>1e-7</p></td>
+<td><div class="line-block">
+<div class="line">QSGW with qsgw_convergence = greens_function: threshold</div>
+<div class="line">on Delta (1e-7 corresponds to about 1 meV for the frontier</div>
+<div class="line">levels of small molecules, the value of Kaplan et al.)</div>
+</div>
+</td>
+<td><p>float+</p></td>
+</tr>
+<tr class="row-odd"><td><p>gwbse.gw.qsgw_max_virt_correction</p></td>
 <td><p>0.5</p></td>
 <td><div class="line-block">
 <div class="line">QSGW: pertGW energy threshold for inclusion of virtual</div>
@@ -1534,7 +1605,7 @@ The following table contains the defaults input options for the calculator, The 
 </td>
 <td><p>float+</p></td>
 </tr>
-<tr class="row-odd"><td><p>gwbse.gw.qsgw_hartree_update</p></td>
+<tr class="row-even"><td><p>gwbse.gw.qsgw_hartree_update</p></td>
 <td><p>true</p></td>
 <td><div class="line-block">
 <div class="line">QSGW: update the Hartree potential with the QP density</div>
@@ -1543,6 +1614,23 @@ The following table contains the defaults input options for the calculator, The 
 </div>
 </td>
 <td><p>bool</p></td>
+</tr>
+<tr class="row-odd"><td><p>gwbse.gw.qsgw_mapping</p></td>
+<td><p>ksf1</p></td>
+<td><div class="line-block">
+<div class="line">Static QSGW correlation mapping: ksf1 uses orbital energies,</div>
+<div class="line">ksf2 evaluates off-diagonals at the current HOMO-LUMO</div>
+<div class="line">midpoint (per spin in UKS) and ksf2_zero at absolute zero</div>
+<div class="line">energy. Both retain on-shell diagonals and are experimental</div>
+<div class="line">with SRG.</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">ksf1</div>
+<div class="line">ksf2</div>
+<div class="line">ksf2_zero</div>
+</div>
+</td>
 </tr>
 <tr class="row-even"><td><p>gwbse.gw.qsgw_regularization</p></td>
 <td><p>eta</p></td>

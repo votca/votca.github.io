@@ -212,6 +212,13 @@ The following table contains the defaults input options for the calculator, The 
        | in the frame, 2K shared poles); without it and with K
        | = 1, fit_nu = 0.5 this is the plasmon-pole model
      - bool
+   * - gwbse.gw.residue_block_size
+     - 0
+     - | Exact and projected RPA, both spin treatments. Zero stores
+       | all residues. Positive values cache one orbital per worker
+       | for diagonal queries and reconstruct this many screening
+       | modes at a time for matrix sums.
+     - int
    * - gwbse.gw.prpa.poles
      - 3
      - | K: the projection uses 2K imaginary frequencies (0 and
@@ -403,6 +410,14 @@ The following table contains the defaults input options for the calculator, The 
      - 0.7
      - mixing alpha, also linear mixing
      - float+
+   * - gwbse.gw.compute_qp_hamiltonian
+     - true
+     - | G0W0 and evGW: construct and diagonalize the QP Hamiltonian.
+       | Its diagonal retains the solved roots and its off-diagonal
+       | correlation uses qsgw_mapping, qsgw_regularization and
+       | qsgw_srg_s. False writes gw_energy only and supports diagonal
+       | BSE. Required for qsGW, sigma_dump and off-diagonal BSE.
+     - bool
    * - gwbse.gw.do_qsgw
      - false
      - Run Quasiparticle self-consistent GW after evGW or G0W0
@@ -415,6 +430,36 @@ The following table contains the defaults input options for the calculator, The 
      - 1e-5
      - QSGW convergence threshold on QP energies
      - float+
+   * - gwbse.gw.qsgw_convergence
+     - energies
+     - | QSGW stopping criterion: energies = every QP energy in
+       | the QSGW window and every element of the static self-energy
+       | change by less than qsgw_sc_limit; greens_function = the
+       | change of the Green's function at E = 0, Delta = 1/N^2
+       | sum_n |G_nn(0) - G_nn^old(0)| (Kaplan et al., JCTC 12,
+       | 2528 (2016)), is below qsgw_g_limit. Delta weights a level
+       | by about 1/e_n^2, so it follows the frontier levels and
+       | hardly sees the core and high virtuals. The Delta of every
+       | iteration is logged with either choice
+     - | energies
+       | greens_function
+   * - gwbse.gw.qsgw_seed
+     - g0w0
+     - | Start of the QSGW iteration: g0w0 = G and W with the QP
+       | energies of the preceding G0W0 or evGW run (the default);
+       | ks = with the KS energies, the KS Green's function (as
+       | Kaplan et al., JCTC 12, 2528 (2016)). The orbitals are
+       | the KS ones in both cases, and the seed run is done either
+       | way (qsgw_max_virt_correction uses its corrections). The
+       | converged result should not depend on it
+     - | g0w0
+       | ks
+   * - gwbse.gw.qsgw_g_limit
+     - 1e-7
+     - | QSGW with qsgw_convergence = greens_function: threshold
+       | on Delta (1e-7 corresponds to about 1 meV for the frontier
+       | levels of small molecules, the value of Kaplan et al.)
+     - float+
    * - gwbse.gw.qsgw_max_virt_correction
      - 0.5
      - | QSGW: pertGW energy threshold for inclusion of virtual
@@ -426,6 +471,16 @@ The following table contains the defaults input options for the calculator, The 
        | of the active occupied levels (false: keep J of the DFT
        | density, the behaviour before)
      - bool
+   * - gwbse.gw.qsgw_mapping
+     - ksf1
+     - | Static QSGW correlation mapping: ksf1 uses orbital energies,
+       | ksf2 evaluates off-diagonals at the current HOMO-LUMO
+       | midpoint (per spin in UKS) and ksf2_zero at absolute zero
+       | energy. Both retain on-shell diagonals and are experimental
+       | with SRG.
+     - | ksf1
+       | ksf2
+       | ksf2_zero
    * - gwbse.gw.qsgw_regularization
      - eta
      - | QSGW static self-energy: eta = symmetrised 1/2 Re[Sigma(e_p)
